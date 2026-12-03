@@ -24,7 +24,7 @@ test.describe('case Augusto Ribeiro', () => {
     await expect(page.getByRole('link', { name: /ver site ao vivo/i })).toHaveAttribute('href', 'https://www.draugustoribeiro.com.br/');
   });
 
-  test.fixme('próximo caso aponta para outro case', async ({ page }) => {
+  test('próximo caso aponta para outro case', async ({ page }) => {
     const href = await page.locator('#proximo a').getAttribute('href');
     expect(href).toMatch(/^\/casos\/[a-z-]+$/);
     expect(href).not.toBe('/casos/augusto-ribeiro');
