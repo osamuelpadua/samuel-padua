@@ -1,0 +1,25 @@
+---
+const FAQ = [
+  { p: 'Quanto tempo leva?', r: 'Um site leva em média de 15 a 20 dias úteis. Marca e site juntos, de 4 a 6 semanas. O prazo exato sai no diagnóstico.' },
+  { p: 'Quanto custa?', r: 'Depende do que a sua presença precisa. Depois do diagnóstico você recebe uma proposta fechada, sem surpresas.' },
+  { p: 'Hospedagem e domínio estão inclusos?', r: 'O primeiro ano de hospedagem e domínio vem incluso. Depois, o domínio custa cerca de R$ 40 por ano e a manutenção é opcional.' },
+  { p: 'Preciso ter uma marca antes do site?', r: 'Não. Dá para criar a marca e o site juntos, ou usar a sua marca atual se ela já funcionar bem.' },
+  { p: 'Vocês cuidam do Google Meu Negócio?', r: 'Sim. Configuro ou reviso o perfil, e entrego materiais para você pedir avaliações aos pacientes.' },
+  { p: 'Atende só fisioterapeutas?', r: 'O foco é saúde: fisioterapeutas, médicos, clínicas e profissionais da área.' },
+];
+---
+<section id="faq" class="secao container">
+  <p class="etiqueta">Dúvidas</p>
+  <h2 data-revela>Perguntas frequentes</h2>
+  <div class="lista">
+    {FAQ.map((f) => <details><summary>{f.p}<span aria-hidden="true">+</span></summary><p>{f.r}</p></details>)}
+  </div>
+</section>
+<style>
+  .lista { margin-top: 40px; border-top: 1px solid var(--linha); max-width: 900px; }
+  details { border-bottom: 1px solid var(--linha); }
+  summary { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; cursor: pointer; list-style: none; font-size: 1.2rem; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--acento); }
+  details p { padding-bottom: 24px; color: var(--texto-2); max-width: 65ch; }
+</style>

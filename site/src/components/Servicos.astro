@@ -1,0 +1,32 @@
+---
+const SERVICOS = [
+  { titulo: 'Sites e landing pages', texto: 'Site institucional ou página de um tratamento específico, escrito na língua do paciente e pensado para levar ao WhatsApp.' },
+  { titulo: 'Identidade visual', texto: 'Logo, paleta, tipografia e manual de marca. Uma imagem que transmite especialidade antes da primeira consulta.' },
+  { titulo: 'Sistemas e CRM', texto: 'Agendamento online, cadastro de pacientes e painéis simples para a rotina da clínica.' },
+  { titulo: 'Kit de presença', texto: 'Templates de Instagram, página de links e materiais para pedir avaliações no Google, tudo com a sua marca.' },
+  { titulo: 'SEO, Google e IA', texto: 'Perfil do Google Meu Negócio, SEO local e dados estruturados para ser encontrado no Google e citado por ferramentas de IA.' },
+];
+---
+<section id="servicos" class="secao container">
+  <p class="etiqueta">Serviços</p>
+  <h2 data-revela>Tudo o que a sua presença precisa, com a mesma assinatura.</h2>
+  <div class="lista">
+    {SERVICOS.map((s, i) => (
+      <details name="servicos" open={i === 0}>
+        <summary><span class="etiqueta">{String(i + 1).padStart(2, '0')}</span><span class="tit">{s.titulo}</span><span class="mais" aria-hidden="true">+</span></summary>
+        <p>{s.texto}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  .lista { margin-top: 48px; border-top: 1px solid var(--linha); }
+  details { border-bottom: 1px solid var(--linha); }
+  summary { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 28px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .tit { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h3); }
+  .mais { font-size: 2rem; color: var(--acento); transition: transform .3s var(--ease); }
+  details[open] .mais { transform: rotate(45deg); }
+  details p { padding: 0 0 28px 72px; color: var(--texto-2); max-width: 70ch; }
+  @media (max-width: 600px) { details p { padding-left: 0; } }
+</style>

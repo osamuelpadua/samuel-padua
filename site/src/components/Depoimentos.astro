@@ -1,0 +1,17 @@
+---
+import { DEPOIMENTOS } from '../data/depoimentos';
+---
+<section id="depoimentos" class="secao container">
+  <p class="etiqueta">Avaliações no Google</p>
+  <h2 data-revela>O que dizem sobre o trabalho</h2>
+  <ul class="depos">
+    {DEPOIMENTOS.map((d) => (
+      <li data-revela><blockquote><p>“{d.texto}”</p><footer class="etiqueta">{d.autor}</footer></blockquote></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .depos { columns: 3 300px; column-gap: 24px; list-style: none; padding: 0; margin: 48px 0 0; }
+  li { break-inside: avoid; margin-bottom: 24px; }
+  blockquote { margin: 0; padding: 28px; background: var(--fundo-2); border: 1px solid var(--linha); border-radius: var(--raio); display: grid; gap: 16px; }
+</style>

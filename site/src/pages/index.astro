@@ -1,6 +1,144 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import CasoCard from '../components/CasoCard.astro';
+import Servicos from '../components/Servicos.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { getCasos } from '../lib/colecao';
+import { SITE, whatsappLink } from '../data/site';
+import hero from '../assets/home/hero.webp';
+import samuel from '../assets/samuel/samuel.webp';
+
+const casos = await getCasos();
+const destaques = casos.filter((c) => c.destaque).sort((a, b) => a.ordem - b.ordem).slice(0, 4);
+const logos = casos.filter((c) => !c.foraDaSaude);
+const SINTOMAS = [
+  ['Instagram sem site', 'O paciente gosta do conteúdo, mas não acha onde entender o tratamento nem como agendar.'],
+  ['Google sem avaliações', 'Quem pesquisa na sua cidade encontra outro profissional primeiro.'],
+  ['Logo improvisado', 'A marca não passa a especialidade e a seriedade que o seu atendimento tem.'],
+  ['Agenda dependente de indicação', 'Quando as indicações diminuem, a agenda esvazia junto.'],
+];
+const PASSOS = [
+  ['Diagnóstico', 'Olho sua marca, seu site, seu Google e seu Instagram e mostro o que trava o paciente.'],
+  ['Marca', 'Quando precisa, crio ou ajusto a identidade para comunicar a sua especialidade.'],
+  ['Site e presença', 'Site, links, Google e materiais, todos com a mesma assinatura.'],
+  ['Acompanhamento', 'Ajustes, suporte e manutenção depois da entrega.'],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${SITE.nome} — Presença digital para saúde`,
+  url: SITE.url,
+  description: SITE.descricao,
+  founder: { '@type': 'Person', name: 'Samuel Pádua Xavier', sameAs: [SITE.linkedin] },
+  areaServed: 'BR',
+};
+const msg = 'Olá, Samuel! Quero um diagnóstico da minha presença digital.';
 ---
-<Base title="Samuel Pádua — Presença digital para saúde" description="Marca, site e Google para fisioterapeutas, médicos e clínicas.">
-  <section class="secao container"><h1 data-revela>Em construção.</h1></section>
+<Base title="Samuel Pádua — Marca, site e Google para fisioterapeutas e clínicas" description={SITE.descricao} jsonLd={jsonLd}>
+  <section id="hero" class="hero">
+    <Image src={hero} alt="" class="hero__fundo" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="container hero__conteudo">
+      <p class="etiqueta">Presença digital para saúde</p>
+      <h1>Pacientes escolhem quem parece confiável antes de ligar.</h1>
+      <p class="hero__sub">Marca, site e Google para fisioterapeutas e clínicas.</p>
+      <a class="btn btn--primario" href={whatsappLink(msg)}>Quero um diagnóstico da minha presença</a>
+    </div>
+  </section>
+
+  <section id="clientes" class="clientes" aria-label="Clientes">
+    <div class="marquee">
+      {[0, 1].map((copia) => (
+        <ul aria-hidden={copia === 1 ? 'true' : undefined}>
+          {logos.map((c) => <li><Image src={c.logo} alt={copia === 0 ? c.logoAlt : ''} height={40} /></li>)}
+        </ul>
+      ))}
+    </div>
+  </section>
+
+  <section id="destaques" class="secao container">
+    <div class="cab"><div><p class="etiqueta">Casos</p><h2 data-revela>Presenças completas, não só sites.</h2></div><a class="btn" href="/portfolio">Ver todos os casos</a></div>
+    <div class="grade">{destaques.map((c, i) => <CasoCard caso={c} grande={i === 0 || i === 3} />)}</div>
+  </section>
+
+  <section id="sintomas" class="secao container">
+    <p class="etiqueta">Diagnóstico</p>
+    <h2 data-revela>Seu consultório está invisível?</h2>
+    <ol class="sintomas">{SINTOMAS.map(([t, d]) => <li data-revela><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <a class="btn btn--primario" href={whatsappLink(msg)}>Quero um diagnóstico da minha presença</a>
+  </section>
+
+  <Servicos />
+
+  <section id="processo" class="secao container">
+    <p class="etiqueta">Processo</p>
+    <h2 data-revela>Do diagnóstico ao paciente no WhatsApp.</h2>
+    <ol class="passos">{PASSOS.map(([t, d]) => <li data-revela><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </section>
+
+  <section id="quem-faz" class="secao container quem">
+    <div class="quem__foto">
+      <Image src={samuel} alt="Samuel Pádua no seu estúdio de trabalho" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 45vw" />
+    </div>
+    <div class="quem__texto">
+      <p class="etiqueta">Quem faz</p>
+      <h2 data-revela>Samuel Pádua</h2>
+      <p>Designer e desenvolvedor. Crio marcas, sites e sistemas para profissionais de saúde, do primeiro rabisco ao site no ar. Você fala direto comigo do começo ao fim.</p>
+      <a class="btn" href={SITE.linkedin}>LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <Depoimentos />
+  <Faq />
+  <CtaFinal titulo="Pronto para ser encontrado por quem precisa de você?" />
 </Base>
+
+<style>
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+  .hero__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--fundo) 8%, transparent 60%); }
+  .hero__conteudo { position: relative; z-index: 1; display: grid; gap: 28px; justify-items: start; padding-block: 120px 96px; }
+  .hero h1 { font-size: var(--t-mega); max-width: 13ch; }
+  .hero__sub { font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--texto-2); }
+
+  .clientes { border-block: 1px solid var(--linha); overflow: hidden; padding-block: 28px; }
+  .marquee { display: flex; gap: 64px; width: max-content; }
+  .marquee ul { display: flex; gap: 64px; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .marquee img { height: 40px; width: auto; opacity: .75; filter: grayscale(1) brightness(1.6); }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee { animation: rolar 40s linear infinite; }
+    @keyframes rolar { to { transform: translateX(-50%); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { width: auto; justify-content: center; flex-wrap: wrap; }
+    .marquee ul[aria-hidden] { display: none; }
+    .marquee ul { flex-wrap: wrap; justify-content: center; }
+  }
+
+  .cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grade :global(.card--grande) { grid-column: span 2; }
+
+  .sintomas, .passos { list-style: none; padding: 0; margin: 48px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; counter-reset: n; }
+  .sintomas li, .passos li { counter-increment: n; padding: 28px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo-2); display: grid; gap: 12px; align-content: start; }
+  .sintomas li::before, .passos li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-mono); color: var(--acento); }
+  .sintomas p, .passos p { color: var(--texto-2); }
+
+  .quem { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .quem__foto { position: relative; border-radius: calc(var(--raio) * 1.5); overflow: hidden; isolation: isolate; }
+  .quem__foto img { width: 100%; filter: saturate(.82) contrast(1.06) brightness(.86); }
+  .quem__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, var(--fundo) 0%, transparent 38%),
+      linear-gradient(to right, color-mix(in srgb, var(--fundo) 55%, transparent) 0%, transparent 35%),
+      radial-gradient(60% 50% at 95% 60%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 70%); }
+  .quem__texto { display: grid; gap: 24px; justify-items: start; }
+  .quem__texto p { color: var(--texto-2); font-size: 1.2rem; max-width: 46ch; }
+
+  @media (max-width: 900px) {
+    .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; }
+    .quem { grid-template-columns: 1fr; }
+  }
+</style>
