@@ -1,0 +1,41 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
+import { SITE } from '../data/site';
+
+interface Props { title: string; description: string; corCliente?: string; ogImage?: string; jsonLd?: object; }
+const { title, description, corCliente, ogImage, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
+---
+<!doctype html>
+<html lang="pt-BR" style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="theme-color" content="#0B0B0F" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="visualmente-oculto" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo"><slot /></main>
+    <Footer />
+    <WhatsAppFlutuante />
+    <script>import '../scripts/movimento.ts';</script>
+  </body>
+</html>
