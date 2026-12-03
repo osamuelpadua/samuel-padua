@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import CasoCard from '../components/CasoCard.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { getCasos } from '../lib/colecao';
+import { tiposDeEntrega, ROTULO_ENTREGA, ROTULO_CATEGORIA } from '../lib/casos';
+
+const casos = await getCasos();
+const saude = casos.filter((c) => !c.foraDaSaude);
+const fora = casos.filter((c) => c.foraDaSaude);
+const categorias = [...new Set(saude.map((c) => c.categoria))] as (keyof typeof ROTULO_CATEGORIA)[];
+const entregas = tiposDeEntrega(casos);
+---
+<Base title="Casos — Samuel Pádua" description="Marcas, sites e presença digital criados para fisioterapeutas, médicos e clínicas.">
+  <section class="secao container topo-port">
+    <p class="etiqueta">Portfólio</p>
+    <h1 data-revela>Casos</h1>
+    <p class="sub">Marcas, sites e presença no Google para profissionais de saúde. Cada caso mostra tudo o que foi entregue.</p>
+    <p class="etiqueta" data-contador>{casos.length} casos</p>
+    <div class="filtros" data-filtros hidden>
+      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      {categorias.map((c) => <button type="button" data-filtro={`categoria:${c}`} aria-pressed="false">{ROTULO_CATEGORIA[c]}</button>)}
+      {entregas.map((t) => <button type="button" data-filtro={`entrega:${t}`} aria-pressed="false">{ROTULO_ENTREGA[t]}</button>)}
+    </div>
+  </section>
+
+  <section class="container grade">
+    {saude.map((c, i) => <CasoCard caso={c} grande={i % 3 === 0} />)}
+  </section>
+
+  {fora.length > 0 && (
+    <section class="container fora">
+      <p class="etiqueta divisor" data-divisor="fora">Fora da saúde</p>
+      <div class="grade">{fora.map((c) => <CasoCard caso={c} />)}</div>
+    </section>
+  )}
+
+  <CtaFinal />
+</Base>
+<script>import '../scripts/filtro.ts';</script>
+<style>
+  .topo-port { display: grid; gap: 20px; }
+  .topo-port h1 { font-size: var(--t-mega); }
+  .sub { color: var(--texto-2); max-width: 56ch; font-size: 1.2rem; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .filtros button { font: inherit; color: var(--texto-2); background: none; border: 1px solid var(--linha); border-radius: 999px; padding: .55em 1.1em; cursor: pointer; }
+  .filtros button[aria-pressed="true"] { background: var(--acento); color: var(--fundo); border-color: transparent; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grade :global(.card--grande) { grid-column: span 2; }
+  .fora { margin-top: 96px; }
+  .divisor { padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--linha); }
+  .divisor[hidden] { display: none; }
+  @media (max-width: 900px) { .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; } }
+</style>

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Etiquetas from './Etiquetas.astro';
+import type { Caso } from '../lib/colecao';
+interface Props { caso: Caso; grande?: boolean }
+const { caso, grande = false } = Astro.props;
+const tipos = caso.entregas.map((e) => e.tipo);
+---
+<a href={`/casos/${caso.id}`} class:list={['card', { 'card--grande': grande }]} data-id={caso.id} data-categoria={caso.categoria} data-entregas={tipos.join(' ')} style={`--cc:${caso.cores.principal};--cf:${caso.cores.fundo}`} data-revela>
+  <div class="card__img"><Image src={caso.capa} alt={caso.capaAlt} widths={[600, 1000, 1400]} sizes={grande ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} /></div>
+  <div class="card__info">
+    <Image src={caso.logo} alt={caso.logoAlt} class="card__logo" width={140} />
+    <p class="etiqueta">{caso.cidade} · {caso.ano}</p>
+    <Etiquetas tipos={tipos} />
+  </div>
+</a>
+<style>
+  .card { display: grid; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease); }
+  .card[hidden] { display: none; }
+  .card__img { overflow: hidden; border-radius: var(--raio); aspect-ratio: 4 / 3; }
+  .card--grande .card__img { aspect-ratio: 16 / 10; }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .card__info { display: grid; gap: 10px; padding: 4px 6px 8px; }
+  .card__logo { height: 36px; width: auto; }
+  .card:hover { background: var(--cf); border-color: var(--cc); }
+  .card:hover :global(.etiqueta) { color: var(--cc); }
+  @media (prefers-reduced-motion: no-preference) { .card:hover .card__img img { transform: scale(1.04); } }
+</style>
