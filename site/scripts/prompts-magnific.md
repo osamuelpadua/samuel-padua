@@ -1,6 +1,6 @@
 # Prompts do Magnific para os cases
 
-Modelo: `imagen-nano-banana-2-1`. Referências: `image` (PNG do logo sobre fundo escuro, gerado por `scripts/svg-para-png.mjs`) e, para a camisa, um recorte só do símbolo. Gerar sempre testes em 1k (50 créditos) e a versão final em 2k (65 créditos). Custo real do Augusto: 625 créditos (6 testes + 5 finais; a camisa exigiu 3 testes e 2 finais).
+Modelo: `imagen-nano-banana-2-1`. Referências: `image` (PNG do logo sobre fundo escuro, gerado por `scripts/svg-para-png.mjs`) e, para a camisa, um recorte só do símbolo. Gerar sempre testes em 1k (50 créditos) e a versão final em 2k (65 créditos). Custo real do Augusto: 790 créditos no total.
 
 Lições: nunca deixe o modelo preencher papelaria ("no placeholder text, no labels, empty areas") senão ele inventa endereço e rótulos; na camisa, o logo completo vira texto truncado, então use só o símbolo como referência. Verifique o grafismo do símbolo em 2k, que às vezes distorce; regenere com `seed` diferente.
 
@@ -16,7 +16,4 @@ Top-down flat lay on dark stone: a business card, an appointment card and a pres
 ```
 
 ## 3. Camisa (4:3, referência = só o símbolo)
-```
-Close-up of a folded dark green {COR_1} {ESPECIALIDADE} polo shirt on a wooden treatment-room shelf with a rolled resistance band, soft daylight, no people. Embroidered on the chest in lime {COR_2} is exactly the symbol from the reference image, the same shape reproduced unaltered (two stacked rounded bars forming A-shaped chevrons), with no text or letters anywhere on the shirt.
-```
-(A descrição do símbolo entre parênteses é específica do Augusto; reescreva para cada marca.)
+\Camisa dobrada em perspectiva distorce o símbolo; cabide ou camisa plana mantém a orientação. Custo real do Augusto somou 790 créditos.
