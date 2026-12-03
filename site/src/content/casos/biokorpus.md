@@ -39,5 +39,4 @@ resultado:
   texto: O monograma BK, o verde-oliva e a serifa de alto contraste dão à clínica um ar elegante, sem o verde de hospital. A mesma linguagem se estende ao consultório, à papelaria e às assinaturas de Karen e Paula.
 entregas:
   - { tipo: marca, titulo: Identidade visual e assinaturas de Karen e Paula }
-  - { tipo: landing, titulo: Landing pages para cada sócia }
 ---

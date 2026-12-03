@@ -38,7 +38,11 @@ desafios:
 resultado:
   titulo: Vermelho só para o que precisa de ação.
   texto: A marca usa vermelho, preto e branco, com Geist para a leitura e IBM Plex Mono para os dados. No hero, o fluxo do produto aparece em quatro passos, e o escudo da marca vira o símbolo do que deve ser corrigido primeiro.
+site:
+  url: https://leavory.com/
+  desktop: ../../assets/casos/leavory/site-desktop.png
+  mobile: ../../assets/casos/leavory/site-mobile.png
 entregas:
   - { tipo: marca, titulo: Marca e design system }
-  - { tipo: site, titulo: Home, Platform, Security Gate e Articles }
+  - { tipo: site, titulo: Home, Platform, Security Gate e Articles, link: "https://leavory.com/" }
 ---
