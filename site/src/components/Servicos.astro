@@ -1,32 +1,50 @@
 ---
 const SERVICOS = [
-  { titulo: 'Product design e UX/UI', texto: 'Entendo as necessidades das pessoas e as regras do negócio, defino fluxos e desenho interfaces para computador e celular. Também analiso produtos que já existem para achar onde o usuário trava.' },
-  { titulo: 'Identidade visual', texto: 'Logo, paleta, tipografia, aplicações e manual de marca. Uma imagem própria, que comunica o valor do negócio antes da primeira conversa.' },
-  { titulo: 'Sites e landing pages', texto: 'Marca, conteúdo e interface pensados juntos, em páginas rápidas e claras que levam o visitante a agir.' },
-  { titulo: 'Sistemas e produtos digitais', texto: 'Agendamento, CRM, painéis e ferramentas internas, do protótipo ao código. Como também desenvolvo, desenho já pensando na implementação.' },
-  { titulo: 'SEO, Google e IA', texto: 'Google Meu Negócio, SEO e dados estruturados para ser encontrado no Google e citado por ferramentas de IA.' },
+  { area: 'Produto', titulo: 'Product design e UX/UI', texto: 'Entendo as necessidades das pessoas e as regras do negócio, defino fluxos e desenho interfaces para computador e celular. Também analiso produtos que já existem para achar onde o usuário trava.', itens: ['Fluxos', 'Interface', 'Protótipo', 'Análise de UX'] },
+  { area: 'Marca', titulo: 'Identidade visual', texto: 'Logo, paleta, tipografia, aplicações e manual de marca. Uma imagem própria, que comunica o valor do negócio antes da primeira conversa.', itens: ['Logo', 'Paleta', 'Manual'] },
+  { area: 'Web', titulo: 'Sites e landing pages', texto: 'Marca, conteúdo e interface pensados juntos, em páginas rápidas e claras que levam o visitante a agir.', itens: ['Conteúdo', 'Design', 'Código'] },
+  { area: 'Sistemas', titulo: 'Sistemas e produtos digitais', texto: 'Agendamento, CRM, painéis e ferramentas internas, do protótipo ao código. Como também desenvolvo, desenho já pensando na implementação.', itens: ['Painéis', 'CRM', 'Agenda'] },
+  { area: 'Busca', titulo: 'SEO, Google e IA', texto: 'Google Meu Negócio, SEO e dados estruturados para ser encontrado no Google e citado por ferramentas de IA.', itens: ['SEO', 'Google', 'IA'] },
 ];
 ---
-<section id="servicos" class="secao container">
-  <p class="etiqueta">O que eu entrego</p>
-  <h2 data-revela>Da estratégia à interface, e da interface ao código.</h2>
-  <div class="lista">
-    {SERVICOS.map((s, i) => (
-      <details name="servicos" open={i === 0}>
-        <summary><span class="etiqueta">{String(i + 1).padStart(2, '0')}</span><span class="tit">{s.titulo}</span><span class="mais" aria-hidden="true">+</span></summary>
-        <p>{s.texto}</p>
-      </details>
-    ))}
+<section id="servicos" class="secao container servicos">
+  <div class="cab">
+    <div>
+      <p class="pill">O que eu entrego</p>
+      <h2 class="titulo-duplo" data-revela><span>Da estratégia à interface,</span> <span class="enfase">e da interface ao código.</span></h2>
+    </div>
+    <p class="cab__texto">Cinco frentes que se conectam. Você pode contratar uma delas ou o caminho inteiro, da marca ao produto funcionando.</p>
   </div>
+  <ul class="cards">
+    {SERVICOS.map((s, i) => (
+      <li class:list={['servico', { 'servico--destaque tema-escuro': i === 0 }]} data-revela>
+        <p class="etiqueta servico__num">{String(i + 1).padStart(2, '0')} / {s.area}</p>
+        <h3>{s.titulo}</h3>
+        <p class="servico__texto">{s.texto}</p>
+        <ul class="servico__itens" aria-label="Inclui">{s.itens.map((t) => <li>{t}</li>)}</ul>
+      </li>
+    ))}
+  </ul>
 </section>
 <style>
-  .lista { margin-top: 48px; border-top: 1px solid var(--linha); }
-  details { border-bottom: 1px solid var(--linha); }
-  summary { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 28px 0; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  .tit { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h3); }
-  .mais { font-size: 2rem; color: var(--acento-texto); transition: transform .3s var(--ease); }
-  details[open] .mais { transform: rotate(45deg); }
-  details p { padding: 0 0 28px 72px; color: var(--texto-2); max-width: 70ch; }
-  @media (max-width: 600px) { details p { padding-left: 0; } }
+  .cab { display: flex; justify-content: space-between; align-items: end; gap: 32px 64px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
+  .cab > div { display: grid; gap: 24px; justify-items: start; }
+  .cab h2 { max-width: 20ch; }
+  .cab__texto { color: var(--texto-2); max-width: 38ch; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .servico { grid-column: span 2; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; padding: clamp(24px, 2.6vw, 36px); border-radius: 24px; background: var(--fundo-2); border: 1px solid var(--linha); min-height: 320px; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .servico:nth-child(-n + 2) { grid-column: span 3; min-height: 360px; }
+  .servico:nth-child(-n + 2) h3 { max-width: 22ch; }
+  .servico--destaque { border-color: transparent; background: #0E0E12 radial-gradient(120% 90% at 100% 0%, rgba(53, 110, 195, .45), transparent 60%); }
+  .servico__num { color: var(--acento-texto); }
+  .servico h3 { font-size: clamp(1.5rem, 2.2vw, 2.1rem); max-width: 16ch; }
+  .servico__texto { color: var(--texto-2); max-width: 52ch; }
+  .servico__itens { list-style: none; margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 8px; }
+  .servico__itens li { font-size: .85rem; padding: .35em .85em; border-radius: 999px; background: var(--fundo-3); color: var(--texto); }
+  .servico--destaque .servico__itens li { background: rgba(255, 255, 255, .08); }
+  @media (prefers-reduced-motion: no-preference) {
+    .servico:hover { box-shadow: 0 24px 48px -32px rgba(14, 14, 18, .45); }
+  }
+  @media (max-width: 1000px) { .cards { grid-template-columns: 1fr 1fr; } .servico, .servico:nth-child(-n + 2) { grid-column: auto; min-height: 0; } .servico:first-child { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
 </style>

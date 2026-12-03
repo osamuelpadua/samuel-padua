@@ -8,16 +8,18 @@ import Faq from '../components/Faq.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { getCasos } from '../lib/colecao';
 import { SITE, whatsappLink } from '../data/site';
-import samuel from '../assets/samuel/samuel.webp';
+import arte from '../assets/home/hero.webp';
+import samuel from '../assets/home/samuel.webp';
 
 const casos = await getCasos();
 const destaques = casos.filter((c) => c.destaque).sort((a, b) => a.ordem - b.ordem).slice(0, 4);
 const logos = casos;
+const PALAVRAS = ['Product design', 'Identidade visual', 'Sites', 'Sistemas', 'UX/UI', 'SEO e IA'];
 const PASSOS = [
-  ['Entendimento', 'Converso com você, estudo o negócio, o público e o que já existe, e defino o que precisa ser resolvido.'],
-  ['Estrutura e fluxos', 'Organizo o conteúdo, os caminhos e as regras antes de pensar no visual.'],
-  ['Design e protótipo', 'Marca, interface e protótipo navegável, para validar antes de construir.'],
-  ['Entrega e acompanhamento', 'Desenvolvo ou acompanho a implementação, publico e ajusto depois da entrega.'],
+  ['Entender', 'Entendimento', 'Converso com você, estudo o negócio, o público e o que já existe, e defino o que precisa ser resolvido.'],
+  ['Organizar', 'Estrutura e fluxos', 'Organizo o conteúdo, os caminhos e as regras antes de pensar no visual.'],
+  ['Desenhar', 'Design e protótipo', 'Marca, interface e protótipo navegável, para validar antes de construir.'],
+  ['Entregar', 'Entrega e acompanhamento', 'Desenvolvo ou acompanho a implementação, publico e ajusto depois da entrega.'],
 ];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,114 +27,203 @@ const jsonLd = {
   name: `${SITE.nome} — Product designer`,
   url: SITE.url,
   description: SITE.descricao,
-  founder: { '@type': 'Person', name: 'Samuel Pádua Xavier', sameAs: [SITE.linkedin] },
+  founder: { '@type': 'Person', name: 'Samuel Pádua Xavier', sameAs: [SITE.linkedin, SITE.behance, SITE.github] },
   areaServed: 'BR',
 };
 const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.';
 ---
-<Base title="Samuel Pádua — Product designer: marcas, sites e produtos digitais" description={SITE.descricao} jsonLd={jsonLd}>
-  <section id="hero" class="hero">
-    <div class="hero__texto">
-      <p class="etiqueta hero__estudio"><span class="ponto" aria-hidden="true"></span>Product designer · marca, interface e código</p>
-      <h1>Design que deixa claro o que o seu negócio faz.</h1>
-      <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Crio marcas, sites e produtos digitais que simplificam processos e deixam a informação mais clara, do entendimento do negócio à entrega no ar. Você fala direto comigo do começo ao fim.</p>
-      <div class="hero__acoes">
-        <a class="btn btn--primario" href={whatsappLink(msg)}>Vamos conversar</a>
-        <a class="btn" href="/portfolio">Ver portfólio</a>
+<Base title="Samuel Pádua — Product designer: marcas, sites e produtos digitais" description={SITE.descricao} jsonLd={jsonLd} tema="claro">
+  <section id="hero" class="hero painel tema-escuro">
+    <Image src={arte} alt="" class="hero__arte" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="hero__conteudo">
+      <div class="hero__topo">
+        <p class="pill">Product designer · marca, interface e código</p>
+        <h1>Design que deixa claro <span class="enfase">o que o seu negócio faz.</span></h1>
       </div>
-      <ul class="hero__dados" aria-label="Em números">
-        <li><strong>Design + código</strong> do fluxo à implementação</li>
-        <li><strong>Saúde e tecnologia</strong> entre os clientes</li>
-      </ul>
-    </div>
-    <figure class="hero__foto">
-      <Image src={samuel} alt="Samuel Pádua no seu estúdio de trabalho" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 48vw" loading="eager" fetchpriority="high" />
-      <figcaption class="etiqueta">Samuel Pádua · designer</figcaption>
-    </figure>
-  </section>
-
-  <section id="clientes" class="clientes" aria-label="Clientes">
-    <div class="marquee">
-      {[0, 1].map((copia) => (
-        <ul aria-hidden={copia === 1 ? 'true' : undefined}>
-          {logos.map((c) => <li><Image src={c.logo} alt={copia === 0 ? c.logoAlt : ''} height={40} /></li>)}
-        </ul>
-      ))}
+      <div class="hero__base">
+        <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Crio marcas, sites e produtos digitais que simplificam processos e deixam a informação mais clara, do entendimento do negócio à entrega no ar. Você fala direto comigo do começo ao fim.</p>
+        <div class="hero__acoes">
+          <a class="btn btn--primario" href={whatsappLink(msg)}>Vamos conversar <span class="seta" aria-hidden="true">↗</span></a>
+          <a class="btn btn--contorno" href="/portfolio">Ver portfólio</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="destaques" class="secao container">
-    <div class="cab"><div><p class="etiqueta">Portfólio</p><h2 data-revela>Marca, site e produto pensados juntos.</h2></div><a class="btn" href="/portfolio">Ver todos os casos</a></div>
+  <section id="clientes" class="clientes" aria-label="Clientes e frentes de trabalho">
+    <div class="container clientes__logos">
+      <p class="etiqueta">Marcas que já passaram por aqui</p>
+      <ul>{logos.map((c) => <li><Image src={c.logo} alt={c.logoAlt} height={40} /></li>)}</ul>
+    </div>
+    <div class="palavras" aria-label="Frentes de trabalho">
+      <div class="palavras__trilho">
+        {[0, 1].map((copia) => (
+          <ul aria-hidden={copia === 1 ? 'true' : undefined}>
+            {PALAVRAS.map((p) => <li>{p}<span class="palavras__sinal" aria-hidden="true">✳</span></li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="destaques" class="destaques painel tema-escuro">
+    <div class="cab">
+      <div>
+        <p class="pill">Portfólio</p>
+        <h2 class="titulo-duplo" data-revela><span>Marca, site e produto.</span> <span class="enfase">Pensados juntos.</span></h2>
+      </div>
+      <a class="btn btn--contorno" href="/portfolio">Ver todos os casos <span class="seta" aria-hidden="true">↗</span></a>
+    </div>
     <div class="grade">{destaques.map((c, i) => <CasoCard caso={c} grande={i === 0 || i === 3} />)}</div>
   </section>
 
-
   <Servicos />
 
-  <section id="processo" class="secao container">
-    <p class="etiqueta">Processo</p>
-    <h2 data-revela>Do entendimento do negócio à entrega no ar.</h2>
-    <ol class="passos">{PASSOS.map(([t, d]) => <li data-revela><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  <section id="processo" class="processo painel tema-claro tema-tinta">
+    <div class="processo__cab">
+      <p class="pill">Processo</p>
+      <h2 class="titulo-duplo" data-revela><span>Do entendimento do negócio</span> <span class="enfase">à entrega no ar.</span></h2>
+    </div>
+    <ol class="passos">
+      {PASSOS.map(([rotulo, titulo, texto], i) => (
+        <li data-revela>
+          <span class="passo__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <p class="etiqueta">{String(i + 1).padStart(2, '0')} / {rotulo}</p>
+            <h3>{titulo}</h3>
+            <p class="passo__texto">{texto}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
+  <section id="sobre" class="secao container sobre">
+    <figure class="retrato">
+      <div class="retrato__foto">
+        <Image src={samuel} alt="Samuel Pádua, product designer, sorrindo no seu estúdio de trabalho" widths={[480, 800, 1120]} sizes="(max-width: 900px) 92vw, 40vw" />
+      </div>
+      <figcaption class="retrato__rotulo">Samuel Pádua · product designer</figcaption>
+      <span class="retrato__selo" aria-hidden="true">✳</span>
+    </figure>
+    <div class="sobre__texto">
+      <p class="pill">Quem faz</p>
+      <h2 class="titulo-duplo" data-revela><span>Quem desenha</span> <span class="enfase">também constrói.</span></h2>
+      <p>Sou product designer com experiência em desenvolvimento. Crio experiências digitais que simplificam processos e deixam a informação mais clara. Meu trabalho vai do entendimento das necessidades e regras de negócio à definição de fluxos, usabilidade e design de interface.</p>
+      <p>Também crio identidades visuais e sites, unindo marca, conteúdo e interface. Uso inteligência artificial e ferramentas atuais para explorar ideias, prototipar e transformar soluções em entregas concretas.</p>
+      <ul class="sobre__links">
+        <li><a class="btn" href={SITE.linkedin}>LinkedIn <span class="seta" aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href={SITE.behance}>Behance <span class="seta" aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href={SITE.github}>GitHub <span class="seta" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
 
   <Depoimentos />
   <Faq />
-  <CtaFinal titulo="Tem um projeto em mente? Vamos conversar." />
+  <CtaFinal titulo="Tem um projeto em mente?" enfase="Vamos conversar." />
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: 1.05fr .95fr; min-height: calc(100svh - 72px); border-bottom: 1px solid var(--linha); }
-  .hero__texto { display: grid; align-content: center; gap: 24px; justify-items: start; padding: clamp(48px, 7vw, 120px) clamp(24px, 4vw, 72px) clamp(48px, 6vw, 96px) max(var(--pad), (100vw - var(--max)) / 2); }
-  .hero__estudio { display: inline-flex; align-items: center; gap: 10px; color: var(--acento-texto); }
-  .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 30%, transparent); }
-  .hero h1 { font-size: clamp(2.4rem, 4.4vw, 4.6rem); max-width: 15ch; }
-  .hero__sub { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texto-2); max-width: 48ch; }
+  /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
+  .hero { position: relative; isolation: isolate; background: #000; min-height: max(640px, calc(100svh - 64px - 3 * var(--respiro))); display: grid; }
+  .hero__arte { position: absolute; z-index: -1; inset: 0 auto 0 9%; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 72% 50%; }
+  .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+    background: linear-gradient(to right, #000 0%, rgba(0, 0, 0, .55) 34%, transparent 58%), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
+  .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 48px; padding: clamp(40px, 5vw, 72px) clamp(24px, 4.5vw, 72px) clamp(28px, 3.5vw, 48px); }
+  .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: start; }
+  .hero h1 { font-size: clamp(2.7rem, 6.4vw, 7rem); line-height: .94; letter-spacing: -.035em; max-width: 12.5ch; }
+  .hero h1 .enfase { display: block; }
+  .hero__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
+  .hero__sub { color: #C9C8D0; max-width: 54ch; font-size: clamp(1rem, 1.15vw, 1.125rem); }
   .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
-  .hero__dados { list-style: none; margin: 12px 0 0; padding: 24px 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 16px 48px; color: var(--texto-2); font-size: .95rem; }
-  .hero__dados strong { display: block; font-family: var(--f-display); font-stretch: 112%; font-size: 1.6rem; color: var(--texto); line-height: 1.1; }
-  .hero__foto { position: relative; margin: 0; overflow: hidden; isolation: isolate; background: var(--fundo-2); }
-  .hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; filter: saturate(.85) contrast(1.05) brightness(.84); }
-  .hero__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(to right, var(--fundo) 0%, transparent 22%),
-      linear-gradient(to top, color-mix(in srgb, var(--fundo) 85%, transparent) 0%, transparent 30%),
-      radial-gradient(70% 60% at 100% 40%, color-mix(in srgb, var(--acento) 30%, transparent), transparent 70%); }
-  .hero__foto figcaption { position: absolute; z-index: 1; left: 32px; bottom: 24px; color: var(--texto-2); }
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; }
-    .hero__foto { order: -1; aspect-ratio: 4 / 4.2; }
-    .hero__foto::after { background: linear-gradient(to top, var(--fundo) 0%, transparent 35%), radial-gradient(70% 60% at 100% 30%, color-mix(in srgb, var(--acento) 26%, transparent), transparent 70%); }
-    .hero__texto { padding: 8px var(--pad) 64px; }
+  @media (max-width: 760px) {
+    .hero { min-height: calc(100svh - 56px - 3 * var(--respiro)); }
+    .hero__arte { inset: 0 0 auto auto; width: 150%; height: 62%; max-width: none; object-position: 78% 50%; }
+    .hero::after { background: linear-gradient(to top, #000 38%, rgba(0, 0, 0, .35) 62%, transparent 85%); }
+    .hero__conteudo { gap: 32px; }
+    .hero__topo { align-content: end; }
+    .hero__arte { left: auto; }
+    .hero__acoes { width: 100%; }
+    .hero__acoes .btn { flex: 1 1 auto; justify-content: center; }
   }
 
-  .clientes { border-block: 1px solid var(--linha); overflow: hidden; padding-block: 28px; }
-  .marquee { display: flex; gap: 64px; width: max-content; }
-  .marquee ul { display: flex; gap: 64px; align-items: center; list-style: none; margin: 0; padding: 0; }
-  .marquee img { height: 40px; width: auto; opacity: .75; filter: grayscale(1) brightness(1.6); }
+  /* Clientes: logos alinhados + faixa de palavras. */
+  .clientes { padding-block: clamp(64px, 8vw, 112px) 0; }
+  .clientes__logos { display: grid; gap: 28px; }
+  .clientes__logos .etiqueta { text-align: center; }
+  .clientes__logos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; align-items: center; gap: 32px 40px; }
+  .clientes__logos img { height: 30px; width: auto; max-width: 100%; filter: grayscale(1) brightness(0); opacity: .6; transition: opacity .3s var(--ease); }
+  .clientes__logos li:hover img { opacity: .9; }
+  @media (max-width: 1100px) { .clientes__logos ul { grid-template-columns: repeat(4, auto); justify-content: space-around; } }
+  @media (max-width: 640px) { .clientes__logos ul { grid-template-columns: 1fr 1fr; justify-items: center; gap: 28px 16px; } .clientes__logos li:last-child { grid-column: 1 / -1; } .clientes__logos img { height: 24px; } }
+
+  .palavras { margin-top: clamp(56px, 7vw, 96px); border-block: 1px solid var(--linha); overflow: hidden; padding-block: clamp(20px, 2.4vw, 32px); }
+  .palavras__trilho { display: flex; width: max-content; }
+  .palavras ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .palavras li { display: flex; align-items: center; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 3.2rem); letter-spacing: -.025em; line-height: 1.1; white-space: nowrap; }
+  .palavras__sinal { color: var(--acento); font-size: .6em; margin-inline: clamp(20px, 2.6vw, 40px); }
   @media (prefers-reduced-motion: no-preference) {
-    .marquee { animation: rolar 40s linear infinite; }
+    .palavras__trilho { animation: rolar 36s linear infinite; }
     @keyframes rolar { to { transform: translateX(-50%); } }
   }
+  /* Movimento reduzido: as seis frentes ficam paradas, centralizadas e quebrando em linhas limpas. */
   @media (prefers-reduced-motion: reduce) {
-    .marquee { width: auto; justify-content: center; flex-wrap: wrap; padding-inline: var(--pad); }
-    .marquee ul[aria-hidden] { display: none; }
-    .marquee ul { display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; align-items: center; gap: 32px 36px; width: 100%; }
-    .marquee img { height: 30px; max-width: 100%; }
-    @media (max-width: 1100px) { .marquee ul { display: flex; flex-wrap: wrap; justify-content: center; } }
+    .palavras__trilho { width: auto; justify-content: center; padding-inline: var(--pad); }
+    .palavras ul[aria-hidden] { display: none; }
+    .palavras ul { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
+    .palavras ul { flex-wrap: nowrap; }
+    .palavras li { font-size: clamp(1.2rem, 1.85vw, 2.1rem); }
+    .palavras__sinal { margin-inline: clamp(14px, 1.7vw, 28px); }
+    .palavras li:last-child .palavras__sinal { display: none; }
+    /* No celular: grade de duas colunas, cada frente com o seu sinal à esquerda. */
+    @media (max-width: 900px) {
+      .palavras__trilho { justify-content: start; }
+      .palavras ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; width: 100%; }
+      .palavras li { font-size: 1.15rem; flex-direction: row-reverse; justify-content: start; white-space: normal; }
+      .palavras__sinal, .palavras li:last-child .palavras__sinal { display: inline; margin: 0 10px 0 0; }
+    }
   }
 
-  .cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
-  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  /* Destaques: painel escuro. */
+  .destaques { padding: clamp(56px, 8vw, 120px) clamp(16px, 4vw, 64px); margin-block: clamp(40px, 5vw, 72px) 0; }
+  .cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 4vw, 56px); flex-wrap: wrap; }
+  .cab > div { display: grid; gap: 24px; justify-items: start; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .grade :global(.card--grande) { grid-column: span 2; }
+  @media (max-width: 900px) { .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; } }
 
-  .passos { list-style: none; padding: 0; margin: 48px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; counter-reset: n; }
-  .passos li { counter-increment: n; padding: 28px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo-2); display: grid; gap: 12px; align-content: start; }
-  .passos li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-mono); color: var(--acento-texto); }
-  .passos p { color: var(--texto-2); }
-
-
+  /* Processo: painel tingido de azul, passos ligados por uma linha tracejada. */
+  .processo { padding: clamp(56px, 8vw, 120px) clamp(24px, 5vw, 80px); }
+  .processo__cab { display: grid; gap: 24px; justify-items: start; }
+  .passos { position: relative; list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .passos::before { content: ''; position: absolute; top: 23px; left: 24px; right: calc((100% - 96px) / 4 - 24px); border-top: 2px dashed rgba(53, 110, 195, .45); }
+  .passos li { position: relative; display: grid; gap: 28px; align-content: start; }
+  .passos li > div { display: grid; gap: 10px; }
+  .passo__num { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #0E0E12; color: #fff; font-family: var(--f-mono); font-size: .85rem; box-shadow: 0 0 0 8px var(--fundo); }
+  .passos .etiqueta { color: var(--acento-texto); }
+  .passos h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); }
+  .passo__texto { color: var(--texto-2); }
   @media (max-width: 900px) {
-    .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; }
+    .passos { grid-template-columns: 1fr; gap: 36px; }
+    .passos::before { display: none; }
+    .passos li:not(:last-child)::after { content: ''; position: absolute; left: 23px; top: 56px; bottom: -28px; border-left: 2px dashed rgba(53, 110, 195, .45); }
+    .passos li { grid-template-columns: 48px 1fr; gap: 20px; }
   }
+
+  /* Sobre: cartão-retrato emoldurado ao lado do texto. */
+  .sobre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .retrato { position: relative; margin: 0; padding: 10px; border-radius: 32px; background: var(--fundo-2); border: 1px solid var(--linha); box-shadow: 0 40px 80px -48px rgba(14, 14, 18, .45); rotate: -1.5deg; }
+  .retrato__foto { position: relative; overflow: hidden; border-radius: 24px; aspect-ratio: 4 / 5; }
+  .retrato__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .retrato__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(75% 55% at 50% 42%, transparent 55%, rgba(14, 14, 18, .28) 100%), linear-gradient(to top, rgba(14, 14, 18, .62) 0%, transparent 30%); }
+  .retrato__rotulo { position: absolute; left: 30px; bottom: 30px; padding: .6em 1.1em; border-radius: 999px; background: rgba(14, 14, 18, .55); backdrop-filter: blur(10px); color: #fff; font-family: var(--f-mono); font-size: var(--t-mini); letter-spacing: .08em; text-transform: uppercase; }
+  .retrato__selo { position: absolute; top: -18px; right: -18px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--acento); color: #fff; font-size: 1.6rem; box-shadow: 0 12px 30px -12px rgba(53, 110, 195, .8); }
+  .sobre__texto { display: grid; gap: 24px; justify-items: start; }
+  .sobre__texto > p:not(.pill) { color: var(--texto-2); font-size: clamp(1.02rem, 1.2vw, 1.15rem); max-width: 54ch; }
+  .sobre__texto > h2 + p { color: var(--texto); }
+  .sobre__links { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .sobre__links .btn { padding: .75em 1.25em; }
+  @media (max-width: 900px) { .sobre { grid-template-columns: 1fr; } .retrato { rotate: 0deg; max-width: 520px; } .retrato__selo { top: -12px; right: -6px; width: 52px; height: 52px; } }
 </style>

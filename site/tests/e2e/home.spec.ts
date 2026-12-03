@@ -6,11 +6,24 @@ test.describe('home', () => {
   test('hero com headline e CTA para WhatsApp', async ({ page }) => {
     await expect(page.locator('h1')).toContainText('Design que deixa claro');
     await expect(page.getByRole('link', { name: 'Vamos conversar' }).first()).toHaveAttribute('href', /wa\.me\/5516982006729/);
+    await expect(page.locator('#hero a[href="/portfolio"]')).toBeVisible();
   });
 
   test('seções na ordem da spec', async ({ page }) => {
     const ids = await page.$$eval('main section[id]', (s) => s.map((x) => x.id));
-    expect(ids).toEqual(['hero', 'clientes', 'destaques', 'servicos', 'processo', 'depoimentos', 'faq', 'cta']);
+    expect(ids).toEqual(['hero', 'clientes', 'destaques', 'servicos', 'processo', 'sobre', 'depoimentos', 'faq', 'cta']);
+  });
+
+  test('página clara com seções escuras alternadas', async ({ page }) => {
+    await expect(page.locator('html')).toHaveClass(/tema-claro/);
+    for (const id of ['hero', 'destaques', 'depoimentos', 'cta']) await expect(page.locator(`#${id}`)).toHaveClass(/tema-escuro/);
+  });
+
+  test('faixa de clientes com logos e as seis frentes de trabalho', async ({ page }) => {
+    await expect(page.locator('#clientes .clientes__logos img')).toHaveCount(7);
+    const frentes = page.locator('#clientes .palavras ul:not([aria-hidden]) li');
+    await expect(frentes).toHaveCount(6);
+    await expect(frentes.first()).toContainText('Product design');
   });
 
   test('4 cases em destaque e link para todos', async ({ page }) => {
@@ -18,14 +31,34 @@ test.describe('home', () => {
     await expect(page.locator('#destaques a[href="/portfolio"]')).toBeVisible();
   });
 
-  test('5 serviços e FAQ abrem', async ({ page }) => {
-    await expect(page.locator('#servicos details')).toHaveCount(5);
+  test('5 serviços em cards, com título e texto', async ({ page }) => {
+    const cards = page.locator('#servicos .servico');
+    await expect(cards).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
+      await expect(cards.nth(i).locator('h3')).not.toBeEmpty();
+      await expect(cards.nth(i).locator('.servico__texto')).toBeVisible();
+    }
+  });
+
+  test('processo com 4 passos', async ({ page }) => {
+    await expect(page.locator('#processo .passos > li')).toHaveCount(4);
+  });
+
+  test('FAQ abre', async ({ page }) => {
     const item = page.locator('#faq details').first();
     await item.locator('summary').click();
     await expect(item).toHaveAttribute('open', '');
   });
 
-  test('foto do Samuel presente', async ({ page }) => {
-    await expect(page.locator('#hero img')).toHaveAttribute('alt', /Samuel Pádua/);
+  test('sobre: foto do Samuel e links profissionais', async ({ page }) => {
+    await expect(page.locator('#sobre img')).toHaveAttribute('alt', /Samuel Pádua/);
+    await expect(page.locator('#sobre a[href*="linkedin.com/in/osamuelpadua"]')).toBeVisible();
+    await expect(page.locator('#sobre a[href="https://www.behance.net/osamuelpadua"]')).toBeVisible();
+    await expect(page.locator('#sobre a[href="https://github.com/osamuelpadua"]')).toBeVisible();
+  });
+
+  test('nada vaza na horizontal', async ({ page }) => {
+    const largura = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(largura).toBeLessThanOrEqual(0);
   });
 });

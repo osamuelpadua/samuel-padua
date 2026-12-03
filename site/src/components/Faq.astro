@@ -1,4 +1,5 @@
 ---
+import { whatsappLink } from '../data/site';
 const FAQ = [
   { p: 'Quanto tempo leva?', r: 'Um site leva em média de 15 a 20 dias úteis. Marca e site juntos, de 4 a 6 semanas. Produtos e sistemas dependem do escopo, e o prazo exato sai na proposta.' },
   { p: 'Quanto custa?', r: 'Depende do projeto. Depois de uma conversa para entender o que você precisa, você recebe uma proposta fechada, sem surpresas.' },
@@ -8,18 +9,29 @@ const FAQ = [
   { p: 'Preciso ter uma marca antes do site?', r: 'Não. Dá para criar a marca e o site juntos, ou usar a sua marca atual se ela já funcionar bem.' },
 ];
 ---
-<section id="faq" class="secao container">
-  <p class="etiqueta">Dúvidas</p>
-  <h2 data-revela>Perguntas frequentes</h2>
+<section id="faq" class="secao container faq">
+  <div class="faq__cab">
+    <p class="pill">Dúvidas</p>
+    <h2 class="titulo-duplo" data-revela><span>Perguntas</span> <span class="enfase">frequentes.</span></h2>
+    <p class="faq__texto">Não achou a sua? Pergunte direto no <a href={whatsappLink('Olá, Samuel! Tenho uma dúvida sobre um projeto.')}>WhatsApp</a>, eu mesmo respondo.</p>
+  </div>
   <div class="lista">
-    {FAQ.map((f) => <details><summary>{f.p}<span aria-hidden="true">+</span></summary><p>{f.r}</p></details>)}
+    {FAQ.map((f) => <details><summary>{f.p}<span class="mais" aria-hidden="true"></span></summary><p>{f.r}</p></details>)}
   </div>
 </section>
 <style>
-  .lista { margin-top: 40px; border-top: 1px solid var(--linha); max-width: 900px; }
+  .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .faq__cab { display: grid; gap: 24px; justify-items: start; position: sticky; top: 120px; }
+  .faq__texto { color: var(--texto-2); max-width: 32ch; }
+  .faq__texto a { color: var(--acento-texto); font-weight: 600; }
+  .lista { border-top: 1px solid var(--linha); }
   details { border-bottom: 1px solid var(--linha); }
-  summary { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0; cursor: pointer; list-style: none; font-size: 1.2rem; font-weight: 600; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; cursor: pointer; list-style: none; font-size: clamp(1.05rem, 1.3vw, 1.25rem); font-weight: 600; }
   summary::-webkit-details-marker { display: none; }
-  summary span { color: var(--acento-texto); }
-  details p { padding-bottom: 24px; color: var(--texto-2); max-width: 65ch; }
+  .mais { flex: none; position: relative; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linha); transition: background .3s var(--ease), transform .3s var(--ease); }
+  .mais::before, .mais::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; }
+  .mais::after { rotate: 90deg; }
+  details[open] .mais { background: var(--acento); color: #fff; border-color: transparent; transform: rotate(45deg); }
+  details p { padding: 0 56px 26px 0; color: var(--texto-2); max-width: 62ch; }
+  @media (max-width: 900px) { .faq { grid-template-columns: 1fr; } .faq__cab { position: static; } details p { padding-right: 0; } }
 </style>
