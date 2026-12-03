@@ -114,7 +114,10 @@ const msg = 'Olá, Samuel! Quero um diagnóstico da minha presença digital.';
   @media (prefers-reduced-motion: reduce) {
     .marquee { width: auto; justify-content: center; flex-wrap: wrap; }
     .marquee ul[aria-hidden] { display: none; }
-    .marquee ul { flex-wrap: wrap; justify-content: center; }
+    .marquee ul { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; justify-items: center; gap: 32px 40px; width: 100%; }
+    .marquee img { height: 34px; max-width: 100%; }
+    @media (max-width: 1100px) { .marquee ul { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .marquee ul { grid-template-columns: repeat(2, 1fr); } }
   }
 
   .cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 48px; flex-wrap: wrap; }
