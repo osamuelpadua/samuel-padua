@@ -6,16 +6,14 @@ import { getCasos } from '../lib/colecao';
 import { tiposDeEntrega, ROTULO_ENTREGA, ROTULO_CATEGORIA } from '../lib/casos';
 
 const casos = await getCasos();
-const saude = casos.filter((c) => !c.foraDaSaude);
-const fora = casos.filter((c) => c.foraDaSaude);
-const categorias = [...new Set(saude.map((c) => c.categoria))] as (keyof typeof ROTULO_CATEGORIA)[];
+const categorias = [...new Set(casos.map((c) => c.categoria))] as (keyof typeof ROTULO_CATEGORIA)[];
 const entregas = tiposDeEntrega(casos);
 ---
-<Base title="Casos — Samuel Pádua" description="Marcas, sites e presença digital criados para fisioterapeutas, médicos e clínicas.">
+<Base title="Portfólio — Samuel Pádua" description="Marcas, sites, interfaces e produtos digitais criados por Samuel Pádua.">
   <section class="secao container topo-port">
     <p class="etiqueta">Portfólio</p>
-    <h1 data-revela>Casos</h1>
-    <p class="sub">Marcas, sites e presença no Google para profissionais de saúde. Cada caso mostra tudo o que foi entregue.</p>
+    <h1 data-revela>Portfólio</h1>
+    <p class="sub">Marcas, sites e produtos digitais. Cada caso mostra o problema, as decisões e tudo o que foi entregue.</p>
     <p class="etiqueta" data-contador>{casos.length} casos</p>
     <div class="filtros" data-filtros hidden>
       <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
@@ -25,15 +23,9 @@ const entregas = tiposDeEntrega(casos);
   </section>
 
   <section class="container grade">
-    {saude.map((c, i) => <CasoCard caso={c} grande={i % 3 === 0} />)}
+    {casos.map((c, i) => <CasoCard caso={c} grande={i % 3 === 0} />)}
   </section>
 
-  {fora.length > 0 && (
-    <section class="container fora">
-      <p class="etiqueta divisor" data-divisor="fora">Fora da saúde</p>
-      <div class="grade">{fora.map((c) => <CasoCard caso={c} />)}</div>
-    </section>
-  )}
 
   <CtaFinal />
 </Base>
@@ -47,7 +39,6 @@ const entregas = tiposDeEntrega(casos);
   .filtros button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
   .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .grade :global(.card--grande) { grid-column: span 2; }
-  .fora { margin-top: 96px; }
   .divisor { padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--linha); }
   .divisor[hidden] { display: none; }
   @media (max-width: 900px) { .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; } }

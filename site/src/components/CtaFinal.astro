@@ -1,13 +1,13 @@
 ---
 import { whatsappLink } from '../data/site';
 interface Props { titulo?: string; id?: string }
-const { titulo = 'Sua clínica pode ser o próximo caso.', id = 'cta' } = Astro.props;
+const { titulo = 'Seu projeto pode ser o próximo caso.', id = 'cta' } = Astro.props;
 ---
 <section id={id} class="secao container cta">
   <p class="etiqueta">Vamos conversar</p>
   <h2 data-revela>{titulo}</h2>
-  <p class="cta__texto">Não precisa ter tudo pronto. Começamos por um diagnóstico da sua presença: marca, site, Google e Instagram.</p>
-  <a class="btn btn--primario" href={whatsappLink('Olá, Samuel! Quero um diagnóstico da minha presença digital.')}>Quero um diagnóstico da minha presença</a>
+  <p class="cta__texto">Não precisa ter tudo definido. Me conta o que você precisa e a gente acha o caminho junto: marca, site, produto ou tudo isso.</p>
+  <a class="btn btn--primario" href={whatsappLink('Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.')}>Vamos conversar</a>
 </section>
 <style>
   .cta { display: grid; gap: 24px; justify-items: start; }

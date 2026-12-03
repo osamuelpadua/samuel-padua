@@ -3,11 +3,11 @@ export const SITE = {
   url: 'https://samuelpadua.com.br',
   whatsapp: '5516982006729',
   linkedin: 'https://www.linkedin.com/in/osamuelpadua/',
-  descricao: 'Marca, site e Google para fisioterapeutas, médicos e clínicas.',
+  descricao: 'Product designer com experiência em desenvolvimento. Marcas, sites, interfaces e produtos digitais, do entendimento do negócio à entrega no ar.',
 } as const;
 
 export const NAV = [
-  { href: '/portfolio', rotulo: 'Casos' },
+  { href: '/portfolio', rotulo: 'Portfólio' },
   { href: '/#servicos', rotulo: 'Serviços' },
   { href: '/#processo', rotulo: 'Processo' },
   { href: '/#faq', rotulo: 'Dúvidas' },

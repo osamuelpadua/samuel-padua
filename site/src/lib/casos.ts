@@ -14,7 +14,7 @@ export const ROTULO_CATEGORIA = {
   fisioterapia: 'Fisioterapia',
   clinica: 'Clínica',
   medicina: 'Medicina',
-  'fora-da-saude': 'Fora da saúde',
+  'fora-da-saude': 'Tecnologia',
 } as const;
 
 export interface CasoBase {

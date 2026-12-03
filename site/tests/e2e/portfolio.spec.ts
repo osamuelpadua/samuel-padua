@@ -18,9 +18,9 @@ test.describe('portfólio', () => {
     await expect(page.locator('.card:visible')).toHaveCount(7);
   });
 
-  test('Leavory fica depois do divisor "Fora da saúde"', async ({ page }) => {
-    const ordem = await page.$$eval('[data-divisor], .card', (els) => els.map((e) => e.getAttribute('data-divisor') ?? e.getAttribute('data-id')));
-    expect(ordem.indexOf('fora')).toBeLessThan(ordem.indexOf('leavory'));
+  test('Leavory aparece na mesma grade dos outros casos', async ({ page }) => {
+    await expect(page.locator('.grade .card[data-id="leavory"]')).toHaveCount(1);
+    await expect(page.locator('[data-divisor]')).toHaveCount(0);
   });
 
   test('sem JS, todos os casos aparecem', async ({ browser }) => {

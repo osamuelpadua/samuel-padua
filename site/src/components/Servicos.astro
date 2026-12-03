@@ -1,15 +1,15 @@
 ---
 const SERVICOS = [
-  { titulo: 'Sites e landing pages', texto: 'Site institucional ou página de um tratamento específico, escrito na língua do paciente e pensado para levar ao WhatsApp.' },
-  { titulo: 'Identidade visual', texto: 'Logo, paleta, tipografia e manual de marca. Uma imagem que transmite especialidade antes da primeira consulta.' },
-  { titulo: 'Sistemas e CRM', texto: 'Agendamento online, cadastro de pacientes e painéis simples para a rotina da clínica.' },
-  { titulo: 'Kit de presença', texto: 'Templates de Instagram, página de links e materiais para pedir avaliações no Google, tudo com a sua marca.' },
-  { titulo: 'SEO, Google e IA', texto: 'Perfil do Google Meu Negócio, SEO local e dados estruturados para ser encontrado no Google e citado por ferramentas de IA.' },
+  { titulo: 'Product design e UX/UI', texto: 'Entendo as necessidades das pessoas e as regras do negócio, defino fluxos e desenho interfaces para computador e celular. Também analiso produtos que já existem para achar onde o usuário trava.' },
+  { titulo: 'Identidade visual', texto: 'Logo, paleta, tipografia, aplicações e manual de marca. Uma imagem própria, que comunica o valor do negócio antes da primeira conversa.' },
+  { titulo: 'Sites e landing pages', texto: 'Marca, conteúdo e interface pensados juntos, em páginas rápidas e claras que levam o visitante a agir.' },
+  { titulo: 'Sistemas e produtos digitais', texto: 'Agendamento, CRM, painéis e ferramentas internas, do protótipo ao código. Como também desenvolvo, desenho já pensando na implementação.' },
+  { titulo: 'SEO, Google e IA', texto: 'Google Meu Negócio, SEO e dados estruturados para ser encontrado no Google e citado por ferramentas de IA.' },
 ];
 ---
 <section id="servicos" class="secao container">
-  <p class="etiqueta">Serviços</p>
-  <h2 data-revela>Tudo o que a sua presença precisa, com a mesma assinatura.</h2>
+  <p class="etiqueta">O que eu entrego</p>
+  <h2 data-revela>Da estratégia à interface, e da interface ao código.</h2>
   <div class="lista">
     {SERVICOS.map((s, i) => (
       <details name="servicos" open={i === 0}>
