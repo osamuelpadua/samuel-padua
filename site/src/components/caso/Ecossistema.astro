@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import { ROTULO_ENTREGA } from '../../lib/casos';
+import type { Caso } from '../../lib/colecao';
+interface Props { caso: Caso }
+const { caso } = Astro.props;
+const extras = caso.entregas.filter((e) => e.tipo !== 'marca' && e.tipo !== 'site');
+---
+<section id="ecossistema" class="secao container">
+  <p class="etiqueta">O ecossistema</p>
+  <h2 data-revela>Tudo falando a mesma língua.</h2>
+  <ol class="eco">
+    {caso.entregas.map((e) => (
+      <li class="eco__item" data-revela>
+        <p class="etiqueta etiqueta--cor">{ROTULO_ENTREGA[e.tipo]}</p>
+        <p class="eco__titulo">{e.titulo}</p>
+        {e.link && <a href={e.link} target="_blank" rel="noopener">Ver ↗</a>}
+      </li>
+    ))}
+  </ol>
+  {extras.some((e) => e.imagem) && (
+    <div class="eco__imagens">
+      {extras.filter((e) => e.imagem).map((e) => (
+        <figure><Image src={e.imagem!} alt={e.alt!} widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 50vw" /><figcaption class="etiqueta">{e.titulo}</figcaption></figure>
+      ))}
+    </div>
+  )}
+</section>
+<style>
+  .eco { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; list-style: none; padding: 0; margin: 40px 0 0; background: var(--linha); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+  .eco__item { background: var(--fundo); padding: 28px; display: grid; gap: 10px; align-content: start; min-height: 180px; }
+  .eco__titulo { font-family: var(--f-display); font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+  .eco__item a { color: var(--cor-cliente); text-decoration: none; }
+  .eco__imagens { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 32px; }
+  figure { margin: 0; display: grid; gap: 10px; }
+  figure img { border-radius: var(--raio); }
+</style>

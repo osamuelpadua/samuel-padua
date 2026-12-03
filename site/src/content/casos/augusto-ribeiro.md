@@ -1,0 +1,42 @@
+---
+cliente: Dr. Augusto Ribeiro
+resumo: Marca, site e página de links para um fisioterapeuta especialista em coluna e dor em Campinas, pensados para quem chega com dor e precisa confiar rápido.
+especialidade: Fisioterapia · coluna e dor
+categoria: fisioterapia
+cidade: Campinas/SP
+ano: 2026
+ordem: 1
+destaque: true
+tecnologia: HTML estático · SEO local · llms.txt
+logo: ../../assets/casos/augusto-ribeiro/logo.svg
+logoAlt: Logo do Dr. Augusto Ribeiro
+capa: ../../assets/casos/augusto-ribeiro/site-desktop.png
+capaAlt: Site do Dr. Augusto Ribeiro
+cores: { principal: "#D6F27F", fundo: "#24473D", texto: "#F4F6EF" }
+paleta:
+  - { nome: Verde profundo, hex: "#24473D" }
+  - { nome: Lima, hex: "#D6F27F" }
+  - { nome: Oliva, hex: "#5E7A0E" }
+tipografia:
+  - { nome: Archivo, uso: Títulos e texto, arquivo: /fonts/casos/archivo-augusto.woff2 }
+cenario:
+  titulo: Referência em coluna em Campinas. Invisível para quem procura no Google.
+  texto: Os pacientes chegavam por indicação e pelo Instagram, mas quem pesquisava "fisioterapeuta para hérnia de disco em Campinas" não encontrava o Dr. Augusto. Faltava uma marca que transmitisse especialidade e um site que explicasse o tratamento antes da primeira consulta.
+desafios:
+  - Traduzir a especialidade em coluna e dor numa marca própria, longe do clichê de coluna vertebral azul.
+  - Explicar hérnia de disco, ciático, lombar e cervical em linguagem de paciente.
+  - Levar ao WhatsApp em um toque, com a mensagem já pronta.
+  - Aparecer nas buscas locais e ser lido por ferramentas de IA.
+resultado:
+  titulo: Uma presença que explica antes de o paciente perguntar.
+  texto: Marca, site e página de links falam a mesma língua. O paciente entende o tratamento, vê o consultório e chega ao WhatsApp já sabendo o que esperar.
+site:
+  url: https://www.draugustoribeiro.com.br/
+  desktop: ../../assets/casos/augusto-ribeiro/site-desktop.png
+  mobile: ../../assets/casos/augusto-ribeiro/site-mobile.png
+entregas:
+  - { tipo: marca, titulo: Identidade visual }
+  - { tipo: site, titulo: Site institucional, link: "https://www.draugustoribeiro.com.br/" }
+  - { tipo: links, titulo: Página de links para o Instagram }
+  - { tipo: google, titulo: SEO local e dados estruturados }
+---

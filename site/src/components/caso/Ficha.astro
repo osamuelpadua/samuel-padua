@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Etiquetas from '../Etiquetas.astro';
+import type { Caso } from '../../lib/colecao';
+interface Props { caso: Caso; numero: number }
+const { caso, numero } = Astro.props;
+const meta = [
+  ['Ano', String(caso.ano)],
+  ['Especialidade', caso.especialidade],
+  ['Cidade', caso.cidade],
+  ['Tecnologia', caso.tecnologia],
+];
+---
+<section id="ficha" class="secao container ficha">
+  <p class="etiqueta etiqueta--cor">Caso {String(numero).padStart(2, '0')}</p>
+  <div class="ficha__topo">
+    <h1 data-revela>{caso.cliente}</h1>
+    <Image src={caso.logo} alt={caso.logoAlt} class="ficha__logo" width={220} />
+  </div>
+  <p class="ficha__resumo" data-revela>{caso.resumo}</p>
+  <dl class="ficha__meta">
+    {meta.map(([k, v]) => <div><dt class="etiqueta">{k}</dt><dd>{v}</dd></div>)}
+    <div><dt class="etiqueta">Entregas</dt><dd><Etiquetas tipos={caso.entregas.map((e) => e.tipo)} /></dd></div>
+  </dl>
+</section>
+<style>
+  .ficha__topo { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-top: 16px; }
+  .ficha__logo { width: clamp(120px, 16vw, 220px); height: auto; }
+  .ficha__resumo { max-width: 62ch; margin-top: 32px; color: var(--texto-2); font-size: 1.2rem; }
+  .ficha__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin: 56px 0 0; padding-top: 24px; border-top: 1px solid var(--linha); }
+  dd { margin: 6px 0 0; }
+  @media (max-width: 760px) { .ficha__topo { flex-direction: column-reverse; align-items: start; } }
+</style>

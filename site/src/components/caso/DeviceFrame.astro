@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+interface Props { desktop: ImageMetadata; mobile: ImageMetadata; url: string; cliente: string }
+const { desktop, mobile, url, cliente } = Astro.props;
+const dominio = new URL(url).hostname.replace(/^www\./, '');
+---
+<div class="molduras">
+  <figure class="moldura moldura--desktop">
+    <div class="moldura__barra" aria-hidden="true"><span></span><span></span><span></span><p>{dominio}</p></div>
+    <div class="moldura__tela" tabindex="0" aria-label={`Site de ${cliente}, role para ver a página inteira`}>
+      <Image src={desktop} alt={`Página inicial do site de ${cliente} no computador`} widths={[720, 1080, 1440]} sizes="(max-width: 900px) 100vw, 70vw" />
+    </div>
+  </figure>
+  <figure class="moldura moldura--mobile">
+    <div class="moldura__tela" tabindex="0" aria-label={`Site de ${cliente} no celular, role para ver`}>
+      <Image src={mobile} alt={`Site de ${cliente} no celular`} widths={[390, 780]} sizes="300px" />
+    </div>
+  </figure>
+  <a class="btn molduras__link" href={url} target="_blank" rel="noopener">Ver site ao vivo ↗</a>
+</div>
+<style>
+  .molduras { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+  .moldura { margin: 0; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; background: var(--fundo-3); box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+  .moldura__barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--linha); }
+  .moldura__barra span { width: 10px; height: 10px; border-radius: 50%; background: var(--linha); }
+  .moldura__barra p { margin-left: 12px; font-family: var(--f-mono); font-size: var(--t-mini); color: var(--texto-2); }
+  .moldura__tela { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .moldura--desktop .moldura__tela { height: min(70vh, 640px); }
+  .moldura--mobile { width: 280px; border-radius: 36px; padding: 10px; }
+  .moldura--mobile .moldura__tela { height: 560px; border-radius: 28px; }
+  .molduras__link { grid-column: 1 / -1; justify-self: start; }
+  @media (max-width: 900px) { .molduras { grid-template-columns: 1fr; } .moldura--mobile { display: none; } }
+</style>

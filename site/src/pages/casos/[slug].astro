@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Ficha from '../../components/caso/Ficha.astro';
+import StyleGuide from '../../components/caso/StyleGuide.astro';
+import DeviceFrame from '../../components/caso/DeviceFrame.astro';
+import Ecossistema from '../../components/caso/Ecossistema.astro';
+import ProximoCaso from '../../components/caso/ProximoCaso.astro';
+import CtaFinal from '../../components/CtaFinal.astro';
+import { getCasos, type Caso } from '../../lib/colecao';
+import { proximo } from '../../lib/casos';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const casos = await getCasos();
+  return casos.map((caso, i) => ({ params: { slug: caso.id }, props: { caso, prox: proximo(casos, caso.id), numero: i + 1 } }));
+}
+
+interface Props { caso: Caso; prox: Caso; numero: number }
+const { caso, prox, numero } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${caso.cliente} — case`,
+  description: caso.resumo,
+  creator: { '@type': 'Person', name: SITE.nome, url: SITE.url },
+  dateCreated: String(caso.ano),
+  url: `${SITE.url}/casos/${caso.id}`,
+};
+---
+<Base title={`${caso.cliente} — Case · Samuel Pádua`} description={caso.resumo} corCliente={caso.cores.principal} ogImage={caso.capa.src} jsonLd={jsonLd}>
+  <Ficha caso={caso} numero={numero} />
+
+  <section id="capa" class="capa">
+    <Image src={caso.capa} alt={caso.capaAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </section>
+
+  <section id="cenario" class="secao container texto-tese">
+    <p class="etiqueta">O cenário</p>
+    <h2 data-revela>{caso.cenario.titulo}</h2>
+    <p>{caso.cenario.texto}</p>
+  </section>
+
+  <StyleGuide caso={caso} />
+
+  {caso.aplicacoes.length > 0 && (
+    <div class="container aplicacoes">
+      {caso.aplicacoes.map((a) => <Image src={a.imagem} alt={a.alt} widths={[700, 1200]} sizes="(max-width: 760px) 100vw, 50vw" data-revela />)}
+    </div>
+  )}
+
+  <section id="desafios" class="secao container">
+    <p class="etiqueta">Desafios</p>
+    <h2 data-revela>O que precisava resolver</h2>
+    <ol class="desafios">{caso.desafios.map((d) => <li data-revela>{d}</li>)}</ol>
+    {caso.site && <DeviceFrame desktop={caso.site.desktop} mobile={caso.site.mobile} url={caso.site.url} cliente={caso.cliente} />}
+  </section>
+
+  <Ecossistema caso={caso} />
+
+  <section id="resultado" class="secao container texto-tese">
+    <p class="etiqueta">Resultados</p>
+    <h2 data-revela>{caso.resultado.titulo}</h2>
+    <p>{caso.resultado.texto}</p>
+    {caso.depoimento && (
+      <blockquote class="depo"><p>“{caso.depoimento.texto}”</p><footer class="etiqueta">{caso.depoimento.autor} · Avaliação no Google</footer></blockquote>
+    )}
+  </section>
+
+  <CtaFinal />
+  <ProximoCaso prox={prox} />
+</Base>
+
+<style>
+  .capa img { width: 100%; max-height: 92vh; object-fit: cover; }
+  .texto-tese { display: grid; gap: 24px; }
+  .texto-tese > h2, .texto-tese > .depo { max-width: 980px; }
+  .texto-tese > p:not(.etiqueta) { color: var(--texto-2); font-size: 1.2rem; max-width: 62ch; }
+  .aplicacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .aplicacoes img { border-radius: var(--raio); width: 100%; }
+  .desafios { counter-reset: d; list-style: none; padding: 0; margin: 40px 0 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .desafios li { counter-increment: d; padding-top: 20px; border-top: 1px solid var(--linha); }
+  .desafios li::before { content: counter(d, decimal-leading-zero); display: block; font-family: var(--f-mono); color: var(--cor-cliente); margin-bottom: 10px; }
+  .depo { margin: 24px 0 0; padding: 32px; border-left: 3px solid var(--cor-cliente); background: var(--fundo-2); border-radius: 0 var(--raio) var(--raio) 0; display: grid; gap: 12px; font-size: 1.2rem; }
+</style>

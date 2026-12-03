@@ -1,0 +1,19 @@
+---
+import type { Caso } from '../../lib/colecao';
+interface Props { prox: Caso }
+const { prox } = Astro.props;
+---
+<section id="proximo" class="proximo" style={`--cor-prox:${prox.cores.principal};--fundo-prox:${prox.cores.fundo}`}>
+  <a href={`/casos/${prox.id}`} class="container proximo__link">
+    <span class="etiqueta">Próximo caso</span>
+    <span class="proximo__nome">{prox.cliente} →</span>
+    <span class="etiqueta">{prox.especialidade} · {prox.cidade}</span>
+  </a>
+</section>
+<style>
+  .proximo { background: var(--fundo-prox); color: #fff; }
+  .proximo__link { display: grid; gap: 16px; padding-block: clamp(80px, 14vw, 180px); text-decoration: none; }
+  .proximo__link .etiqueta { color: color-mix(in srgb, #fff 70%, transparent); }
+  .proximo__nome { font-family: var(--f-display); font-weight: 800; font-size: var(--t-mega); line-height: .95; letter-spacing: -.03em; color: var(--cor-prox); transition: letter-spacing .5s var(--ease); }
+  .proximo__link:hover .proximo__nome { letter-spacing: -.01em; }
+</style>

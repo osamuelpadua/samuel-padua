@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'cor em #RRGGBB');
@@ -33,13 +34,13 @@ const casos = defineCollection({
       desafios: z.array(z.string()).min(3).max(6),
       resultado: z.object({ titulo: z.string(), texto: z.string() }),
       aplicacoes: z.array(z.object({ imagem: image(), alt: z.string() })).default([]),
-      site: z.object({ url: z.string().url(), desktop: image(), mobile: image() }).optional(),
+      site: z.object({ url: z.url(), desktop: image(), mobile: image() }).optional(),
       entregas: z.array(z.object({
         tipo: tipoEntrega,
         titulo: z.string(),
         imagem: image().optional(),
         alt: z.string().optional(),
-        link: z.string().url().optional(),
+        link: z.url().optional(),
       })).min(1),
       depoimento: z.object({ texto: z.string(), autor: z.string() }).optional(),
       publicado: z.boolean().default(true),
