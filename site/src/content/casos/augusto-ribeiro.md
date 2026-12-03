@@ -14,7 +14,7 @@ capa: ../../assets/casos/augusto-ribeiro/capa.webp
 capaAlt: Recepção de consultório com o logo do Dr. Augusto Ribeiro iluminado na parede
 aplicacoes:
   - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-1.webp, alt: "Cartão de visita, cartão de retorno e papel timbrado com a marca do Dr. Augusto Ribeiro" }
-  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-2.webp, alt: "Camisa polo verde com o símbolo do Dr. Augusto Ribeiro bordado" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-2.webp, alt: "Camisa polo verde pendurada em um cabide, com o símbolo do Dr. Augusto Ribeiro bordado no peito" }
 cores: { principal: "#D6F27F", fundo: "#24473D", texto: "#F4F6EF" }
 paleta:
   - { nome: Verde profundo, hex: "#24473D" }
