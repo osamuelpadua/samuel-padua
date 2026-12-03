@@ -10,8 +10,11 @@ destaque: true
 tecnologia: HTML estático · SEO local · llms.txt
 logo: ../../assets/casos/augusto-ribeiro/logo.svg
 logoAlt: Logo do Dr. Augusto Ribeiro
-capa: ../../assets/casos/augusto-ribeiro/site-desktop.png
-capaAlt: Site do Dr. Augusto Ribeiro
+capa: ../../assets/casos/augusto-ribeiro/capa.webp
+capaAlt: Recepção de consultório com o logo do Dr. Augusto Ribeiro iluminado na parede
+aplicacoes:
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-1.webp, alt: "Cartão de visita, cartão de retorno e papel timbrado com a marca do Dr. Augusto Ribeiro" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-2.webp, alt: "Camisa polo verde com o símbolo do Dr. Augusto Ribeiro bordado" }
 cores: { principal: "#D6F27F", fundo: "#24473D", texto: "#F4F6EF" }
 paleta:
   - { nome: Verde profundo, hex: "#24473D" }
