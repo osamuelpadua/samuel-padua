@@ -1,6 +1,6 @@
 ---
 cliente: Biokorpus
-resumo: Rebranding de uma clínica de fisioterapia de Passos, em Minas, com marca premium, assinaturas para as duas sócias e landing pages para cada uma.
+resumo: Rebranding de uma clínica de fisioterapia de Passos, em Minas, com marca premium e assinaturas para as duas sócias.
 especialidade: Clínica de fisioterapia ortopédica e da coluna
 categoria: clinica
 cidade: Passos/MG
