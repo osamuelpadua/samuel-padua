@@ -1,9 +1,10 @@
 ---
 import { NAV, whatsappLink } from '../data/site';
+import Logo from './Logo.astro';
 ---
 <header class="topo">
   <div class="container topo__linha">
-    <a href="/" class="topo__marca">samuel<span>pádua</span></a>
+    <a href="/" class="topo__marca" aria-label="Samuel Pádua, página inicial"><Logo titulo="Samuel Pádua" /></a>
     <nav aria-label="Principal">
       <ul>{NAV.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}</ul>
     </nav>
@@ -13,8 +14,8 @@ import { NAV, whatsappLink } from '../data/site';
 <style>
   .topo { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--fundo) 80%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
   .topo__linha { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
-  .topo__marca { font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -.02em; }
-  .topo__marca span { color: var(--acento); }
+  .topo__marca { display: inline-flex; color: var(--texto); }
+  .topo__marca :global(svg) { height: 34px; width: auto; }
   nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
   nav a { text-decoration: none; color: var(--texto-2); }
   nav a:hover { color: var(--texto); }
