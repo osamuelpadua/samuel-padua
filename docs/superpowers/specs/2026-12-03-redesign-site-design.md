@@ -53,10 +53,15 @@ Fora do escopo desta fase: blog, painel/CMS, vídeos gerados, versão em inglês
    Google sem avaliações, logo improvisado, agenda dependente de indicação.
 5. **Serviços** — as 5 frentes em accordion.
 6. **Processo** — 4 passos: diagnóstico → marca → site e presença → acompanhamento.
-7. **Depoimentos** — avaliações do Google do site atual, estáticas no HTML.
-8. **FAQ** — prazo, valor "a partir de", hospedagem e domínio, se precisa ter
+7. **Quem faz** — foto de Samuel (`C:\Users\Samuel\Pictures\samu-perfil1.png`),
+   recortada em 4:5 do peito para cima com o setup de monitores à direita,
+   tratada em CSS (escurecer/dessaturar leve, degradê fundindo no fundo, leve
+   luz do acento) + 2–3 linhas sobre ele. Plano B se a parede clara não
+   funcionar: remover o fundo no Magnific e compor sobre o escuro.
+8. **Depoimentos** — avaliações do Google do site atual, estáticas no HTML.
+9. **FAQ** — prazo, valor "a partir de", hospedagem e domínio, se precisa ter
    marca antes, manutenção.
-9. **CTA final + rodapé** — com a linha "Também atendo projetos fora da saúde → Leavory".
+10. **CTA final + rodapé** — com a linha "Também atendo projetos fora da saúde → Leavory".
 
 Botão flutuante de WhatsApp em todas as páginas.
 
@@ -139,8 +144,9 @@ créditos** (< 1% do ano).
 ## 7. Arquitetura técnica
 
 - **Astro**, saída 100% estática, no próprio repositório `samuel-padua`
-  (branch `redesign`). O site atual segue intacto na `main` até a troca.
-- Estrutura:
+  (branch `redesign`), na pasta **`site/`** — os arquivos do site atual na raiz
+  ficam intactos até a troca. Na Vercel, Root Directory = `site`.
+- Estrutura (dentro de `site/`):
 
 ```
 src/
