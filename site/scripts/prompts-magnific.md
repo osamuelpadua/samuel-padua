@@ -16,4 +16,7 @@ Top-down flat lay on dark stone: a business card, an appointment card and a pres
 ```
 
 ## 3. Camisa (4:3, referência = só o símbolo)
-\Camisa dobrada em perspectiva distorce o símbolo; cabide ou camisa plana mantém a orientação. Custo real do Augusto somou 790 créditos.
+```
+Front view of a dark green {COR_1} polo shirt on a wooden hanger against a clean light wall in a {ESPECIALIDADE} treatment room, soft daylight, no people. A small embroidered emblem on the left chest in lime {COR_2}: exactly the symbol from the reference image, upright, same orientation as the reference, not rotated, not mirrored ({DESCRICAO_DO_SIMBOLO}). No text or letters anywhere.
+```
+Camisa dobrada em perspectiva distorce o símbolo; cabide ou camisa plana mantém a orientação. Custo real do Augusto somou 790 créditos.
