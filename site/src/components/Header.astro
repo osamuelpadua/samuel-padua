@@ -3,22 +3,27 @@ import { NAV, whatsappLink } from '../data/site';
 import Logo from './Logo.astro';
 ---
 <header class="topo">
-  <div class="container topo__linha">
+  <div class="topo__barra tema-claro">
     <a href="/" class="topo__marca" aria-label="Samuel Pádua, página inicial"><Logo titulo="Samuel Pádua" /></a>
     <nav aria-label="Principal">
       <ul>{NAV.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}</ul>
     </nav>
-    <a class="btn btn--primario topo__cta" href={whatsappLink('Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.')}>Fale comigo</a>
+    <a class="btn btn--primario topo__cta" href={whatsappLink('Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.')}>Fale comigo <span class="seta" aria-hidden="true">↗</span></a>
   </div>
 </header>
 <style>
-  .topo { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--fundo) 80%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
-  .topo__linha { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
-  .topo__marca { display: inline-flex; color: var(--texto); }
-  .topo__marca :global(svg) { height: 34px; width: auto; }
-  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
-  nav a { text-decoration: none; color: var(--texto-2); }
-  nav a:hover { color: var(--texto); }
-  .topo__cta { padding: .7em 1.2em; }
-  @media (max-width: 760px) { nav { display: none; } }
+  .topo { position: sticky; top: 0; z-index: 50; padding: var(--respiro) var(--respiro) 0; margin-bottom: var(--respiro); pointer-events: none; }
+  .topo__barra { pointer-events: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 64px; padding: 8px 8px 8px 24px; border-radius: 999px; border: 1px solid var(--linha);
+    background: color-mix(in srgb, var(--fundo-2) 94%, transparent); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 30px -18px rgba(14,14,18,.35); }
+  .topo__marca { display: inline-flex; color: var(--texto); justify-self: start; }
+  .topo__marca :global(svg) { height: 32px; width: auto; }
+  nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  nav a { display: block; padding: .5em 1em; border-radius: 999px; text-decoration: none; color: var(--texto-2); font-size: .95rem; font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease); }
+  nav a:hover { color: var(--texto); background: var(--fundo-3); }
+  .topo__cta { justify-self: end; padding: .75em 1.25em; font-size: .95rem; }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .topo__barra { grid-template-columns: 1fr auto; min-height: 56px; padding-left: 18px; }
+    .topo__marca :global(svg) { height: 28px; }
+  }
 </style>

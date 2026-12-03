@@ -16,3 +16,22 @@ p { margin: 0; text-wrap: pretty; }
 .btn--primario:hover { background: var(--texto); color: var(--fundo); }
 .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--acento-texto); outline-offset: 3px; }
+
+/* Painel arredondado recuado da borda da página (hero, destaques, processo, CTA). */
+.painel { margin-inline: var(--respiro); border-radius: var(--raio-painel); overflow: clip; }
+.painel + .painel { margin-top: var(--respiro); }
+
+/* Selo pequeno em pílula, usado como sobretítulo. */
+.pill { display: inline-flex; align-items: center; gap: .7em; padding: .55em 1.05em; border-radius: 999px; border: 1px solid var(--linha); background: color-mix(in srgb, var(--texto) 4%, transparent); font-family: var(--f-mono); font-size: var(--t-mini); letter-spacing: .08em; text-transform: uppercase; color: var(--texto); line-height: 1.2; }
+.pill::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--acento-texto); }
+
+/* Título em duas linhas: a segunda carrega a ênfase. */
+.titulo-duplo > span { display: block; }
+.enfase { color: var(--acento-texto); }
+
+.btn:not(.btn--primario, .btn--claro):hover { background: var(--texto); color: var(--fundo); border-color: transparent; }
+.btn--claro { background: #fff; color: #0E0E12; border-color: transparent; }
+.btn--claro:hover { background: var(--acento); color: #fff; }
+.btn .seta { transition: transform .3s var(--ease); }
+@media (prefers-reduced-motion: no-preference) { .btn:hover .seta { transform: translate(2px, -2px); } }
+.btn--contorno { color: var(--texto); border-color: color-mix(in srgb, var(--texto) 35%, transparent); }

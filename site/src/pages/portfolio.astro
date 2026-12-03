@@ -37,7 +37,7 @@ const entregas = tiposDeEntrega(casos);
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .filtros button { font: inherit; color: var(--texto-2); background: none; border: 1px solid var(--linha); border-radius: 999px; padding: .55em 1.1em; cursor: pointer; }
   .filtros button[aria-pressed="true"] { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
-  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: clamp(64px, 8vw, 120px); }
   .grade :global(.card--grande) { grid-column: span 2; }
   .divisor { padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--linha); }
   .divisor[hidden] { display: none; }

@@ -3,6 +3,8 @@ export const SITE = {
   url: 'https://samuelpadua.com.br',
   whatsapp: '5516982006729',
   linkedin: 'https://www.linkedin.com/in/osamuelpadua/',
+  behance: 'https://www.behance.net/osamuelpadua',
+  github: 'https://github.com/osamuelpadua',
   descricao: 'Product designer com experiência em desenvolvimento. Marcas, sites, interfaces e produtos digitais, do entendimento do negócio à entrega no ar.',
 } as const;
 

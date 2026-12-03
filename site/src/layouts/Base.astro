@@ -6,13 +6,13 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
 import { SITE } from '../data/site';
 
-interface Props { title: string; description: string; corCliente?: string; ogImage?: string; jsonLd?: object; }
-const { title, description, corCliente, ogImage, jsonLd } = Astro.props;
+interface Props { title: string; description: string; corCliente?: string; ogImage?: string; jsonLd?: object; tema?: 'claro' | 'escuro' }
+const { title, description, corCliente, ogImage, jsonLd, tema = 'escuro' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
 ---
 <!doctype html>
-<html lang="pt-BR" style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
+<html lang="pt-BR" class={`tema-${tema}`} style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,7 +27,7 @@ const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {og && <meta property="og:image" content={og} />}
-    <meta name="theme-color" content="#0B0B0F" />
+    <meta name="theme-color" content={tema === 'claro' ? '#F4F3EF' : '#0B0B0F'} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
