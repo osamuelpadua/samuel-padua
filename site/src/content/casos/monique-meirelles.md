@@ -13,6 +13,8 @@ logoAlt: Logo da Dra. Monique Meirelles
 capa: ../../assets/casos/monique-meirelles/capa.webp
 capaAlt: Parede caiada com o logo da Dra. Monique Meirelles ao lado de uma porta azul
 aplicacoes:
+  - { imagem: ../../assets/casos/monique-meirelles/aplicacao-papelaria.webp, alt: "Papel timbrado, cartões de visita e envelope com lacre azul-marinho sobre linho, com sombra de folhagem, um prato de cerâmica e um capim-dos-pampas" }
+  - { imagem: ../../assets/casos/monique-meirelles/aplicacao-toalha.webp, alt: "Toalhas de algodão cru dobradas sobre um banco de madeira clara, com o logo da Dra. Monique Meirelles bordado no canto, ao lado de um raminho de eucalipto" }
   - { imagem: ../../assets/casos/monique-meirelles/aplicacao-ecobag.webp, alt: "Sacola de linho pendurada na parede com o logo da Dra. Monique Meirelles, ao lado de um tapete de pilates" }
   - { imagem: ../../assets/casos/monique-meirelles/aplicacao-squeeze.webp, alt: "Garrafa creme com tampa azul-claro e o logo da Dra. Monique Meirelles, sobre um tapete de pilates" }
 cores: { principal: "#6DA1C4", fundo: "#002F4C", texto: "#F4EFE7" }
