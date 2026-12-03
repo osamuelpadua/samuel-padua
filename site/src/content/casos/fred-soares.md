@@ -13,6 +13,8 @@ logoAlt: Logo de Fred Soares, fisioterapeuta
 capa: ../../assets/casos/fred-soares/capa.webp
 capaAlt: Parede índigo de consultório com o logo de Fred Soares aplicado e um feixe de luz
 aplicacoes:
+  - { imagem: ../../assets/casos/fred-soares/aplicacao-papelaria.webp, alt: "Papel timbrado branco, cartão de visita e envelope índigo com lacre vermelho sobre uma bancada de ardósia escura" }
+  - { imagem: ../../assets/casos/fred-soares/aplicacao-caderno.webp, alt: "Caderno de capa dura azul-marinho com o logo de Fred Soares em baixo-relevo prateado, ao lado de uma caneta preta e de cartões índigo, sobre ardósia" }
   - { imagem: ../../assets/casos/fred-soares/aplicacao-camisa.webp, alt: "Camisa azul-marinho dobrada com o símbolo e o nome de Fred Soares bordados no peito" }
   - { imagem: ../../assets/casos/fred-soares/aplicacao-squeeze.webp, alt: "Garrafa squeeze azul-marinho fosca com o logo de Fred Soares" }
 cores: { principal: "#9B9EC8", fundo: "#252540", texto: "#F2F2F8" }
