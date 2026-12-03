@@ -1,0 +1,49 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'cor em #RRGGBB');
+const tipoEntrega = z.enum(['marca', 'site', 'landing', 'links', 'instagram', 'google', 'sistema']);
+
+const casos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/casos' }),
+  schema: ({ image }) =>
+    z.object({
+      cliente: z.string(),
+      resumo: z.string().max(220),
+      especialidade: z.string(),
+      categoria: z.enum(['fisioterapia', 'clinica', 'medicina', 'fora-da-saude']),
+      cidade: z.string(),
+      ano: z.number().int().min(2020).max(2030),
+      ordem: z.number().int(),
+      destaque: z.boolean().default(false),
+      foraDaSaude: z.boolean().default(false),
+      tecnologia: z.string(),
+      logo: image(),
+      logoAlt: z.string(),
+      capa: image(),
+      capaAlt: z.string(),
+      cores: z.object({ principal: hex, fundo: hex, texto: hex }),
+      paleta: z.array(z.object({ nome: z.string(), hex })).min(2).max(8),
+      tipografia: z.array(z.object({
+        nome: z.string(),
+        uso: z.string(),
+        arquivo: z.string().optional(), // caminho em /public, ex.: /fonts/casos/archivo.woff2
+      })).min(1).max(3),
+      cenario: z.object({ titulo: z.string(), texto: z.string() }),
+      desafios: z.array(z.string()).min(3).max(6),
+      resultado: z.object({ titulo: z.string(), texto: z.string() }),
+      aplicacoes: z.array(z.object({ imagem: image(), alt: z.string() })).default([]),
+      site: z.object({ url: z.string().url(), desktop: image(), mobile: image() }).optional(),
+      entregas: z.array(z.object({
+        tipo: tipoEntrega,
+        titulo: z.string(),
+        imagem: image().optional(),
+        alt: z.string().optional(),
+        link: z.string().url().optional(),
+      })).min(1),
+      depoimento: z.object({ texto: z.string(), autor: z.string() }).optional(),
+      publicado: z.boolean().default(true),
+    }).refine((d) => d.entregas.every((e) => !e.imagem || e.alt), { message: 'toda entrega com imagem precisa de alt' }),
+});
+
+export const collections = { casos };
