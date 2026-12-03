@@ -8,7 +8,6 @@ import Faq from '../components/Faq.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { getCasos } from '../lib/colecao';
 import { SITE, whatsappLink } from '../data/site';
-import hero from '../assets/home/hero.webp';
 import samuel from '../assets/samuel/samuel.webp';
 
 const casos = await getCasos();
@@ -39,13 +38,23 @@ const msg = 'Olá, Samuel! Quero um diagnóstico da minha presença digital.';
 ---
 <Base title="Samuel Pádua — Marca, site e Google para fisioterapeutas e clínicas" description={SITE.descricao} jsonLd={jsonLd}>
   <section id="hero" class="hero">
-    <Image src={hero} alt="" class="hero__fundo" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="container hero__conteudo">
-      <p class="etiqueta">Presença digital para saúde</p>
-      <h1>Pacientes escolhem quem parece confiável antes de ligar.</h1>
-      <p class="hero__sub">Marca, site e Google para fisioterapeutas e clínicas.</p>
-      <a class="btn btn--primario" href={whatsappLink(msg)}>Quero um diagnóstico da minha presença</a>
+    <div class="hero__texto">
+      <p class="etiqueta hero__estudio"><span class="ponto" aria-hidden="true"></span>Estúdio de design para a saúde</p>
+      <h1>Eu desenho a marca e o site de quem cuida de gente.</h1>
+      <p class="hero__sub">Sou Samuel Pádua, designer e desenvolvedor. Crio identidade visual, site e presença no Google para fisioterapeutas, médicos e clínicas, e você fala direto comigo do começo ao fim.</p>
+      <div class="hero__acoes">
+        <a class="btn btn--primario" href={whatsappLink(msg)}>Quero um diagnóstico da minha presença</a>
+        <a class="btn" href="/portfolio">Ver casos</a>
+      </div>
+      <ul class="hero__dados" aria-label="Em números">
+        <li><strong>{casos.filter((c) => !c.foraDaSaude).length}</strong> marcas de saúde no portfólio</li>
+        <li><strong>Marca + site + Google</strong> numa assinatura só</li>
+      </ul>
     </div>
+    <figure class="hero__foto">
+      <Image src={samuel} alt="Samuel Pádua no seu estúdio de trabalho" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 48vw" loading="eager" fetchpriority="high" />
+      <figcaption class="etiqueta">Samuel Pádua · designer</figcaption>
+    </figure>
   </section>
 
   <section id="clientes" class="clientes" aria-label="Clientes">
@@ -78,17 +87,6 @@ const msg = 'Olá, Samuel! Quero um diagnóstico da minha presença digital.';
     <ol class="passos">{PASSOS.map(([t, d]) => <li data-revela><h3>{t}</h3><p>{d}</p></li>)}</ol>
   </section>
 
-  <section id="quem-faz" class="secao container quem">
-    <div class="quem__foto">
-      <Image src={samuel} alt="Samuel Pádua no seu estúdio de trabalho" widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 45vw" />
-    </div>
-    <div class="quem__texto">
-      <p class="etiqueta">Quem faz</p>
-      <h2 data-revela>Samuel Pádua</h2>
-      <p>Designer e desenvolvedor. Crio marcas, sites e sistemas para profissionais de saúde, do primeiro rabisco ao site no ar. Você fala direto comigo do começo ao fim.</p>
-      <a class="btn" href={SITE.linkedin}>LinkedIn ↗</a>
-    </div>
-  </section>
 
   <Depoimentos />
   <Faq />
@@ -96,12 +94,29 @@ const msg = 'Olá, Samuel! Quero um diagnóstico da minha presença digital.';
 </Base>
 
 <style>
-  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
-  .hero__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--fundo) 8%, transparent 60%); }
-  .hero__conteudo { position: relative; z-index: 1; display: grid; gap: 28px; justify-items: start; padding-block: 120px 96px; }
-  .hero h1 { font-size: var(--t-mega); max-width: 13ch; }
-  .hero__sub { font-size: clamp(1.2rem, 2vw, 1.6rem); color: var(--texto-2); }
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; min-height: calc(100svh - 72px); border-bottom: 1px solid var(--linha); }
+  .hero__texto { display: grid; align-content: center; gap: 24px; justify-items: start; padding: clamp(48px, 7vw, 120px) clamp(24px, 4vw, 72px) clamp(48px, 6vw, 96px) max(var(--pad), (100vw - var(--max)) / 2); }
+  .hero__estudio { display: inline-flex; align-items: center; gap: 10px; color: var(--acento-texto); }
+  .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 30%, transparent); }
+  .hero h1 { font-size: clamp(2.4rem, 4.4vw, 4.6rem); max-width: 15ch; }
+  .hero__sub { font-size: clamp(1.05rem, 1.35vw, 1.3rem); color: var(--texto-2); max-width: 48ch; }
+  .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero__dados { list-style: none; margin: 12px 0 0; padding: 24px 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 16px 48px; color: var(--texto-2); font-size: .95rem; }
+  .hero__dados strong { display: block; font-family: var(--f-display); font-stretch: 112%; font-size: 1.6rem; color: var(--texto); line-height: 1.1; }
+  .hero__foto { position: relative; margin: 0; overflow: hidden; isolation: isolate; background: var(--fundo-2); }
+  .hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; filter: saturate(.85) contrast(1.05) brightness(.84); }
+  .hero__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to right, var(--fundo) 0%, transparent 22%),
+      linear-gradient(to top, color-mix(in srgb, var(--fundo) 85%, transparent) 0%, transparent 30%),
+      radial-gradient(70% 60% at 100% 40%, color-mix(in srgb, var(--acento) 30%, transparent), transparent 70%); }
+  .hero__foto figcaption { position: absolute; z-index: 1; left: 32px; bottom: 24px; color: var(--texto-2); }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero__foto { order: -1; aspect-ratio: 4 / 4.2; }
+    .hero__foto::after { background: linear-gradient(to top, var(--fundo) 0%, transparent 35%), radial-gradient(70% 60% at 100% 30%, color-mix(in srgb, var(--acento) 26%, transparent), transparent 70%); }
+    .hero__texto { padding: 8px var(--pad) 64px; }
+  }
 
   .clientes { border-block: 1px solid var(--linha); overflow: hidden; padding-block: 28px; }
   .marquee { display: flex; gap: 64px; width: max-content; }
@@ -126,22 +141,11 @@ const msg = 'Olá, Samuel! Quero um diagnóstico da minha presença digital.';
 
   .sintomas, .passos { list-style: none; padding: 0; margin: 48px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; counter-reset: n; }
   .sintomas li, .passos li { counter-increment: n; padding: 28px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo-2); display: grid; gap: 12px; align-content: start; }
-  .sintomas li::before, .passos li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-mono); color: var(--acento); }
+  .sintomas li::before, .passos li::before { content: counter(n, decimal-leading-zero); font-family: var(--f-mono); color: var(--acento-texto); }
   .sintomas p, .passos p { color: var(--texto-2); }
 
-  .quem { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .quem__foto { position: relative; border-radius: calc(var(--raio) * 1.5); overflow: hidden; isolation: isolate; }
-  .quem__foto img { width: 100%; filter: saturate(.82) contrast(1.06) brightness(.86); }
-  .quem__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-    background:
-      linear-gradient(to top, var(--fundo) 0%, transparent 38%),
-      linear-gradient(to right, color-mix(in srgb, var(--fundo) 55%, transparent) 0%, transparent 35%),
-      radial-gradient(60% 50% at 95% 60%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 70%); }
-  .quem__texto { display: grid; gap: 24px; justify-items: start; }
-  .quem__texto p { color: var(--texto-2); font-size: 1.2rem; max-width: 46ch; }
 
   @media (max-width: 900px) {
     .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; }
-    .quem { grid-template-columns: 1fr; }
   }
 </style>

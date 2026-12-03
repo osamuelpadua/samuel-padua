@@ -9,7 +9,9 @@
   --texto: #F2F1EC;
   --texto-2: #A4A3AD;
   --linha: rgba(242, 241, 236, .12);
-  --acento: #2CF5A0;
+  --acento: #356EC3;          /* azul do logo do Samuel: preenchimentos (botões, selos) */
+  --acento-texto: #7FA8EC;    /* mesmo azul, clareado para texto pequeno sobre o fundo escuro */
+  --sobre-acento: #FFFFFF;
   --cor-cliente: var(--acento);
 
   --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
