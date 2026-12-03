@@ -13,8 +13,10 @@ logoAlt: Logo do Dr. Augusto Ribeiro
 capa: ../../assets/casos/augusto-ribeiro/capa.webp
 capaAlt: Recepção de consultório com o logo do Dr. Augusto Ribeiro iluminado na parede
 aplicacoes:
-  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-1.webp, alt: "Cartão de visita, cartão de retorno e papel timbrado com a marca do Dr. Augusto Ribeiro" }
-  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-2.webp, alt: "Camisa polo verde pendurada em um cabide, com o símbolo do Dr. Augusto Ribeiro bordado no peito" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-papelaria.webp, alt: "Papel timbrado, envelope e cartões de visita com a marca do Dr. Augusto Ribeiro" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-rolo.webp, alt: "Rolo lombar verde-escuro com o logo do Dr. Augusto Ribeiro em uma poltrona" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-polo.webp, alt: "Camisa polo verde com o símbolo bordado e sacola de algodão com a marca" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/aplicacao-jaleco.webp, alt: "Jaleco branco com o logo do Dr. Augusto Ribeiro bordado acima do bolso" }
 cores: { principal: "#D6F27F", fundo: "#24473D", texto: "#F4F6EF" }
 paleta:
   - { nome: Verde profundo, hex: "#24473D" }
