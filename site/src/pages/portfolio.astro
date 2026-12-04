@@ -4,14 +4,24 @@ import CasoCard from '../components/CasoCard.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { getCasos } from '../lib/colecao';
 import { tiposDeEntrega, cardGrande, ROTULO_ENTREGA } from '../lib/casos';
+import { url, trilha, ID } from '../lib/seo';
 
 const casos = await getCasos();
 // Filtros enxutos: só os tipos principais de entrega. Segmentos e entregas que sempre acompanham outra
 // (links, Google) ficam de fora.
 const PRINCIPAIS = ['marca', 'site', 'ecommerce', 'sistema'];
 const entregas = tiposDeEntrega(casos).filter((t) => PRINCIPAIS.includes(t));
+const descricao = 'Portfólio de Samuel Pádua: identidade visual, sites, e-commerces e sistemas, com o problema, as decisões e tudo o que foi entregue em cada projeto.';
+const jsonLd = [
+  {
+    '@type': 'CollectionPage', '@id': url('/portfolio'), url: url('/portfolio'), name: 'Portfólio', description: descricao, inLanguage: 'pt-BR',
+    isPartOf: { '@id': ID.site }, author: { '@id': ID.pessoa },
+    mainEntity: { '@type': 'ItemList', itemListElement: casos.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: url(`/casos/${c.id}`), name: c.cliente })) },
+  },
+  trilha([['Início', '/'], ['Portfólio', '/portfolio']]),
+];
 ---
-<Base title="Portfólio — Samuel Pádua" description="Marcas, sites, interfaces e produtos digitais criados por Samuel Pádua.">
+<Base title="Portfólio: marcas, sites e sistemas — Samuel Pádua" description={descricao} jsonLd={jsonLd}>
   <section class="secao container topo-port">
     <p class="etiqueta">Portfólio</p>
     <h1 data-revela>Portfólio</h1>

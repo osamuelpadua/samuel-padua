@@ -1,6 +1,7 @@
 export const SITE = {
   nome: 'Samuel Pádua',
-  url: 'https://samuelpadua.com.br',
+  // Endereço oficial: o domínio sem www redireciona para este, então canonical, sitemap e dados estruturados usam o www.
+  url: 'https://www.samuelpadua.com.br',
   whatsapp: '5516982006729',
   linkedin: 'https://www.linkedin.com/in/osamuelpadua/',
   behance: 'https://www.behance.net/osamuelpadua',

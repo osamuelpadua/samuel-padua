@@ -11,7 +11,8 @@ import CapaCaso from '../../components/CapaCaso.astro';
 import Vitrine from '../../components/caso/Vitrine.astro';
 import Blocos from '../../components/caso/Blocos.astro';
 import { getCasos, type Caso } from '../../lib/colecao';
-import { proximo } from '../../lib/casos';
+import { proximo, ROTULO_ENTREGA } from '../../lib/casos';
+import { url, trilha, ID } from '../../lib/seo';
 import { SITE } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -22,17 +23,32 @@ export async function getStaticPaths() {
 interface Props { caso: Caso; prox: Caso; numero: number }
 const { caso, prox, numero } = Astro.props;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CreativeWork',
-  name: `${caso.cliente} — case`,
-  description: caso.resumo,
-  creator: { '@type': 'Person', name: SITE.nome, url: SITE.url },
-  dateCreated: String(caso.ano),
-  url: `${SITE.url}/casos/${caso.id}`,
-};
+const capa = (caso.capa ?? caso.site?.desktop ?? caso.telaCapa)?.src;
+const endereco = url(`/casos/${caso.id}`);
+const jsonLd = [
+  {
+    '@type': 'CreativeWork',
+    '@id': `${endereco}#case`,
+    name: `${caso.cliente}: ${caso.especialidade}`,
+    headline: caso.cenario.titulo,
+    description: caso.resumo,
+    abstract: caso.resultado.texto,
+    url: endereco,
+    mainEntityOfPage: endereco,
+    inLanguage: 'pt-BR',
+    dateCreated: String(caso.ano),
+    ...(capa ? { image: url(capa) } : {}),
+    keywords: [...new Set(caso.entregas.map((e) => ROTULO_ENTREGA[e.tipo]))].join(', '),
+    genre: caso.especialidade,
+    ...(caso.cidade && !/online|remoto/i.test(caso.cidade) ? { locationCreated: { '@type': 'Place', name: caso.cidade } } : {}),
+    ...(caso.site?.url ? { workExample: { '@type': 'WebSite', url: caso.site.url, name: caso.cliente } } : {}),
+    creator: { '@id': ID.pessoa, name: SITE.nome },
+    isPartOf: { '@id': url('/portfolio') },
+  },
+  trilha([['Início', '/'], ['Portfólio', '/portfolio'], [caso.cliente, `/casos/${caso.id}`]]),
+];
 ---
-<Base title={`${caso.cliente} — Case · Samuel Pádua`} description={caso.resumo} corCliente={caso.cores.principal} ogImage={(caso.capa ?? caso.site?.desktop ?? caso.telaCapa)?.src} jsonLd={jsonLd}>
+<Base title={`${caso.cliente}: ${caso.especialidade} — Case · Samuel Pádua`} description={caso.resumo} corCliente={caso.cores.principal} ogImage={capa} ogImageAlt={`${caso.cliente}: ${caso.especialidade}`} jsonLd={jsonLd}>
   <Ficha caso={caso} numero={numero} />
 
   <section id="capa" class="capa">

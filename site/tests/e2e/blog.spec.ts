@@ -24,15 +24,16 @@ test.describe('blog', () => {
     await page.goto('/blog/redesenhei-meu-site-com-ia');
     await expect(page.locator('h1')).toHaveCount(1);
     expect(await page.locator('[data-salvar] li').count()).toBeGreaterThanOrEqual(4);
-    const url = 'https://samuelpadua.com.br/blog/redesenhei-meu-site-com-ia';
+    const url = 'https://www.samuelpadua.com.br/blog/redesenhei-meu-site-com-ia';
     const linkedin = await page.locator('a[data-compartilhar="linkedin"]').getAttribute('href');
     expect(linkedin).toContain(encodeURIComponent(url));
     await expect(page.locator('a[data-compartilhar="whatsapp"]')).toHaveAttribute('href', /wa\.me/);
-    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
-    expect(ld['@type']).toBe('BlogPosting');
+    const grafo = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}')['@graph'];
+    const ld = grafo.find((n: { '@type': string }) => n['@type'] === 'BlogPosting');
     expect(ld.author.name).toBe('Samuel Pádua');
+    expect(grafo.some((n: { '@type': string }) => n['@type'] === 'BreadcrumbList')).toBe(true);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${'https://samuelpadua.com.br'}/og/blog/redesenhei-meu-site-com-ia.png`);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://www.samuelpadua.com.br/og/blog/redesenhei-meu-site-com-ia.png');
   });
 
   test('capa de compartilhamento existe', async ({ request }) => {

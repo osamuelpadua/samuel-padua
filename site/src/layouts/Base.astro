@@ -6,11 +6,20 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
 import { SITE } from '../data/site';
+import { site, pessoa, url, IMAGEM_PADRAO, type No } from '../lib/seo';
 
-interface Props { title: string; description: string; corCliente?: string; ogImage?: string; jsonLd?: object; tema?: 'claro' | 'escuro'; ogType?: 'website' | 'article' }
-const { title, description, corCliente, ogImage, jsonLd, tema = 'escuro', ogType = 'website' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
-const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
+interface Props {
+  title: string; description: string; corCliente?: string; tema?: 'claro' | 'escuro'; ogType?: 'website' | 'article';
+  ogImage?: string; ogImageAlt?: string;
+  jsonLd?: No | No[];           // nós da página; o site e a pessoa entram sempre
+  noindex?: boolean;
+  publicado?: Date;             // posts: data de publicação
+}
+const { title, description, corCliente, ogImage, ogImageAlt, jsonLd, tema = 'escuro', ogType = 'website', noindex = false, publicado } = Astro.props;
+const canonical = url(Astro.url.pathname);
+const og = url(ogImage ?? IMAGEM_PADRAO.src);
+const ogAlt = ogImageAlt ?? (ogImage ? title : IMAGEM_PADRAO.alt);
+const grafo = { '@context': 'https://schema.org', '@graph': [site(), pessoa(), ...(jsonLd ? [jsonLd].flat() : [])] };
 ---
 <!doctype html>
 <html lang="pt-BR" class={`tema-${tema}`} style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
@@ -19,18 +28,32 @@ const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="author" content={SITE.nome} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`Blog — ${SITE.nome}`} href="/blog/rss.xml" />
     <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.nome} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {og && <meta property="og:image" content={og} />}
-    {og && <meta name="twitter:card" content="summary_large_image" />}
+    <meta property="og:image" content={og} />
+    <meta property="og:image:alt" content={ogAlt} />
+    {(!ogImage || ogImage.startsWith('/og/')) && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+    {publicado && <meta property="article:author" content={SITE.linkedin} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
     <meta name="theme-color" content={tema === 'claro' ? '#F4F3EF' : '#0B0B0F'} />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(grafo)} />
   </head>
   <body>
     <a class="visualmente-oculto" href="#conteudo">Pular para o conteúdo</a>

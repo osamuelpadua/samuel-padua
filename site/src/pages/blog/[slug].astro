@@ -10,6 +10,7 @@ import CtaFinal from '../../components/CtaFinal.astro';
 import { getPosts, type Post } from '../../lib/colecao';
 import { ROTULO_TRILHA, relacionadosDe, dataPorExtenso } from '../../lib/posts';
 import { SITE } from '../../data/site';
+import { trilha, ID } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -21,22 +22,31 @@ const { post, relacionados } = Astro.props;
 const { Content } = await render((await getEntry('posts', post.id))!);
 const url = `${SITE.url}/blog/${post.id}`;
 const imagem = `/og/blog/${post.id}.png`;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: post.titulo,
-  description: post.descricao,
-  datePublished: post.data.toISOString().slice(0, 10),
-  inLanguage: 'pt-BR',
-  keywords: post.palavraChave,
-  image: `${SITE.url}${imagem}`,
-  url,
-  mainEntityOfPage: url,
-  author: { '@type': 'Person', name: SITE.nome, url: SITE.url, sameAs: [SITE.linkedin, SITE.behance, SITE.github] },
-  publisher: { '@type': 'Person', name: SITE.nome, url: SITE.url },
-};
+const data = post.data.toISOString().slice(0, 10);
+const jsonLd = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: post.titulo,
+    description: post.descricao,
+    abstract: post.linhaFina,
+    datePublished: data,
+    dateModified: data,
+    inLanguage: 'pt-BR',
+    keywords: post.palavraChave,
+    articleSection: ROTULO_TRILHA[post.trilha],
+    timeRequired: `PT${post.minutos}M`,
+    image: { '@type': 'ImageObject', url: `${SITE.url}${imagem}`, width: 1200, height: 630 },
+    url,
+    mainEntityOfPage: url,
+    isPartOf: { '@id': `${SITE.url}/blog` },
+    author: { '@id': ID.pessoa, name: SITE.nome },
+    publisher: { '@id': ID.pessoa },
+  },
+  trilha([['Início', '/'], ['Blog', '/blog'], [post.titulo, `/blog/${post.id}`]]),
+];
 ---
-<Base title={`${post.titulo} · Samuel Pádua`} description={post.descricao} ogImage={imagem} ogType="article" jsonLd={jsonLd} tema="claro">
+<Base title={`${post.titulo} · Samuel Pádua`} description={post.descricao} ogImage={imagem} ogImageAlt={post.titulo} ogType="article" publicado={post.data} jsonLd={jsonLd} tema="claro">
   <article class="post">
     <header class="post__topo painel tema-escuro">
       <div class="post__cab">

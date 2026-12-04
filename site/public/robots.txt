@@ -1,4 +1,28 @@
+# Samuel Pádua: product design, marca, sites e sistemas.
+# Buscadores e ferramentas de IA podem ler e citar todo o conteúdo público do site.
+
 User-agent: *
 Allow: /
+Disallow: /capas/
 
-Sitemap: https://samuelpadua.com.br/sitemap-index.xml
+# Robôs de IA (busca, citação e treinamento), liberados de forma explícita.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+Allow: /
+Disallow: /capas/
+
+Sitemap: https://www.samuelpadua.com.br/sitemap-index.xml

@@ -5,19 +5,19 @@ import CtaFinal from '../../components/CtaFinal.astro';
 import { getPosts } from '../../lib/colecao';
 import { ROTULO_TRILHA, type Trilha } from '../../lib/posts';
 import { SITE } from '../../data/site';
+import { url, trilha, ID } from '../../lib/seo';
 
 const posts = await getPosts();
 const trilhas = (Object.keys(ROTULO_TRILHA) as Trilha[]).filter((t) => posts.some((p) => p.trilha === t));
 const descricao = 'Textos de Samuel Pádua sobre sites, SEO para Google e para IA, identidade visual, segurança e como uso IA, Claude e Figma no meu trabalho.';
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Blog',
-  name: `Blog — ${SITE.nome}`,
-  url: `${SITE.url}/blog`,
-  description: descricao,
-  inLanguage: 'pt-BR',
-  author: { '@type': 'Person', name: SITE.nome, url: SITE.url },
-};
+const jsonLd = [
+  {
+    '@type': 'Blog', '@id': url('/blog'), name: `Blog — ${SITE.nome}`, url: url('/blog'), description: descricao, inLanguage: 'pt-BR',
+    isPartOf: { '@id': ID.site }, author: { '@id': ID.pessoa }, publisher: { '@id': ID.pessoa },
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.titulo, url: url(`/blog/${p.id}`), datePublished: p.data.toISOString().slice(0, 10) })),
+  },
+  trilha([['Início', '/'], ['Blog', '/blog']]),
+];
 ---
 <Base title="Blog — Samuel Pádua: sites, SEO, marca e IA" description={descricao} jsonLd={jsonLd}>
   <section class="secao container topo-blog">

@@ -8,6 +8,8 @@ import Faq from '../components/Faq.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { getCasos } from '../lib/colecao';
 import { SITE, whatsappLink } from '../data/site';
+import { FAQ } from '../data/faq';
+import { servico, url } from '../lib/seo';
 import arte from '../assets/home/hero.webp';
 import samuel from '../assets/home/samuel.webp';
 
@@ -20,15 +22,10 @@ const PASSOS = [
   ['Desenhar', 'Marca, telas e protótipo', 'Primeiro o visual, depois as funcionalidades. Muitas vezes o protótipo já nasce em código, e você aprova navegando pelas telas de verdade.'],
   ['Entregar', 'Código e acompanhamento', 'Desenvolvo, publico e fico por perto para os ajustes depois da entrega.'],
 ];
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: `${SITE.nome} — Product designer`,
-  url: SITE.url,
-  description: SITE.descricao,
-  founder: { '@type': 'Person', name: 'Samuel Pádua Xavier', sameAs: [SITE.linkedin, SITE.behance, SITE.github] },
-  areaServed: 'BR',
-};
+const jsonLd = [
+  servico(),
+  { '@type': 'FAQPage', '@id': url('/#faq'), mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) },
+];
 const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.';
 ---
 <Base title="Samuel Pádua — Product designer: marca, site e sistema" description={SITE.descricao} jsonLd={jsonLd} tema="claro">
