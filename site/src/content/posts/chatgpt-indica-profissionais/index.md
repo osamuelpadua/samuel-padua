@@ -7,7 +7,7 @@ data: 2026-12-04
 ordem: 3
 palavraChave: SEO para IA
 destaqueCapa: "IA indica?"
-relacionados: [google-nao-le-seu-site, logo-menor-parte-da-marca]
+relacionados: [google-nao-le-seu-site, paciente-fecha-site-5-segundos]
 salvar:
   tipo: teste
   titulo: "5 perguntas para testar se a IA conhece o seu negócio"

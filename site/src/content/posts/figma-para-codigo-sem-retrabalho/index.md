@@ -7,7 +7,7 @@ data: 2026-12-04
 ordem: 8
 palavraChave: Figma para código
 destaqueCapa: "Figma → </>"
-relacionados: [redesenhei-meu-site-com-ia, logo-menor-parte-da-marca]
+relacionados: [redesenhei-meu-site-com-ia, ia-escreve-codigo-quem-garante]
 salvar:
   tipo: checklist
   titulo: "Checklist de handoff do Figma para o código"

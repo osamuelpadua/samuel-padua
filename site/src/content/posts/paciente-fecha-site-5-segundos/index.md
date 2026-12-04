@@ -7,7 +7,7 @@ data: 2026-12-04
 ordem: 5
 palavraChave: site para fisioterapeuta
 destaqueCapa: "5 segundos"
-relacionados: [logo-menor-parte-da-marca, google-nao-le-seu-site]
+relacionados: [google-nao-le-seu-site, wordpress-site-lento]
 salvar:
   tipo: framework
   titulo: "Os 5 elementos do topo de um site que converte"

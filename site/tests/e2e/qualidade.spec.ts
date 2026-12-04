@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/blog/chatgpt-indica-profissionais', '/blog/figma-para-codigo-sem-retrabalho', '/blog/google-nao-le-seu-site', '/blog/ia-escreve-codigo-quem-garante', '/blog/logo-menor-parte-da-marca', '/blog/paciente-fecha-site-5-segundos', '/blog/redesenhei-meu-site-com-ia', '/blog/site-invadido-seguranca', '/blog/wordpress-site-lento'];
+const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/blog/chatgpt-indica-profissionais', '/blog/figma-para-codigo-sem-retrabalho', '/blog/google-nao-le-seu-site', '/blog/ia-escreve-codigo-quem-garante', '/blog/paciente-fecha-site-5-segundos', '/blog/redesenhei-meu-site-com-ia', '/blog/site-invadido-seguranca', '/blog/wordpress-site-lento'];
 
 for (const caminho of PAGINAS) {
   test(`${caminho}: carrega, tem h1 único e lang pt-BR`, async ({ page }) => {
