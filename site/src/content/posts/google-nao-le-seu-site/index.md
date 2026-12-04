@@ -1,6 +1,6 @@
 ---
 titulo: "O Google não lê o seu site como você imagina"
-linhaFina: "Você vê fotos, cores e um design caprichado. O Google vê um punhado de linhas de texto que quase ninguém revisa. Mostro quais são, com o código real de um site do meu portfólio."
+linhaFina: "Você vê fotos, cores e um design caprichado. O Google vê um punhado de linhas de texto que quase ninguém revisa. Mostro quais são, com o código real do meu próprio site."
 descricao: "SEO para clínicas e profissionais de saúde: o que o Google realmente lê no seu site e um checklist de 10 itens para aparecer na busca local."
 trilha: negocio
 data: 2026-12-04
@@ -12,7 +12,7 @@ salvar:
   tipo: checklist
   titulo: "10 itens de SEO que todo site de clínica precisa"
   itens:
-    - { titulo: "Título com especialidade e cidade", texto: "Cada página tem um título próprio. Na principal, diga o que você faz e onde: 'Fisioterapia para coluna em Campinas'." }
+    - { titulo: "Título com especialidade e cidade", texto: "Cada página tem um título próprio. Na principal, diga o que você faz e onde: 'Fisioterapia para coluna em [sua cidade]'." }
     - { titulo: "Descrição que convida ao clique", texto: "Uma ou duas frases que respondem 'por que eu entraria aqui?'. É o texto que aparece embaixo do título no Google." }
     - { titulo: "Um título principal por página", texto: "Um único h1, com o assunto da página. As seções abaixo dele têm subtítulos com nomes claros." }
     - { titulo: "Uma página por tratamento", texto: "Quem procura 'tratamento para hérnia de disco' quer cair numa página sobre isso, e não numa lista genérica de serviços." }
@@ -24,7 +24,9 @@ salvar:
     - { titulo: "Search Console configurado", texto: "Cadastre o site no Google Search Console e envie o sitemap. É ali que você vê por quais buscas as pessoas chegam." }
 ---
 
-Um dos casos do meu portfólio começa com uma frase que eu ouço muito: o Dr. Augusto Ribeiro era referência em coluna em Campinas e invisível para quem procurava no Google. Os pacientes chegavam por indicação e pelo Instagram. Quem pesquisava "fisioterapeuta para hérnia de disco em Campinas" não encontrava ele.
+Um cliente meu, fisioterapeuta especialista em coluna, chegou com uma situação que eu vejo muito: era referência na cidade e invisível para quem procurava no Google. Os pacientes chegavam por indicação e pelo Instagram. Quem pesquisava "fisioterapeuta para hérnia de disco" junto com o nome da cidade não encontrava ele.
+
+Hoje ele aparece em primeiro lugar nessa busca, e não é o único: vários clientes meus chegaram lá com o mesmo trabalho. Neste post mostro onde está a diferença.
 
 Quase sempre, quando isso acontece, o profissional acha que o problema é o visual. O site está velho, as fotos não estão boas, precisa de um design mais moderno. Pode até ser verdade, mas não é isso que faz o Google mostrar ou esconder você.
 
@@ -32,9 +34,9 @@ Quase sempre, quando isso acontece, o profissional acha que o problema é o visu
 
 O Google lê o seu site como texto. Fotos, cores e animações chegam para ele como arquivos com nome e descrição, e só. O que ele usa para entender do que a página trata está escrito, boa parte em um lugar que o visitante nem vê: o cabeçalho da página.
 
-![Código do cabeçalho da página do caso Dr. Augusto Ribeiro, com as tags title, description, canonical e Open Graph](./head.webp)
+![Código do cabeçalho da página inicial de samuelpadua.com.br, com as tags title, description, canonical e Open Graph](./head.webp)
 
-*O cabeçalho real de uma página do meu site. Nenhuma dessas linhas aparece na tela, e todas são lidas pelo Google.*
+*O cabeçalho real da página inicial do meu site. Nenhuma dessas linhas aparece na tela, e todas são lidas pelo Google.*
 
 Três linhas fazem a maior parte do trabalho:
 
@@ -50,23 +52,23 @@ Na maioria dos sites que eu analiso, essas linhas foram preenchidas pelo tema ou
 
 Junte o título e a descrição e você tem o que a pessoa lê antes de decidir se entra ou não no seu site.
 
-![Simulação de um resultado de busca do Google com o título e a descrição da página do caso Dr. Augusto Ribeiro](./resultado.webp)
+![Simulação de um resultado de busca do Google com o título e a descrição da página inicial de samuelpadua.com.br](./resultado.webp)
 
 *Uma reconstrução visual a partir das duas linhas reais. O Google às vezes reescreve a descrição, mas parte do que você escreveu.*
 
-Pense nesse resultado como um anúncio que você não paga. Ele precisa dizer o que você faz, para quem e onde, com as palavras que o seu paciente usaria para procurar. "Clínica Exemplo | Home" não diz nada disso. "Fisioterapia para coluna em Campinas | Dr. Augusto Ribeiro" diz.
+Pense nesse resultado como um anúncio que você não paga. Ele precisa dizer o que você faz, para quem e onde, com as palavras que o seu paciente usaria para procurar. "Clínica Exemplo | Home" não diz nada disso. "Fisioterapia para coluna em [cidade] | [seu nome]" diz.
 
 ## Uma página tem um assunto
 
 Dentro da página, o Google lê a estrutura de títulos. Existe um título principal, o `h1`, e subtítulos para cada seção. É parecido com o sumário de um livro.
 
-![Lista dos títulos h1 e h2 da página do caso Dr. Augusto Ribeiro](./estrutura.webp)
+![Lista dos títulos h1 e h2 da página inicial de samuelpadua.com.br](./estrutura.webp)
 
 *A estrutura real de títulos da mesma página: um h1 e seções com nome.*
 
 O erro comum aqui é colocar tudo numa página só. "Serviços: fisioterapia, pilates, RPG, acupuntura, liberação miofascial." O Google não tem como saber qual é o assunto principal, e quem procura um desses tratamentos cai numa página que fala de todos.
 
-No site do Dr. Augusto, cada condição tratada tem seu espaço: hérnia de disco, ciático, lombar, cervical, explicados em linguagem de paciente. Quem pesquisa a dor que sente encontra um texto sobre ela.
+No site daquele cliente fisioterapeuta, cada condição tratada tem seu espaço: hérnia de disco, ciático, lombar, cervical, explicados em linguagem de paciente. Quem pesquisa a dor que sente encontra um texto sobre ela.
 
 ## Busca local é outro jogo
 
