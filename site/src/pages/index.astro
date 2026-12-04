@@ -34,6 +34,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 <Base title="Samuel Pádua — Product designer: marca, site e sistema" description={SITE.descricao} jsonLd={jsonLd} tema="claro">
   <section id="hero" class="hero painel tema-escuro">
     <Image src={arte} alt="" class="hero__arte" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <video class="hero__arte hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-webm="/video/hero.webm" data-mp4="/video/hero.mp4"></video>
     <div class="hero__conteudo">
       <div class="hero__topo">
         <p class="pill">Samuel Pádua · Product designer</p>
@@ -125,6 +126,9 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
   .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(680px, calc(100svh - 76px - var(--respiro)), 1100px); display: grid; }
   .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; translate: 8% 0; }
+  /* Vídeo em loop por cima da imagem, no mesmo lugar: só a luz passeia pelo vidro. Aparece quando começa a tocar. */
+  .hero__video { aspect-ratio: 2400 / 1018; object-fit: fill; opacity: 0; transition: opacity 1.6s var(--ease-out, ease); pointer-events: none; }
+  .hero__video.tocando { opacity: 1; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
     background: linear-gradient(to right, #000 0%, #000 calc(var(--lado) + 560px), rgba(0, 0, 0, .82) calc(var(--lado) + 760px), rgba(0, 0, 0, .45) calc(var(--lado) + 960px), transparent calc(var(--lado) + 1200px)), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
   .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 64px; padding: clamp(48px, 7vw, 112px) clamp(24px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
@@ -227,3 +231,23 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   @media (max-width: 640px) { .sobre__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .sobre__links .btn { width: 100%; justify-content: center; padding-inline: .5em; } }
   @media (max-width: 900px) { .sobre { grid-template-columns: 1fr; } .retrato { max-width: 520px; } .retrato__selo { top: -12px; right: -6px; width: 52px; height: 52px; } }
 </style>
+<script>
+  // Vídeo do topo: só carrega depois da página pronta, para não atrasar a imagem principal, e não carrega
+  // com movimento reduzido ou economia de dados. Pausa quando o topo sai da tela.
+  const video = document.querySelector<HTMLVideoElement>('.hero__video');
+  const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (video && matchMedia('(prefers-reduced-motion: no-preference)').matches && !conexao?.saveData) {
+    const iniciar = () => {
+      for (const [tipo, src] of [['video/webm', video.dataset.webm], ['video/mp4', video.dataset.mp4]]) {
+        const fonte = document.createElement('source');
+        fonte.type = tipo!;
+        fonte.src = src!;
+        video.append(fonte);
+      }
+      video.addEventListener('playing', () => video.classList.add('tocando'), { once: true });
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }).observe(video);
+    };
+    if (document.readyState === 'complete') iniciar();
+    else addEventListener('load', iniciar, { once: true });
+  }
+</script>

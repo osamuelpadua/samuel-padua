@@ -58,8 +58,8 @@ mm.add({ livre: '(prefers-reduced-motion: no-preference)', reduzido: '(prefers-r
   if (!livre) return;
 
   // Arte do topo desce mais devagar que a página.
-  const arte = document.querySelector('.hero__arte');
-  if (arte) gsap.to(arte, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  const arte = gsap.utils.toArray<HTMLElement>('.hero__arte');
+  if (arte.length) gsap.to(arte, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // Foto do "Quem faz": aproxima ao entrar.
   const foto = document.querySelector('.retrato__foto img');
