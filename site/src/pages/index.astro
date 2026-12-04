@@ -126,11 +126,11 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 
 <style>
   /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
-  .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(520px, 72svh, 760px); display: grid; }
+  .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(600px, 86svh, 900px); display: grid; }
   .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
     background: linear-gradient(to right, #000 0%, #000 30%, rgba(0, 0, 0, .7) 42%, transparent 62%), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
-  .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 48px; padding: clamp(40px, 5vw, 72px) clamp(24px, 4.5vw, 72px) clamp(28px, 3.5vw, 48px); }
+  .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 64px; padding: clamp(48px, 7vw, 112px) clamp(24px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
   .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: start; }
   .hero h1 { font-size: clamp(2.6rem, 5.2vw, 5.6rem); line-height: .94; letter-spacing: -.035em; max-width: 12.5ch; }
   .hero h1 .enfase { display: block; }
@@ -186,7 +186,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   }
 
   /* Destaques: painel escuro. */
-  .destaques { padding: clamp(56px, 8vw, 120px) clamp(16px, 4vw, 64px); margin-block: clamp(40px, 5vw, 72px) 0; }
+  .destaques { padding: clamp(56px, 8vw, 120px) calc(clamp(16px, 4vw, 64px) + var(--lado)); margin-block: clamp(40px, 5vw, 72px) 0; }
   .cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 4vw, 56px); flex-wrap: wrap; }
   .cab > div { display: grid; gap: 24px; justify-items: start; }
   .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -194,7 +194,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   @media (max-width: 900px) { .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; } }
 
   /* Processo: painel tingido de azul, passos ligados por uma linha tracejada. */
-  .processo { padding: clamp(56px, 8vw, 120px) clamp(24px, 5vw, 80px); }
+  .processo { padding: clamp(56px, 8vw, 120px) calc(clamp(24px, 5vw, 80px) + var(--lado)); }
   .processo__cab { display: grid; gap: 24px; justify-items: start; }
   .passos { position: relative; list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .passos::before { content: ''; position: absolute; top: 23px; left: 24px; right: calc((100% - 96px) / 4 - 24px); border-top: 2px dashed rgba(53, 110, 195, .45); }

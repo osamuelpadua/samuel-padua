@@ -18,7 +18,7 @@ p { margin: 0; text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--acento-texto); outline-offset: 3px; }
 
 /* Painel arredondado recuado da borda da página (hero, destaques, processo, CTA). */
-.painel { margin-inline: max(var(--respiro), (100% - var(--largura)) / 2); border-radius: var(--raio-painel); overflow: clip; }
+.painel { margin-inline: var(--respiro); padding-inline: var(--lado); border-radius: var(--raio-painel); overflow: clip; }
 .painel + .painel { margin-top: var(--respiro); }
 
 /* Selo pequeno em pílula, usado como sobretítulo. */
