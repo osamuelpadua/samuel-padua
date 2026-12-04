@@ -104,7 +104,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
         <Image src={samuel} alt="Samuel Pádua, product designer, sorrindo no seu estúdio de trabalho" widths={[480, 800, 1120]} sizes="(max-width: 900px) 92vw, 40vw" />
       </div>
       <figcaption class="retrato__rotulo">Samuel Pádua · product designer</figcaption>
-      <span class="retrato__selo" aria-hidden="true">✳</span>
+      <span class="retrato__selo" aria-hidden="true"><svg viewBox="1 1 52 53" xmlns="http://www.w3.org/2000/svg"><path d="M48.6931 28.9357C54.9898 36.4592 51.9108 48.4961 42.7637 52.0487C41.9376 52.3691 39.9006 53 39.0799 53H3.56681V31.3252L13.5128 41.0832L38.6767 41.0107C40.5604 40.8592 41.3021 38.7219 40.2364 37.2565L22.243 19.192H38.9421L48.6931 28.9357ZM47.7979 2.01031C48.6036 1.98713 49.9969 2.01034 50.462 2.01028L50.462 23.6902L40.5518 14.0394L15.7645 14.0067C14.0347 14.0791 12.8497 15.4452 13.4536 17.1465C13.6636 17.7395 15.2859 19.3605 15.8339 19.9452C20.856 25.3054 26.3812 30.2266 31.4469 35.5499L31.65 35.9602H15.2235L4.93356 25.6653C-1.61535 16.7322 3.30618 3.33046 14.6795 2.15525C25.7148 2.0721 37.1114 2.01031 47.7979 2.01031Z" fill="currentColor"/></svg></span>
     </figure>
     <div class="sobre__texto">
       <p class="pill">Quem faz</p>
@@ -213,17 +213,18 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 
   /* Sobre: cartão-retrato emoldurado ao lado do texto. */
   .sobre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
-  .retrato { position: relative; margin: 0; padding: 10px; border-radius: 32px; background: var(--fundo-2); border: 1px solid var(--linha); box-shadow: 0 40px 80px -48px rgba(14, 14, 18, .45); rotate: -1.5deg; }
+  .retrato { position: relative; margin: 0; padding: 10px; border-radius: 32px; background: var(--fundo-2); border: 1px solid var(--linha); box-shadow: 0 40px 80px -48px rgba(14, 14, 18, .45); }
   .retrato__foto { position: relative; overflow: hidden; border-radius: 24px; aspect-ratio: 4 / 5; }
   .retrato__foto img { width: 100%; height: 100%; object-fit: cover; }
   .retrato__foto::after { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(75% 55% at 50% 42%, transparent 55%, rgba(14, 14, 18, .28) 100%), linear-gradient(to top, rgba(14, 14, 18, .62) 0%, transparent 30%); }
   .retrato__rotulo { position: absolute; left: 30px; bottom: 30px; padding: .6em 1.1em; border-radius: 999px; background: rgba(14, 14, 18, .55); backdrop-filter: blur(10px); color: #fff; font-family: var(--f-mono); font-size: var(--t-mini); letter-spacing: .08em; text-transform: uppercase; }
-  .retrato__selo { position: absolute; top: -18px; right: -18px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--acento); color: #fff; font-size: 1.6rem; box-shadow: 0 12px 30px -12px rgba(53, 110, 195, .8); }
+  .retrato__selo { position: absolute; top: -18px; right: -18px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--acento); color: #fff; box-shadow: 0 12px 30px -12px rgba(53, 110, 195, .8); }
+  .retrato__selo svg { width: 46%; height: auto; }
   .sobre__texto { display: grid; gap: 24px; justify-items: start; }
   .sobre__texto > p:not(.pill) { color: var(--texto-2); font-size: clamp(1.02rem, 1.2vw, 1.15rem); max-width: 54ch; }
   .sobre__texto > h2 + p { color: var(--texto); }
   .sobre__links { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .sobre__links .btn { padding: .75em 1.25em; }
-  @media (max-width: 900px) { .sobre { grid-template-columns: 1fr; } .retrato { rotate: 0deg; max-width: 520px; } .retrato__selo { top: -12px; right: -6px; width: 52px; height: 52px; } }
+  @media (max-width: 900px) { .sobre { grid-template-columns: 1fr; } .retrato { max-width: 520px; } .retrato__selo { top: -12px; right: -6px; width: 52px; height: 52px; } }
 </style>
