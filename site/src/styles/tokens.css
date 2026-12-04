@@ -33,6 +33,7 @@
 
 :root {
   --acento-tinta: #E6EEFA;    /* tinta clara do azul para painéis "tingidos" */
+  --largura: 1440px;          /* largura máxima da grade (painéis, cabeçalho) */
   --respiro: clamp(8px, 1.15vw, 16px);   /* recuo dos painéis arredondados em relação à borda da página */
   --raio-painel: clamp(20px, 2vw, 28px);
 }
