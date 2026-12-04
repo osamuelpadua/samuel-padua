@@ -14,7 +14,7 @@ import samuel from '../assets/home/samuel.webp';
 const casos = await getCasos();
 const destaques = casos.filter((c) => c.destaque).sort((a, b) => a.ordem - b.ordem).slice(0, 4);
 const logos = casos;
-const PALAVRAS = ['Product design', 'Identidade visual', 'Sites', 'Sistemas', 'UX/UI', 'SEO e IA'];
+const PALAVRAS = ['Product design', 'Identidade visual', 'Sites', 'Sistemas', 'UX/UI', 'SEO'];
 const PASSOS = [
   ['Conversar', 'Entender o negócio', 'Uma conversa sobre o negócio, o público e o que já existe. Saio dela com o problema definido e uma proposta fechada.'],
   ['Organizar', 'Estrutura e fluxos', 'Antes do visual, organizo o conteúdo, os caminhos e as regras. É aqui que se decide o que entra e o que fica de fora.'],
@@ -41,7 +41,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
         <h1>Design e tecnologia para negócios que querem ser <span class="enfase">lembrados, entendidos e escolhidos.</span></h1>
       </div>
       <div class="hero__base">
-        <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Cuido da estratégia, do design e da entrega, e você acompanha cada etapa falando direto comigo, do primeiro briefing ao projeto no ar.</p>
+        <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Cuido da estratégia, do design e da entrega, e você fala direto comigo do briefing ao projeto no ar.</p>
         <div class="hero__acoes">
           <a class="btn btn--primario" href={whatsappLink(msg)}>Vamos conversar <span class="seta" aria-hidden="true">↗</span></a>
           <a class="btn btn--contorno" href="/portfolio">Ver portfólio</a>
@@ -110,6 +110,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
       <p class="pill">Quem faz</p>
       <h2 class="titulo-duplo" data-revela><span>Do conceito</span> <span class="enfase">ao produto no ar.</span></h2>
       <p>Sou product designer com experiência em desenvolvimento. Por isso, cada tela que desenho já nasce pensada para ser construída, e o que foi decidido no design chega inteiro ao produto final.</p>
+      <p>Também crio identidades visuais completas: conceito, logotipo e símbolo, paleta de cores, tipografia, aplicações como papelaria, fachada, uniforme e redes sociais, e um manual de identidade visual que mostra como usar cada peça. Foi assim nos projetos do Fred Soares, da Dra. Tatiana Ferreira e da Biokorpus.</p>
       <p>Boa parte dos meus clientes é da saúde, entre fisioterapeutas, médicos e clínicas, e também atendo empresas de tecnologia, como a Leavory. Uso inteligência artificial no dia a dia para pesquisar, prototipar e testar ideias mais rápido.</p>
       <ul class="sobre__links">
         <li><a class="btn" href={SITE.linkedin}>LinkedIn <span class="seta" aria-hidden="true">↗</span></a></li>
@@ -127,15 +128,15 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 <style>
   /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
   .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(680px, calc(100svh - 76px - var(--respiro)), 1100px); display: grid; }
-  .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; }
+  .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; translate: 8% 0; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    background: linear-gradient(to right, #000 0%, #000 calc(var(--lado) + 440px), rgba(0, 0, 0, .7) calc(var(--lado) + 620px), transparent calc(var(--lado) + 900px)), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
+    background: linear-gradient(to right, #000 0%, #000 calc(var(--lado) + 560px), rgba(0, 0, 0, .82) calc(var(--lado) + 760px), rgba(0, 0, 0, .45) calc(var(--lado) + 960px), transparent calc(var(--lado) + 1200px)), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
   .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 64px; padding: clamp(48px, 7vw, 112px) clamp(24px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
   .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: center; }
-  .hero h1 { font-size: clamp(2.3rem, 4.3vw, 4.7rem); line-height: .98; letter-spacing: -.03em; max-width: 20ch; }
+  .hero h1 { font-size: clamp(2.1rem, 3.7vw, 4rem); line-height: 1; letter-spacing: -.028em; max-width: 20ch; }
   .hero h1 .enfase { display: block; }
   .hero__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
-  .hero__sub { color: #C9C8D0; max-width: 54ch; font-size: clamp(1rem, 1.15vw, 1.125rem); }
+  .hero__sub { color: #C9C8D0; max-width: 64ch; font-size: clamp(1rem, 1.15vw, 1.125rem); }
   .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 760px) {
     .hero { min-height: 0; }
@@ -158,11 +159,11 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   @media (max-width: 1100px) { .clientes__logos ul { grid-template-columns: repeat(4, auto); justify-content: space-around; } }
   @media (max-width: 640px) { .clientes__logos ul { grid-template-columns: 1fr 1fr; justify-items: center; gap: 28px 16px; } .clientes__logos li:last-child { grid-column: 1 / -1; } .clientes__logos img { height: 24px; } }
 
-  .palavras { margin-top: clamp(56px, 7vw, 96px); border-block: 1px solid var(--linha); overflow: hidden; padding-block: clamp(20px, 2.4vw, 32px); }
+  .palavras { margin-top: clamp(56px, 7vw, 96px); border-block: 1px solid var(--linha); overflow: hidden; padding-block: clamp(16px, 1.8vw, 24px); }
   .palavras__trilho { display: flex; width: max-content; }
   .palavras ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
-  .palavras li { display: flex; align-items: center; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 3.2rem); letter-spacing: -.025em; line-height: 1.1; white-space: nowrap; }
-  .palavras__sinal { color: var(--acento); font-size: .6em; margin-inline: clamp(20px, 2.6vw, 40px); }
+  .palavras li { display: flex; align-items: center; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 2.1rem); letter-spacing: -.025em; line-height: 1.1; white-space: nowrap; }
+  .palavras__sinal { color: var(--acento); font-size: .6em; margin-inline: clamp(16px, 2vw, 30px); }
   @media (prefers-reduced-motion: no-preference) {
     .palavras__trilho { animation: rolar 36s linear infinite; }
     @keyframes rolar { to { transform: translateX(-50%); } }
@@ -173,8 +174,8 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
     .palavras ul[aria-hidden] { display: none; }
     .palavras ul { flex-wrap: wrap; justify-content: center; row-gap: 6px; }
     .palavras ul { flex-wrap: nowrap; }
-    .palavras li { font-size: clamp(1.2rem, 1.85vw, 2.1rem); }
-    .palavras__sinal { margin-inline: clamp(14px, 1.7vw, 28px); }
+    .palavras li { font-size: clamp(1rem, 1.35vw, 1.5rem); }
+    .palavras__sinal { margin-inline: clamp(12px, 1.3vw, 22px); }
     .palavras li:last-child .palavras__sinal { display: none; }
     /* No celular: grade de duas colunas, cada frente com o seu sinal à esquerda. */
     @media (max-width: 900px) {
