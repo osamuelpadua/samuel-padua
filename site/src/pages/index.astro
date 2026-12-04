@@ -40,10 +40,8 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
         <h1>Design e tecnologia para negócios que querem ser <span class="enfase">lembrados, entendidos e escolhidos.</span></h1>
       </div>
       <div class="hero__base">
-        <div class="hero__eu">
-          <span class="hero__avatar"><Image src={samuel} alt="" widths={[160, 320]} sizes="72px" loading="eager" /></span>
-          <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Cuido da estratégia, do design e da entrega, e você fala direto comigo em cada etapa, do primeiro briefing até o projeto no ar.</p>
-        </div>
+        <span class="hero__avatar"><Image src={samuel} alt="" widths={[160, 320]} sizes="72px" loading="eager" /></span>
+        <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Cuido da estratégia, do design e da entrega, e você fala direto comigo em cada etapa, do primeiro briefing até o projeto no ar.</p>
         <div class="hero__acoes">
           <a class="btn btn--primario" href={whatsappLink(msg)}>Vamos conversar <span class="seta" aria-hidden="true">↗</span></a>
           <a class="btn btn--contorno" href="/portfolio">Ver portfólio</a>
@@ -133,13 +131,13 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: center; }
   .hero h1 { font-size: clamp(2.1rem, 3.7vw, 4rem); line-height: 1; letter-spacing: -.028em; max-width: 20ch; }
   .hero h1 .enfase { display: block; }
-  .hero__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
-  .hero__sub { color: #C9C8D0; max-width: 64ch; font-size: clamp(1rem, 1.15vw, 1.125rem); }
+  .hero__base { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px clamp(16px, 1.6vw, 24px); padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
+  .hero__sub { color: #C9C8D0; max-width: 64ch; margin-right: clamp(24px, 3vw, 64px); font-size: clamp(1rem, 1.15vw, 1.125rem); }
   /* Avatar: recorte circular no rosto da foto do "Quem faz", ao lado do texto e dentro da grade. */
-  .hero__eu { display: flex; align-items: center; gap: clamp(16px, 1.6vw, 24px); }
   .hero__avatar { flex: none; width: clamp(60px, 5vw, 76px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); background: #1a1a1f; }
-  .hero__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.75); transform-origin: 50% 40%; }
+  .hero__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transform: scale(1.3); transform-origin: 50% 38%; }
   .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 1000px) { .hero__acoes { grid-column: 1 / -1; } }
   @media (max-width: 760px) {
     .hero { min-height: 0; }
     .hero__arte { inset: 0 0 auto auto; width: 150%; height: 62%; max-width: none; object-position: 78% 50%; translate: 24% 0; filter: brightness(.62); }
@@ -147,7 +145,9 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
     .hero__conteudo { gap: 32px; }
     .hero__topo { align-content: end; }
     .hero__arte { left: auto; }
-    .hero__eu { flex-direction: column; align-items: start; gap: 16px; }
+    .hero__base { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .hero__sub { margin-right: 0; }
+    .hero__acoes { margin-top: 12px; }
     .hero__avatar { width: 56px; }
     .hero__acoes { width: 100%; }
     .hero__acoes .btn { flex: 1 1 auto; justify-content: center; }
