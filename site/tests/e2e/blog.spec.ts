@@ -4,7 +4,8 @@ test.describe('blog', () => {
   test('lista os posts e filtra por trilha', async ({ page }) => {
     await page.goto('/blog');
     const total = await page.locator('.card').count();
-    expect(total).toBeGreaterThan(0);
+    expect(total).toBe(9);
+    await expect(page.locator('[data-contador]')).toHaveText('9 posts');
     await page.getByRole('button', { name: 'Bastidor' }).click();
     await expect(page.locator('.card:visible')).toHaveCount(await page.locator('.card[data-trilha="bastidor"]').count());
     await page.getByRole('button', { name: 'Todos' }).click();
