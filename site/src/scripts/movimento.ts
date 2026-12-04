@@ -4,8 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 // Entradas ao rolar a página, inspiradas no site da Relíquia. Com movimento liberado, os blocos sobem
-// desfocando, títulos entram linha a linha, imagens de card abrem em cortina e o selo do "Quem faz"
-// gira com a rolagem. Com movimento reduzido no sistema, tudo vira só um esmaecer, sem deslocamento.
+// desfocando, títulos entram linha a linha e imagens de card abrem em cortina.
+// Com movimento reduzido no sistema, tudo vira só um esmaecer, sem deslocamento.
 const mm = gsap.matchMedia();
 const INICIO = 'top 88%';
 
@@ -62,11 +62,12 @@ mm.add({ livre: '(prefers-reduced-motion: no-preference)', reduzido: '(prefers-r
   const arte = document.querySelector('.hero__arte');
   if (arte) gsap.to(arte, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  // Foto do "Quem faz": aproxima ao entrar; o selo gira conforme a rolagem.
+  // Foto do "Quem faz": aproxima ao entrar.
   const foto = document.querySelector('.retrato__foto img');
   if (foto) gsap.fromTo(foto, { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.retrato', start: 'top bottom', end: 'center center', scrub: true } });
-  const selo = document.querySelector('.retrato__selo svg');
-  if (selo) gsap.to(selo, { rotation: 360, ease: 'none', scrollTrigger: { trigger: '.retrato', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // O isotipo no canto só entra crescendo e termina sempre reto: logo não gira.
+  const selo = document.querySelector('.retrato__selo');
+  if (selo) gsap.from(selo, { scale: 0.4, opacity: 0, duration: 1.1, ease: 'back.out(1.8)', clearProps: 'all', scrollTrigger: { trigger: '.retrato', start: 'top 75%', once: true } });
 
   // Números do processo: entram girando levemente.
   gsap.utils.toArray<HTMLElement>('.passo__num').forEach((el) => {
