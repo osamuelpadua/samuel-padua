@@ -41,6 +41,11 @@ site:
   url: https://www.clinicanogueirasantiago.com.br/
   desktop: ../../assets/casos/geovane-santiago/site-desktop.png
   mobile: ../../assets/casos/geovane-santiago/site-mobile.png
+blocos:
+  - { imagem: ../../assets/casos/geovane-santiago/bloco-1.webp, alt: "Três etapas do tratamento em cards claros, com o botão de agendar avaliação" }
+  - { imagem: ../../assets/casos/geovane-santiago/bloco-2.webp, alt: "Seção da maca de flexo-distração em fundo azul-marinho, com foto do consultório" }
+  - { imagem: ../../assets/casos/geovane-santiago/bloco-3.webp, alt: "Sobre o Dr. Geovane, com foto e números de atendimento" }
+  - { imagem: ../../assets/casos/geovane-santiago/bloco-4.webp, alt: "Página de condição: hérnia de disco, com foto e sintomas" }
 entregas:
   - { tipo: marca, titulo: Identidade visual }
   - { tipo: site, titulo: Site institucional, link: "https://www.clinicanogueirasantiago.com.br/" }

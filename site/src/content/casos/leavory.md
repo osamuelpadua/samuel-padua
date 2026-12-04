@@ -42,6 +42,11 @@ site:
   url: https://leavory.com/
   desktop: ../../assets/casos/leavory/site-desktop.png
   mobile: ../../assets/casos/leavory/site-mobile.png
+blocos:
+  - { imagem: ../../assets/casos/leavory/bloco-1.webp, alt: "Seção 'Your whole estate in one view' com os módulos da plataforma" }
+  - { imagem: ../../assets/casos/leavory/bloco-2.webp, alt: "Três capacidades do produto ilustradas com blocos 3D em vermelho e grafite" }
+  - { imagem: ../../assets/casos/leavory/bloco-3.webp, alt: "Fluxo 'From connected to governed' em quatro etapas" }
+  - { imagem: ../../assets/casos/leavory/bloco-4.webp, alt: "Chamada final 'See Leavory in action' com o formulário de demonstração" }
 entregas:
   - { tipo: marca, titulo: Marca e design system }
   - { tipo: site, titulo: Home, Platform, Security Gate e Articles, link: "https://leavory.com/" }

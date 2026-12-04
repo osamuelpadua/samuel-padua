@@ -34,6 +34,11 @@ resultado:
 site:
   desktop: ../../assets/casos/reliquia-interiores/site-desktop.png
   mobile: ../../assets/casos/reliquia-interiores/site-mobile.png
+blocos:
+  - { imagem: ../../assets/casos/reliquia-interiores/bloco-1.webp, alt: "Seção de posicionamento com foto de ambiente e o selo vermelho da marca" }
+  - { imagem: ../../assets/casos/reliquia-interiores/bloco-2.webp, alt: "Seção 'Escolhas que transformam' com foto de sala e o símbolo da Relíquia" }
+  - { imagem: ../../assets/casos/reliquia-interiores/bloco-3.webp, alt: "Showroom com a galeria de ambientes em fotos grandes" }
+  - { imagem: ../../assets/casos/reliquia-interiores/bloco-4.webp, alt: "Nossa história, com foto da loja e o logo aplicado" }
 entregas:
   - { tipo: site, titulo: Landing page }
   - { tipo: sistema, titulo: "CRM: painel", imagem: ../../assets/casos/reliquia-interiores/crm-painel.png, alt: "Painel do CRM da Relíquia com retornos atrasados, combinados para hoje e resultado do período, com dados fictícios" }

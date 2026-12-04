@@ -35,6 +35,11 @@ site:
   url: https://osamuelpadua.github.io/vitor-fantoni/
   desktop: ../../assets/casos/vitor-fantoni/site-desktop.png
   mobile: ../../assets/casos/vitor-fantoni/site-mobile.png
+blocos:
+  - { imagem: ../../assets/casos/vitor-fantoni/bloco-1.webp, alt: "Manifesto com as situações que levam ao advogado: tratamento, medicamento, exame ou cirurgia negados, reajuste e cancelamento" }
+  - { imagem: ../../assets/casos/vitor-fantoni/bloco-2.webp, alt: "Seção de formação e atuação, com foto do advogado e as três pós-graduações" }
+  - { imagem: ../../assets/casos/vitor-fantoni/bloco-3.webp, alt: "Como funciona o atendimento, com foto em escritório e os três passos do contato" }
+  - { imagem: ../../assets/casos/vitor-fantoni/bloco-4.webp, alt: "Chamada final em azul petróleo com o selo dourado e o botão para o WhatsApp" }
 entregas:
   - { tipo: site, titulo: Landing page com SEO local, link: "https://osamuelpadua.github.io/vitor-fantoni/" }
 ---

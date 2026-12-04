@@ -7,7 +7,7 @@ test.describe('case Augusto Ribeiro', () => {
     await expect(page.locator('h1')).toHaveText('Dr. Augusto Ribeiro');
     await expect(page.locator('#ficha').getByText('Campinas/SP')).toBeVisible();
     const ids = await page.$$eval('main section[id]', (s) => s.map((x) => x.id));
-    expect(ids).toEqual(['ficha', 'capa', 'cenario', 'style-guide', 'desafios', 'ecossistema', 'resultado', 'cta', 'proximo']);
+    expect(ids).toEqual(['ficha', 'capa', 'cenario', 'style-guide', 'blocos', 'desafios', 'ecossistema', 'resultado', 'cta', 'proximo']);
   });
 
   test('aplica a cor do cliente', async ({ page }) => {

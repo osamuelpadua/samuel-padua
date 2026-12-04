@@ -8,6 +8,8 @@ import Ecossistema from '../../components/caso/Ecossistema.astro';
 import ProximoCaso from '../../components/caso/ProximoCaso.astro';
 import CtaFinal from '../../components/CtaFinal.astro';
 import CapaCaso from '../../components/CapaCaso.astro';
+import Vitrine from '../../components/caso/Vitrine.astro';
+import Blocos from '../../components/caso/Blocos.astro';
 import { getCasos, type Caso } from '../../lib/colecao';
 import { proximo } from '../../lib/casos';
 import { SITE } from '../../data/site';
@@ -34,9 +36,11 @@ const jsonLd = {
   <Ficha caso={caso} numero={numero} />
 
   <section id="capa" class="capa">
-    {caso.capa
-      ? <Image src={caso.capa} alt={caso.capaAlt ?? ''} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
-      : <div class="capa__montada"><CapaCaso caso={caso} grande /></div>}
+    {(caso.site || caso.telaCapa)
+      ? <Vitrine caso={caso} />
+      : caso.capa
+        ? <Image src={caso.capa} alt={caso.capaAlt ?? ''} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+        : <div class="capa__montada"><CapaCaso caso={caso} grande /></div>}
   </section>
 
   <section id="cenario" class="secao container texto-tese">
@@ -52,6 +56,8 @@ const jsonLd = {
       {caso.aplicacoes.map((a) => <Image src={a.imagem} alt={a.alt} widths={[700, 1200]} sizes="(max-width: 760px) 100vw, 50vw" data-revela />)}
     </div>
   )}
+
+  <Blocos caso={caso} />
 
   <section id="desafios" class="secao container">
     <p class="etiqueta">Desafios</p>

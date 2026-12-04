@@ -39,6 +39,11 @@ site:
   url: https://www.draugustoribeiro.com.br/
   desktop: ../../assets/casos/augusto-ribeiro/site-desktop.png
   mobile: ../../assets/casos/augusto-ribeiro/site-mobile.png
+blocos:
+  - { imagem: ../../assets/casos/augusto-ribeiro/bloco-1.webp, alt: "Três etapas do tratamento em cards claros, com o botão de agendar avaliação" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/bloco-2.webp, alt: "Seção da maca de flexo-distração em fundo verde, com foto do consultório" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/bloco-3.webp, alt: "Sobre o Dr. Augusto, com foto e a lista de pós-graduações" }
+  - { imagem: ../../assets/casos/augusto-ribeiro/bloco-4.webp, alt: "Página de condição: dor no nervo ciático, com foto e sintomas" }
 entregas:
   - { tipo: marca, titulo: Identidade visual }
   - { tipo: site, titulo: Site institucional, link: "https://www.draugustoribeiro.com.br/" }

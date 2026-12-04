@@ -34,6 +34,7 @@ const casos = defineCollection({
       cenario: z.object({ titulo: z.string(), texto: z.string() }),
       desafios: z.array(z.string()).min(3).max(6),
       resultado: z.object({ titulo: z.string(), texto: z.string() }),
+      blocos: z.array(z.object({ imagem: image(), alt: z.string() })).default([]),
       aplicacoes: z.array(z.object({ imagem: image(), alt: z.string() })).default([]),
       site: z.object({ url: z.url().optional(), desktop: image(), mobile: image() }).optional(),
       entregas: z.array(z.object({

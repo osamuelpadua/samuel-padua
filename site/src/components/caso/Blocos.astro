@@ -1,0 +1,26 @@
+---
+// Recortes das seções mais fortes do site, para mostrar o design além do topo.
+import { Image } from 'astro:assets';
+import type { Caso } from '../../lib/colecao';
+interface Props { caso: Caso }
+const { caso } = Astro.props;
+---
+{caso.blocos.length > 0 && (
+  <section id="blocos" class="secao container">
+    <p class="etiqueta">O site em detalhes</p>
+    <h2 data-revela>Bloco a bloco.</h2>
+    <div class="blocos">
+      {caso.blocos.map((b) => (
+        <figure class="bloco" data-revela>
+          <Image src={b.imagem} alt={b.alt} widths={[700, 1100, 1600]} sizes="(max-width: 900px) 100vw, 50vw" />
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 40px; align-items: start; }
+  .bloco { margin: 0; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+  .bloco :global(img) { width: 100%; height: auto; display: block; }
+  @media (max-width: 900px) { .blocos { grid-template-columns: 1fr; } }
+</style>
