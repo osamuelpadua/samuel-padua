@@ -129,9 +129,9 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(680px, calc(100svh - 76px - var(--respiro)), 1100px); display: grid; }
   .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    background: linear-gradient(to right, #000 0%, #000 30%, rgba(0, 0, 0, .7) 42%, transparent 62%), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
+    background: linear-gradient(to right, #000 0%, #000 calc(var(--lado) + 440px), rgba(0, 0, 0, .7) calc(var(--lado) + 620px), transparent calc(var(--lado) + 900px)), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
   .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 64px; padding: clamp(48px, 7vw, 112px) clamp(24px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
-  .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: start; }
+  .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: center; }
   .hero h1 { font-size: clamp(2.3rem, 4.3vw, 4.7rem); line-height: .98; letter-spacing: -.03em; max-width: 20ch; }
   .hero h1 .enfase { display: block; }
   .hero__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
