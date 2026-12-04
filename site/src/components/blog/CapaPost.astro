@@ -1,6 +1,8 @@
 ---
 // Capa tipográfica do post. Preenche o contêiner e escala pela largura (unidades cqi),
 // então serve igual no card do blog, no topo do post e na imagem de compartilhamento 1200×630.
+// Fica em posição absoluta: o pai define o tamanho (position: relative + aspect-ratio) e a capa nunca
+// influencia a largura do layout (no Safari do iOS, o destaque sem quebra de linha alargava o card).
 import { ROTULO_TRILHA } from '../../lib/posts';
 import type { Post } from '../../lib/colecao';
 interface Props { post: Pick<Post, 'titulo' | 'trilha' | 'destaqueCapa'>; titulo?: boolean }
@@ -15,7 +17,7 @@ const { post, titulo = true } = Astro.props;
   {titulo && <p class="capa-post__titulo">{post.titulo}</p>}
 </div></div>
 <style>
-  .capa-post { container-type: size; width: 100%; height: 100%; background: #0B0B0F; color: #F2F1EC; overflow: hidden; font-family: var(--f-display); }
+  .capa-post { position: absolute; inset: 0; container-type: size; background: #0B0B0F; color: #F2F1EC; overflow: hidden; font-family: var(--f-display); }
   .capa-post__in {
     position: relative; isolation: isolate; box-sizing: border-box;
     width: 100%; height: 100%;

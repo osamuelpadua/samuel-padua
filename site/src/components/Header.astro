@@ -1,28 +1,90 @@
 ---
 import { NAV, whatsappLink } from '../data/site';
 import Logo from './Logo.astro';
+const atual = Astro.url.pathname;
+const ativo = (href: string) => !href.includes('#') && (atual === href || atual.startsWith(href + '/'));
 ---
-<header class="topo tema-claro">
+<header class="topo tema-claro" data-topo>
   <div class="topo__barra">
     <a href="/" class="topo__marca" aria-label="Samuel Pádua, página inicial"><Logo titulo="Samuel Pádua" /></a>
-    <nav aria-label="Principal">
-      <ul>{NAV.map((i) => <li><a href={i.href}>{i.rotulo}</a></li>)}</ul>
+    <nav id="menu-principal" aria-label="Principal">
+      <ul>{NAV.map((i) => <li><a href={i.href} aria-current={ativo(i.href) ? 'page' : undefined}>{i.rotulo}</a></li>)}</ul>
     </nav>
-    <a class="btn btn--primario topo__cta" href={whatsappLink('Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.')}>Fale comigo <span class="seta" aria-hidden="true">↗</span></a>
+    <div class="topo__acoes">
+      <a class="btn btn--primario topo__cta" href={whatsappLink('Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.')}>Fale comigo <span class="seta" aria-hidden="true">↗</span></a>
+      <button type="button" class="topo__menu" aria-controls="menu-principal" aria-expanded="false" hidden>
+        <span class="topo__icone" aria-hidden="true"><i></i><i></i></span>
+        <span class="topo__menu-rotulo">Menu</span>
+      </button>
+    </div>
   </div>
 </header>
+<script>
+  // Menu do celular. Sem JavaScript, o CSS mostra os links numa faixa rolável abaixo da barra.
+  const topo = document.querySelector<HTMLElement>('[data-topo]');
+  const botao = topo?.querySelector<HTMLButtonElement>('.topo__menu');
+  if (topo && botao) {
+    topo.classList.add('topo--js');
+    botao.hidden = false;
+    const definir = (aberto: boolean) => {
+      topo.classList.toggle('topo--aberto', aberto);
+      botao.setAttribute('aria-expanded', String(aberto));
+    };
+    botao.addEventListener('click', () => definir(botao.getAttribute('aria-expanded') !== 'true'));
+    topo.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => definir(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && topo.classList.contains('topo--aberto')) { definir(false); botao.focus(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (topo.classList.contains('topo--aberto') && !topo.contains(e.target as Node)) definir(false);
+    });
+    matchMedia('(min-width: 761px)').addEventListener('change', () => definir(false));
+  }
+</script>
 <style>
   .topo { position: sticky; top: 0; z-index: 50; padding-inline: max(var(--pad), (100% - var(--largura)) / 2 + var(--pad)); background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: blur(14px) saturate(1.2); }
-  .topo__barra { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 76px; }
+  .topo__barra { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 76px; }
   .topo__marca { display: inline-flex; color: var(--texto); justify-self: start; }
   .topo__marca :global(svg) { height: 32px; width: auto; }
   nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   nav a { display: block; padding: .5em 1em; border-radius: 999px; text-decoration: none; color: var(--texto-2); font-size: .95rem; font-weight: 500; transition: background .3s var(--ease), color .3s var(--ease); }
   nav a:hover { color: var(--texto); background: var(--fundo-3); }
-  .topo__cta { justify-self: end; padding: .75em 1.25em; font-size: .95rem; }
+  nav a[aria-current="page"] { color: var(--texto); background: var(--fundo-3); }
+  .topo__acoes { justify-self: end; display: flex; align-items: center; gap: 8px; }
+  .topo__cta { padding: .75em 1.25em; font-size: .95rem; }
+  .topo__menu { display: none; }
+
   @media (max-width: 760px) {
-    nav { display: none; }
-    .topo__barra { grid-template-columns: 1fr auto; min-height: 64px; }
-    .topo__marca :global(svg) { height: 28px; }
+    .topo__barra { grid-template-columns: 1fr auto; gap: 12px; min-height: 64px; }
+    .topo__marca :global(svg) { height: 26px; }
+    .topo__cta { padding: .7em 1.05em; font-size: .9rem; }
+
+    /* Sem JavaScript: links numa faixa rolável abaixo da barra. */
+    nav { grid-column: 1 / -1; grid-row: 2; margin-inline: calc(-1 * var(--pad)); overflow-x: auto; scrollbar-width: none; padding: 0 var(--pad) 10px; }
+    nav ul { width: max-content; }
+
+    /* Com JavaScript: botão Menu e painel que abre embaixo da barra. */
+    .topo--js nav { display: none; }
+    .topo--js .topo__menu { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--fundo-2); color: var(--texto); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+    .topo__icone { position: relative; width: 16px; height: 10px; }
+    .topo__icone i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s var(--ease), top .3s var(--ease); }
+    .topo__icone i:first-child { top: 0; }
+    .topo__icone i:last-child { top: 8px; }
+    .topo--aberto .topo__icone i:first-child { top: 4px; transform: rotate(45deg); }
+    .topo--aberto .topo__icone i:last-child { top: 4px; transform: rotate(-45deg); }
+
+    .topo--js.topo--aberto nav {
+      display: block; position: absolute; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 10px;
+      background: var(--fundo-2); border: 1px solid var(--linha); border-radius: var(--raio);
+      box-shadow: 0 24px 48px -16px rgba(14, 14, 18, .28);
+    }
+    .topo--aberto nav ul { width: auto; flex-direction: column; gap: 2px; }
+    .topo--aberto nav a { padding: .85em 1em; font-size: 1.1rem; color: var(--texto); border-radius: 12px; }
+    .topo--aberto nav a:active { background: var(--fundo-3); }
   }
+  @media (max-width: 430px) {
+    .topo--js .topo__menu { width: 44px; padding: 0; justify-content: center; }
+    .topo__menu-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (max-width: 360px) { .topo__cta .seta { display: none; } }
 </style>
