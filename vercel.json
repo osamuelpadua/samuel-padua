@@ -3,5 +3,12 @@
   "framework": null,
   "installCommand": "cd site && npm ci",
   "buildCommand": "cd site && npm run build",
-  "outputDirectory": "site/dist"
+  "outputDirectory": "site/dist",
+  "redirects": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "permanent": true
+    }
+  ]
 }
