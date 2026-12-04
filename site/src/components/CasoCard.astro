@@ -7,7 +7,7 @@ const { caso, grande = false } = Astro.props;
 const tipos = caso.entregas.map((e) => e.tipo);
 ---
 <a href={`/casos/${caso.id}`} class:list={['card', { 'card--grande': grande }]} data-id={caso.id} data-categoria={caso.categoria} data-entregas={tipos.join(' ')} data-revela>
-  <div class="card__img"><CapaCaso caso={caso} grande={grande} /></div>
+  <div class="card__img"><CapaCaso caso={caso} grande={grande} /><span class="card__ver" aria-hidden="true">↗</span></div>
   <div class="card__info">
     <h3 class="card__nome">{caso.cliente}</h3>
     <p class="card__esp">{caso.especialidade}</p>
@@ -16,9 +16,9 @@ const tipos = caso.entregas.map((e) => e.tipo);
   </div>
 </a>
 <style>
-  .card { display: flex; flex-direction: column; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease); }
+  .card { display: flex; flex-direction: column; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease), translate .7s var(--ease-out), box-shadow .7s var(--ease-out); }
   .card[hidden] { display: none; }
-  .card__img { overflow: hidden; border-radius: var(--raio); width: 100%; aspect-ratio: 4 / 3; flex: 1 0 auto; }
+  .card__img { position: relative; overflow: hidden; border-radius: var(--raio); width: 100%; aspect-ratio: 4 / 3; flex: 1 0 auto; }
   .card--grande .card__img { aspect-ratio: 16 / 10; }
   
   .card__info { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 4px 6px 8px; }
@@ -27,5 +27,12 @@ const tipos = caso.entregas.map((e) => e.tipo);
   .card:hover, .card:focus-visible { background: var(--fundo-3); border-color: var(--acento); }
   .card:hover :global(.etiqueta), .card:focus-visible :global(.etiqueta) { color: var(--acento-texto); }
   .card:hover :global(.etiquetas li), .card:focus-visible :global(.etiquetas li) { border-color: color-mix(in srgb, var(--acento-texto) 45%, transparent); }
-  @media (prefers-reduced-motion: no-preference) { .card:hover .card__img :global(.capa__tela img) { transform: translateY(-3%); } .card:hover .card__img :global(.capa__aa) { transform: none; } }
+  /* Hover: o card sobe, a capa aproxima e um círculo com seta aparece no centro (como na galeria da Relíquia). */
+  .card:hover, .card:focus-visible { translate: 0 -6px; box-shadow: 0 30px 60px -36px rgba(14, 14, 18, .55); }
+  .card__img :global(.capa) { transition: scale 1.2s var(--ease-out); }
+  .card:hover .card__img :global(.capa) { scale: 1.04; }
+  .card:hover .card__img :global(.capa__tela img) { transform: translateY(-3%); }
+  .card:hover .card__img :global(.capa__aa) { transform: none; }
+  .card__ver { position: absolute; z-index: 2; top: 50%; left: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; display: grid; place-items: center; border-radius: 50%; background: rgba(14, 14, 18, .55); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .5); color: #fff; font-size: 1.6rem; opacity: 0; scale: .6; transition: opacity .5s var(--ease-out), scale .7s var(--ease-back); pointer-events: none; }
+  .card:hover .card__ver, .card:focus-visible .card__ver { opacity: 1; scale: 1; }
 </style>

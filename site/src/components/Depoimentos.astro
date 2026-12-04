@@ -28,6 +28,8 @@ const [principal, ...demais] = DEPOIMENTOS;
   li { break-inside: avoid; margin-bottom: 16px; }
   .depos blockquote { margin: 0; padding: 26px; background: var(--fundo-2); border: 1px solid var(--linha); border-radius: 20px; display: grid; gap: 16px; }
   .depos footer { color: var(--texto-2); }
+  .depos blockquote { transition: translate .7s var(--ease-out), box-shadow .7s var(--ease-out), border-color .5s; }
+  .depos blockquote:hover { translate: 0 -6px; box-shadow: 0 28px 50px -30px rgba(14, 14, 18, .35); border-color: color-mix(in srgb, var(--acento) 45%, var(--linha)); }
   @media (max-width: 900px) { .depoimentos { grid-template-columns: 1fr; } .depo__cab { position: static; } }
   /* No celular, os demais depoimentos viram uma faixa com rolagem lateral, em vez de uma coluna muito longa. */
   @media (max-width: 640px) {

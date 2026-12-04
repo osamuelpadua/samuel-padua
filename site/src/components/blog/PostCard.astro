@@ -15,7 +15,7 @@ const Titulo = nivel;
   </div>
 </a>
 <style>
-  .card { min-width: 0; display: flex; flex-direction: column; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease); }
+  .card { min-width: 0; display: flex; flex-direction: column; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease), translate .7s var(--ease-out), box-shadow .7s var(--ease-out); }
   .card[hidden] { display: none; }
   .card__img { position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 1200 / 630; }
   .card__info { display: grid; align-content: start; gap: 10px; padding: 4px 6px 8px; }
@@ -23,5 +23,7 @@ const Titulo = nivel;
   .card__linha { color: var(--texto-2); font-size: .95rem; }
   .card:hover, .card:focus-visible { background: var(--fundo-3); border-color: var(--acento); }
   .card:hover .etiqueta, .card:focus-visible .etiqueta { color: var(--acento-texto); }
-  @media (prefers-reduced-motion: no-preference) { .card__img :global(.capa-post) { transition: transform .6s var(--ease); } .card:hover .card__img :global(.capa-post) { transform: scale(1.03); } }
+  .card:hover, .card:focus-visible { translate: 0 -6px; box-shadow: 0 30px 60px -36px rgba(14, 14, 18, .55); }
+  .card__img :global(.capa-post) { transition: transform 1.2s var(--ease-out); }
+  .card:hover .card__img :global(.capa-post) { transform: scale(1.05); }
 </style>

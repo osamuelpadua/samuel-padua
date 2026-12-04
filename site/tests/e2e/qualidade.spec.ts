@@ -24,9 +24,9 @@ for (const caminho of PAGINAS) {
     const page = await ctx.newPage();
     await page.goto(caminho);
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    const invisiveis = await page.$$eval('[data-revela]', (els) =>
-      els.filter((el) => getComputedStyle(el).opacity !== '1' || getComputedStyle(el).visibility === 'hidden').length);
-    expect(invisiveis).toBe(0);
+    // Com movimento reduzido, os blocos só esmaecem ao entrar: espera o esmaecer terminar.
+    await expect.poll(() => page.$$eval('[data-revela]', (els) =>
+      els.filter((el) => getComputedStyle(el).opacity !== '1' || getComputedStyle(el).visibility === 'hidden').length), { timeout: 5000 }).toBe(0);
     await ctx.close();
   });
 

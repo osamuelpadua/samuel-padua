@@ -1,0 +1,56 @@
+/* Movimento e hover, inspirados no site da Relíquia.
+   Hover é ação da própria pessoa e vale sempre. As entradas têm duas versões: completa (sobe, desfoca,
+   cortina) com movimento liberado e só um esmaecer quando o sistema pede movimento reduzido.
+   As entradas ao rolar a página ficam em scripts/movimento.ts. */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .18, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Botões: a cor de hover varre da esquerda para a direita e volta pelo outro lado; a seta dá um tranco. */
+.btn { position: relative; isolation: isolate; overflow: hidden; transition: color .5s var(--ease-out), border-color .5s var(--ease-out), translate .2s; }
+.btn::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--btn-varre, var(--texto)); transform: scaleX(0); transform-origin: right center; transition: transform .7s var(--ease-out); }
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+.btn:active { translate: 0 1px; }
+.btn .seta { display: inline-block; transition: transform .6s var(--ease-out); }
+.btn:hover .seta, .btn:focus-visible .seta { transform: translate(3px, -3px); }
+
+/* Links de texto: sublinhado que corre da esquerda para a direita. */
+.link-corre, footer a:not(.btn), .autor__links a, .faq__texto a { background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat; transition: color .3s, background-size .6s var(--ease-out); }
+.link-corre:hover, footer a:not(.btn):hover, .autor__links a:hover, .faq__texto a:hover { background-position: left bottom; background-size: 100% 1px; }
+
+/* WhatsApp flutuante: cresce no hover e, com movimento liberado, solta um anel de tempos em tempos. */
+.wpp { transition: scale .5s var(--ease-back), box-shadow .5s var(--ease-out); }
+.wpp:hover { scale: 1.08; box-shadow: 0 16px 40px rgba(0, 0, 0, .45); }
+@keyframes anel { 0% { opacity: .8; scale: 1; } 60%, 100% { opacity: 0; scale: 1.7; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wpp::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--acento); pointer-events: none; animation: anel 4s var(--ease-out) 3s infinite backwards; }
+}
+
+/* Entradas ao carregar: cabeçalho desce, topo da home se assenta. */
+@keyframes desce { from { opacity: 0; translate: 0 -24px; } }
+@keyframes sobe { from { opacity: 0; translate: 0 28px; } }
+@keyframes sobe-desfoca { from { translate: 0 36px; filter: blur(10px); } }
+@keyframes etiqueta-abre { from { opacity: 0; letter-spacing: .5em; } }
+@keyframes assenta { from { scale: 1.12; } }
+@keyframes surge { from { opacity: 0; } }
+@keyframes estala { from { opacity: 0; scale: .5; } }
+@keyframes linha { from { clip-path: inset(0 100% 0 0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .topo { animation: desce 1.1s var(--ease-out) backwards; }
+  .hero__arte { animation: assenta 2.6s var(--ease-out) backwards; }
+  /* O título não começa transparente: ele é o maior elemento da tela e precisa pintar logo. */
+  .hero h1 { animation: sobe-desfoca 1.5s var(--ease-out) .25s backwards; }
+  .hero .pill { animation: etiqueta-abre 1.2s var(--ease-out) .1s backwards; white-space: nowrap; }
+  .hero__base { animation: linha 1.4s var(--ease-in-out) .5s backwards; }
+  .hero__avatar { animation: estala 1s var(--ease-back) .9s backwards; }
+  .hero__sub { animation: sobe 1.1s var(--ease-out) 1s backwards; }
+  .hero__acoes > * { animation: sobe 1.1s var(--ease-out) calc(1.1s + var(--i, 0) * .12s) backwards; }
+  .hero__acoes > :nth-child(2) { --i: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topo, .hero .pill, .hero__base { animation: surge .9s ease backwards; }
+  .hero__base { animation-delay: .3s; }
+}

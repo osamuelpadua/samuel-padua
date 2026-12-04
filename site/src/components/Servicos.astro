@@ -42,9 +42,8 @@ const SERVICOS = [
   .servico__itens { list-style: none; margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; gap: 8px; }
   .servico__itens li { font-size: .85rem; padding: .35em .85em; border-radius: 999px; background: var(--fundo-3); color: var(--texto); }
   .servico--destaque .servico__itens li { background: rgba(255, 255, 255, .08); }
-  @media (prefers-reduced-motion: no-preference) {
-    .servico:hover { box-shadow: 0 24px 48px -32px rgba(14, 14, 18, .45); }
-  }
+  .servico { transition: translate .7s var(--ease-out), box-shadow .7s var(--ease-out); }
+  .servico:hover { translate: 0 -6px; box-shadow: 0 30px 60px -34px rgba(14, 14, 18, .5); }
   @media (max-width: 1000px) { .cards { grid-template-columns: 1fr 1fr; } .servico, .servico:nth-child(-n + 2) { grid-column: auto; min-height: 0; } .servico:first-child { grid-column: 1 / -1; } }
   @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
 </style>
