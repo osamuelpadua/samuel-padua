@@ -1,0 +1,46 @@
+---
+// Capa do card de caso, montada com o material da própria marca:
+// com site, o print do site sobre a cor da marca (estilo B); sem site, logo + tipografia + paleta (estilo C).
+import { Image } from 'astro:assets';
+import type { Caso } from '../lib/colecao';
+interface Props { caso: Caso; grande?: boolean }
+const { caso, grande = false } = Astro.props;
+const fonte = caso.tipografia[0];
+const familia = `capa-${caso.id}`;
+const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("${fonte.arquivo}") format("woff2");font-display:swap}` : '';
+---
+{caso.site ? (
+  <div class="capa capa--site" style={`--cf:${caso.cores.fundo}`}>
+    <Image src={caso.logo} alt="" class="capa__logo" width={240} />
+    <div class="capa__tela">
+      <Image src={caso.site.desktop} alt={`Site de ${caso.cliente}`} widths={[600, 1000, 1400]} sizes={grande ? '(max-width: 760px) 90vw, 55vw' : '(max-width: 760px) 90vw, 28vw'} />
+    </div>
+  </div>
+) : (
+  <div class="capa capa--sistema" style={`--cf:${caso.cores.fundo}`}>
+    {fontFace && <style set:html={fontFace} />}
+    <div class="capa__marca"><Image src={caso.logo} alt="" class="capa__logo" width={320} /></div>
+    <div class="capa__guia">
+      <span class="capa__aa" style={`font-family:"${familia}", serif`} aria-hidden="true">Aa</span>
+      <span class="capa__fonte">{fonte.nome}</span>
+      <span class="capa__paleta" aria-hidden="true">{caso.paleta.map((p) => <i style={`background:${p.hex}`}></i>)}</span>
+    </div>
+  </div>
+)}
+<style>
+  .capa { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--cf); container-type: inline-size; }
+  .capa :global(img) { transition: transform .8s var(--ease); }
+
+  .capa--site .capa__logo { position: absolute; left: 6cqw; top: 5.5cqw; height: clamp(22px, 7cqw, 40px); width: auto; }
+  .capa--site .capa__tela { position: absolute; left: 12%; right: 12%; top: 26%; bottom: -8%; border-radius: 1.6cqw 1.6cqw 0 0; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+  .capa--site .capa__tela :global(img) { width: 100%; height: auto; display: block; transform-origin: top center; }
+
+  .capa--sistema { display: grid; grid-template-columns: 1fr 1fr; }
+  .capa__marca { display: grid; place-items: center; }
+  .capa--sistema .capa__logo { width: 72%; height: auto; max-height: 40%; object-fit: contain; }
+  .capa__guia { background: #FBFAF7; padding: 5cqw; display: grid; grid-template-rows: 1fr auto auto; gap: 2.4cqw; }
+  .capa__aa { align-self: end; font-size: min(22cqw, 140px); line-height: 1; color: var(--cf); }
+  .capa__fonte { font-family: var(--f-mono); font-size: max(10px, 2.2cqw); letter-spacing: .08em; text-transform: uppercase; color: #55545C; }
+  .capa__paleta { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 10cqw; border-radius: 1.4cqw; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(14, 14, 18, .08); }
+  .capa__paleta i { display: block; }
+</style>

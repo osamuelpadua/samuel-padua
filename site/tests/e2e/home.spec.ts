@@ -19,8 +19,8 @@ test.describe('home', () => {
     for (const id of ['hero', 'destaques', 'depoimentos', 'cta']) await expect(page.locator(`#${id}`)).toHaveClass(/tema-escuro/);
   });
 
-  test('faixa de clientes com logos e as seis frentes de trabalho', async ({ page }) => {
-    await expect(page.locator('#clientes .clientes__logos img')).toHaveCount(7);
+  test('faixa com as seis frentes de trabalho, sem bloco de logos', async ({ page }) => {
+    await expect(page.locator('#clientes img')).toHaveCount(0);
     const frentes = page.locator('#clientes .palavras ul:not([aria-hidden]) li');
     await expect(frentes).toHaveCount(6);
     await expect(frentes.first()).toContainText('Product design');

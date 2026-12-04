@@ -1,28 +1,30 @@
 ---
-import { Image } from 'astro:assets';
 import Etiquetas from './Etiquetas.astro';
+import CapaCaso from './CapaCaso.astro';
 import type { Caso } from '../lib/colecao';
 interface Props { caso: Caso; grande?: boolean }
 const { caso, grande = false } = Astro.props;
 const tipos = caso.entregas.map((e) => e.tipo);
 ---
 <a href={`/casos/${caso.id}`} class:list={['card', { 'card--grande': grande }]} data-id={caso.id} data-categoria={caso.categoria} data-entregas={tipos.join(' ')} style={`--cc:${caso.cores.principal};--cf:${caso.cores.fundo}`} data-revela>
-  <div class="card__img"><Image src={caso.capa} alt={caso.capaAlt} widths={[600, 1000, 1400]} sizes={grande ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} /></div>
+  <div class="card__img"><CapaCaso caso={caso} grande={grande} /></div>
   <div class="card__info">
-    <Image src={caso.logo} alt={caso.logoAlt} class="card__logo" width={140} />
+    <h3 class="card__nome">{caso.cliente}</h3>
+    <p class="card__esp">{caso.especialidade}</p>
     <p class="etiqueta">{caso.cidade} · {caso.ano}</p>
     <Etiquetas tipos={tipos} />
   </div>
 </a>
 <style>
-  .card { display: grid; align-content: start; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease); }
+  .card { display: flex; flex-direction: column; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease); }
   .card[hidden] { display: none; }
-  .card__img { overflow: hidden; border-radius: var(--raio); aspect-ratio: 4 / 3; }
+  .card__img { overflow: hidden; border-radius: var(--raio); width: 100%; aspect-ratio: 4 / 3; flex: 1 0 auto; }
   .card--grande .card__img { aspect-ratio: 16 / 10; }
-  .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  
   .card__info { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 4px 6px 8px; }
-  .card__logo { height: 36px; width: auto; }
+  .card__nome { font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.1; }
+  .card__esp { color: var(--texto-2); font-size: .95rem; margin-top: -4px; }
   .card:hover { background: var(--cf); border-color: var(--cc); }
   .card:hover :global(.etiqueta) { color: var(--cc); }
-  @media (prefers-reduced-motion: no-preference) { .card:hover .card__img img { transform: scale(1.04); } }
+  @media (prefers-reduced-motion: no-preference) { .card:hover .card__img :global(.capa__tela img) { transform: translateY(-3%); } .card:hover .card__img :global(.capa__aa) { transform: none; } }
 </style>
