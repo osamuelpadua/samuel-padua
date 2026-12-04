@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'cor em #RRGGBB');
-const tipoEntrega = z.enum(['marca', 'site', 'landing', 'links', 'instagram', 'google', 'sistema']);
+const tipoEntrega = z.enum(['marca', 'site', 'ecommerce', 'landing', 'links', 'instagram', 'google', 'sistema']);
 
 const casos = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/casos' }),

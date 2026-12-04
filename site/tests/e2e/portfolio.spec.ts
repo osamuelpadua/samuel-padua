@@ -5,8 +5,8 @@ test.describe('portfólio', () => {
 
   test('lista todos os casos e mostra o contador', async ({ page }) => {
     const total = await page.locator('.card').count();
-    expect(total).toBe(6);
-    await expect(page.locator('[data-contador]')).toHaveText('6 casos');
+    expect(total).toBe(9);
+    await expect(page.locator('[data-contador]')).toHaveText('9 casos');
   });
 
   test('filtra por entrega e atualiza o contador', async ({ page }) => {
@@ -15,7 +15,13 @@ test.describe('portfólio', () => {
     await expect(visiveis).toHaveCount(await page.locator('.card[data-entregas~="sistema"]').count());
     await expect(page.getByRole('button', { name: 'Sistema' })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Todos' }).click();
-    await expect(page.locator('.card:visible')).toHaveCount(6);
+    await expect(page.locator('.card:visible')).toHaveCount(9);
+  });
+
+  test('filtro E-commerce mostra as 3 lojas', async ({ page }) => {
+    await page.getByRole('button', { name: 'E-commerce' }).click();
+    await expect(page.locator('.card:visible')).toHaveCount(3);
+    for (const id of ['stronger', 'gutex', 'garotada-store']) await expect(page.locator(`.card[data-id="${id}"]`)).toBeVisible();
   });
 
   test('Leavory aparece na mesma grade dos outros casos', async ({ page }) => {
@@ -27,7 +33,7 @@ test.describe('portfólio', () => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/portfolio');
-    await expect(page.locator('.card:visible')).toHaveCount(6);
+    await expect(page.locator('.card:visible')).toHaveCount(9);
     await ctx.close();
   });
 });

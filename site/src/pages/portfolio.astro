@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CasoCard from '../components/CasoCard.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { getCasos } from '../lib/colecao';
-import { tiposDeEntrega, ROTULO_ENTREGA, ROTULO_CATEGORIA } from '../lib/casos';
+import { tiposDeEntrega, cardGrande, ROTULO_ENTREGA, ROTULO_CATEGORIA } from '../lib/casos';
 
 const casos = await getCasos();
 const categorias = [...new Set(casos.map((c) => c.categoria))] as (keyof typeof ROTULO_CATEGORIA)[];
@@ -23,7 +23,7 @@ const entregas = tiposDeEntrega(casos);
   </section>
 
   <section class="container grade">
-    {casos.map((c, i) => <CasoCard caso={c} grande={i === 0 || i === 3 || i === 4} />)}
+    {casos.map((c, i) => <CasoCard caso={c} grande={cardGrande(i, casos.length)} />)}
   </section>
 
 

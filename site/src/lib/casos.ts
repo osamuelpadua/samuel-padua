@@ -1,8 +1,9 @@
-export type TipoEntrega = 'marca' | 'site' | 'landing' | 'links' | 'instagram' | 'google' | 'sistema';
+export type TipoEntrega = 'marca' | 'site' | 'ecommerce' | 'landing' | 'links' | 'instagram' | 'google' | 'sistema';
 
 export const ROTULO_ENTREGA: Record<TipoEntrega, string> = {
   marca: 'Marca',
   site: 'Site',
+  ecommerce: 'E-commerce',
   landing: 'Landing page',
   links: 'Links',
   instagram: 'Instagram',
@@ -41,4 +42,13 @@ export function proximo<T extends CasoBase>(casos: T[], id: string): T {
 export function tiposDeEntrega(casos: CasoBase[]): TipoEntrega[] {
   const usados = new Set(casos.flatMap((c) => c.entregas.map((e) => e.tipo)));
   return (Object.keys(ROTULO_ENTREGA) as TipoEntrega[]).filter((t) => usados.has(t));
+}
+
+// Grade do portfólio em 3 colunas: linhas de 1 card grande (2 colunas) + 1 pequeno, alternando o lado.
+// Com total ímpar, a última linha leva 3 cards pequenos, para a grade fechar sem buraco.
+export function cardGrande(i: number, total: number): boolean {
+  const pares = Math.floor((total - (total % 2) * 3) / 2) * 2;
+  if (i >= pares) return false;
+  const linha = Math.floor(i / 2);
+  return i % 2 === linha % 2;
 }
