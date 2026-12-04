@@ -73,3 +73,17 @@ mm.add({ livre: '(prefers-reduced-motion: no-preference)', reduzido: '(prefers-r
     gsap.from(el, { opacity: 0, scale: 0.6, rotation: -20, duration: 1.4, ease: 'back.out(1.6)', scrollTrigger: { trigger: el, start: INICIO, once: true } });
   });
 });
+
+// Link do menu para uma seção da home vindo de outra página (/#faq): o navegador às vezes para no topo,
+// porque a página ainda muda de altura enquanto carrega e as animações medem tudo. Depois do carregamento,
+// leva a tela até a seção de uma vez.
+if (location.hash.length > 1) {
+  const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const ajustar = () => requestAnimationFrame(() => {
+    if (alvo && Math.abs(alvo.getBoundingClientRect().top) > 2) alvo.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+  if (alvo) {
+    if (document.readyState === 'complete') ajustar();
+    else addEventListener('load', ajustar, { once: true });
+  }
+}
