@@ -126,7 +126,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 
 <style>
   /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
-  .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(600px, 86svh, 900px); display: grid; }
+  .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(680px, calc(100svh - 76px - var(--respiro)), 1100px); display: grid; }
   .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
     background: linear-gradient(to right, #000 0%, #000 30%, rgba(0, 0, 0, .7) 42%, transparent 62%), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
