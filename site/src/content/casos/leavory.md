@@ -5,9 +5,9 @@ especialidade: Plataforma de segurança para DevSecOps
 categoria: fora-da-saude
 cidade: Remoto
 ano: 2026
-ordem: 1
-destaque: false
-foraDaSaude: true
+ordem: 2
+destaque: true
+foraDaSaude: false
 tecnologia: HTML, CSS e JavaScript puros · WebGL · design system
 logo: ../../assets/casos/leavory/logo.svg
 logoAlt: Logo da Leavory com o escudo vermelho

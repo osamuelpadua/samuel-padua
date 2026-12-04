@@ -9,11 +9,11 @@ const fonte = caso.tipografia[0];
 const familia = `capa-${caso.id}`;
 const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("${fonte.arquivo}") format("woff2");font-display:swap}` : '';
 ---
-{caso.site ? (
+{(caso.site || caso.telaCapa) ? (
   <div class="capa capa--site" style={`--cf:${caso.cores.fundo}`}>
     <Image src={caso.logo} alt="" class="capa__logo" width={240} />
     <div class="capa__tela">
-      <Image src={caso.site.desktop} alt={`Site de ${caso.cliente}`} widths={[600, 1000, 1400]} sizes={grande ? '(max-width: 760px) 90vw, 55vw' : '(max-width: 760px) 90vw, 28vw'} />
+      <Image src={caso.telaCapa ?? caso.site!.desktop} alt={caso.telaCapa ? `Tela do sistema de ${caso.cliente}` : `Site de ${caso.cliente}`} widths={[600, 1000, 1400]} sizes={grande ? '(max-width: 760px) 90vw, 55vw' : '(max-width: 760px) 90vw, 28vw'} />
     </div>
   </div>
 ) : (

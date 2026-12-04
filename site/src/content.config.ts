@@ -12,7 +12,7 @@ const casos = defineCollection({
       cliente: z.string(),
       resumo: z.string().max(220),
       especialidade: z.string(),
-      categoria: z.enum(['fisioterapia', 'clinica', 'medicina', 'fora-da-saude']),
+      categoria: z.enum(['fisioterapia', 'clinica', 'medicina', 'direito', 'varejo', 'fora-da-saude']),
       cidade: z.string(),
       ano: z.number().int().min(2020).max(2030),
       ordem: z.number().int(),
@@ -21,8 +21,9 @@ const casos = defineCollection({
       tecnologia: z.string(),
       logo: image(),
       logoAlt: z.string(),
-      capa: image(),
-      capaAlt: z.string(),
+      capa: image().optional(),          // foto de ambientação; sem ela, o topo do caso usa a capa montada com a marca
+      capaAlt: z.string().optional(),
+      telaCapa: image().optional(),      // tela usada na capa do card quando o projeto não tem site (ex.: um sistema)
       cores: z.object({ principal: hex, fundo: hex, texto: hex }),
       paleta: z.array(z.object({ nome: z.string(), hex })).min(2).max(8),
       tipografia: z.array(z.object({
@@ -34,7 +35,7 @@ const casos = defineCollection({
       desafios: z.array(z.string()).min(3).max(6),
       resultado: z.object({ titulo: z.string(), texto: z.string() }),
       aplicacoes: z.array(z.object({ imagem: image(), alt: z.string() })).default([]),
-      site: z.object({ url: z.url(), desktop: image(), mobile: image() }).optional(),
+      site: z.object({ url: z.url().optional(), desktop: image(), mobile: image() }).optional(),
       entregas: z.array(z.object({
         tipo: tipoEntrega,
         titulo: z.string(),

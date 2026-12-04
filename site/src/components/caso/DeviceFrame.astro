@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
-interface Props { desktop: ImageMetadata; mobile: ImageMetadata; url: string; cliente: string }
+interface Props { desktop: ImageMetadata; mobile: ImageMetadata; url?: string; cliente: string }
 const { desktop, mobile, url, cliente } = Astro.props;
-const dominio = new URL(url).hostname.replace(/^www\./, '');
+const dominio = url ? new URL(url).hostname.replace(/^www\./, '') : cliente;
 ---
 <div class="molduras">
   <figure class="moldura moldura--desktop">
@@ -16,7 +16,7 @@ const dominio = new URL(url).hostname.replace(/^www\./, '');
       <Image src={mobile} alt={`Site de ${cliente} no celular`} widths={[390, 780]} sizes="300px" />
     </div>
   </figure>
-  <a class="btn molduras__link" href={url} target="_blank" rel="noopener">Ver site ao vivo ↗</a>
+  {url && <a class="btn molduras__link" href={url} target="_blank" rel="noopener">Ver site ao vivo ↗</a>}
 </div>
 <style>
   .molduras { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }

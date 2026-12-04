@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/fred-soares', '/casos/tatiana-ferreira', '/casos/monique-meirelles', '/casos/geovane-santiago', '/casos/biokorpus', '/casos/leavory'];
+const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory'];
 
 for (const caminho of PAGINAS) {
   test(`${caminho}: carrega, tem h1 único e lang pt-BR`, async ({ page }) => {

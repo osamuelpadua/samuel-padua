@@ -3,7 +3,7 @@ import { ROTULO_ENTREGA, type TipoEntrega } from '../lib/casos';
 interface Props { tipos: TipoEntrega[] }
 const { tipos } = Astro.props;
 ---
-<ul class="etiquetas">{tipos.map((t) => <li class="etiqueta">{ROTULO_ENTREGA[t]}</li>)}</ul>
+<ul class="etiquetas">{[...new Set(tipos)].map((t) => <li class="etiqueta">{ROTULO_ENTREGA[t]}</li>)}</ul>
 <style>
   .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   li { border: 1px solid var(--linha); border-radius: 999px; padding: .35em .9em; }

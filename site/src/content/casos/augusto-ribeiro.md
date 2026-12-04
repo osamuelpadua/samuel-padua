@@ -5,7 +5,7 @@ especialidade: Fisioterapia · coluna e dor
 categoria: fisioterapia
 cidade: Campinas/SP
 ano: 2026
-ordem: 1
+ordem: 3
 destaque: true
 tecnologia: HTML estático · SEO local · llms.txt
 logo: ../../assets/casos/augusto-ribeiro/logo.svg

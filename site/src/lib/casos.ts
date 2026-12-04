@@ -14,6 +14,8 @@ export const ROTULO_CATEGORIA = {
   fisioterapia: 'Fisioterapia',
   clinica: 'Clínica',
   medicina: 'Medicina',
+  direito: 'Direito',
+  varejo: 'Varejo',
   'fora-da-saude': 'Tecnologia',
 } as const;
 
