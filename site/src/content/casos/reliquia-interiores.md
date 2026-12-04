@@ -32,6 +32,7 @@ resultado:
   titulo: O mesmo cuidado do showroom, do site ao comercial.
   texto: O site apresenta a loja com fotos grandes, tipografia elegante e o vermelho da marca nos pontos de ação. O CRM usa a mesma identidade e mostra a cada vendedora quem precisa de contato hoje, em que etapa está cada cliente e quanto há em proposta aberta. Todas as telas deste caso usam dados fictícios.
 site:
+  url: https://reliquiainteriores.com.br/
   desktop: ../../assets/casos/reliquia-interiores/site-desktop.png
   mobile: ../../assets/casos/reliquia-interiores/site-mobile.png
 blocos:
@@ -40,7 +41,7 @@ blocos:
   - { imagem: ../../assets/casos/reliquia-interiores/bloco-3.webp, alt: "Showroom com a galeria de ambientes em fotos grandes" }
   - { imagem: ../../assets/casos/reliquia-interiores/bloco-4.webp, alt: "Nossa história, com foto da loja e o logo aplicado" }
 entregas:
-  - { tipo: site, titulo: Landing page }
+  - { tipo: site, titulo: Landing page, link: "https://reliquiainteriores.com.br/" }
   - { tipo: sistema, titulo: "CRM: painel", imagem: ../../assets/casos/reliquia-interiores/crm-painel.png, alt: "Painel do CRM da Relíquia com retornos atrasados, combinados para hoje e resultado do período, com dados fictícios" }
   - { tipo: sistema, titulo: "CRM: pipeline", imagem: ../../assets/casos/reliquia-interiores/crm-pipeline.png, alt: "Pipeline em quadro com as etapas novo lead, em contato, briefing e visita ao showroom, com clientes fictícios" }
   - { tipo: sistema, titulo: "CRM: conversas do WhatsApp", imagem: ../../assets/casos/reliquia-interiores/crm-conversas.png, alt: "Tela de conversas do WhatsApp dentro do CRM, com uma conversa fictícia aberta" }
