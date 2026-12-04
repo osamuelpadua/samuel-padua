@@ -16,10 +16,10 @@ const destaques = casos.filter((c) => c.destaque).sort((a, b) => a.ordem - b.ord
 const logos = casos;
 const PALAVRAS = ['Product design', 'Identidade visual', 'Sites', 'Sistemas', 'UX/UI', 'SEO e IA'];
 const PASSOS = [
-  ['Entender', 'Entendimento', 'Converso com você, estudo o negócio, o público e o que já existe, e defino o que precisa ser resolvido.'],
-  ['Organizar', 'Estrutura e fluxos', 'Organizo o conteúdo, os caminhos e as regras antes de pensar no visual.'],
-  ['Desenhar', 'Design e protótipo', 'Marca, interface e protótipo navegável, para validar antes de construir.'],
-  ['Entregar', 'Entrega e acompanhamento', 'Desenvolvo ou acompanho a implementação, publico e ajusto depois da entrega.'],
+  ['Conversar', 'Entender o negócio', 'Uma conversa sobre o negócio, o público e o que já existe. Saio dela com o problema definido e uma proposta fechada.'],
+  ['Organizar', 'Estrutura e fluxos', 'Antes do visual, organizo o conteúdo, os caminhos e as regras. É aqui que se decide o que entra e o que fica de fora.'],
+  ['Desenhar', 'Marca, telas e protótipo', 'Você aprova vendo o protótipo funcionar, antes de qualquer linha de código.'],
+  ['Entregar', 'Código e acompanhamento', 'Desenvolvo, publico e fico por perto para os ajustes depois da entrega.'],
 ];
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -32,16 +32,16 @@ const jsonLd = {
 };
 const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.';
 ---
-<Base title="Samuel Pádua — Product designer: marcas, sites e produtos digitais" description={SITE.descricao} jsonLd={jsonLd} tema="claro">
+<Base title="Samuel Pádua — Product designer: marca, site e sistema" description={SITE.descricao} jsonLd={jsonLd} tema="claro">
   <section id="hero" class="hero painel tema-escuro">
     <Image src={arte} alt="" class="hero__arte" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="hero__conteudo">
       <div class="hero__topo">
-        <p class="pill">Product designer · marca, interface e código</p>
-        <h1>Design que deixa claro <span class="enfase">o que o seu negócio faz.</span></h1>
+        <p class="pill">Samuel Pádua · Product designer</p>
+        <h1>Marca, site e sistema <span class="enfase">feitos pela mesma pessoa.</span></h1>
       </div>
       <div class="hero__base">
-        <p class="hero__sub">Sou Samuel Pádua, product designer com experiência em desenvolvimento. Crio marcas, sites e produtos digitais que simplificam processos e deixam a informação mais clara, do entendimento do negócio à entrega no ar. Você fala direto comigo do começo ao fim.</p>
+        <p class="hero__sub">Sou product designer e também programo. Entendo como o seu negócio funciona, desenho a solução e coloco no ar. Você fala comigo do primeiro briefing à última correção, sem intermediário.</p>
         <div class="hero__acoes">
           <a class="btn btn--primario" href={whatsappLink(msg)}>Vamos conversar <span class="seta" aria-hidden="true">↗</span></a>
           <a class="btn btn--contorno" href="/portfolio">Ver portfólio</a>
@@ -70,7 +70,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
     <div class="cab">
       <div>
         <p class="pill">Portfólio</p>
-        <h2 class="titulo-duplo" data-revela><span>Marca, site e produto.</span> <span class="enfase">Pensados juntos.</span></h2>
+        <h2 class="titulo-duplo" data-revela><span>Alguns projetos</span> <span class="enfase">e o que mudou em cada um.</span></h2>
       </div>
       <a class="btn btn--contorno" href="/portfolio">Ver todos os casos <span class="seta" aria-hidden="true">↗</span></a>
     </div>
@@ -82,7 +82,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   <section id="processo" class="processo painel tema-claro tema-tinta">
     <div class="processo__cab">
       <p class="pill">Processo</p>
-      <h2 class="titulo-duplo" data-revela><span>Do entendimento do negócio</span> <span class="enfase">à entrega no ar.</span></h2>
+      <h2 class="titulo-duplo" data-revela><span>Como funciona</span> <span class="enfase">um projeto comigo.</span></h2>
     </div>
     <ol class="passos">
       {PASSOS.map(([rotulo, titulo, texto], i) => (
@@ -108,9 +108,9 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
     </figure>
     <div class="sobre__texto">
       <p class="pill">Quem faz</p>
-      <h2 class="titulo-duplo" data-revela><span>Quem desenha</span> <span class="enfase">também constrói.</span></h2>
-      <p>Sou product designer com experiência em desenvolvimento. Crio experiências digitais que simplificam processos e deixam a informação mais clara. Meu trabalho vai do entendimento das necessidades e regras de negócio à definição de fluxos, usabilidade e design de interface.</p>
-      <p>Também crio identidades visuais e sites, unindo marca, conteúdo e interface. Uso inteligência artificial e ferramentas atuais para explorar ideias, prototipar e transformar soluções em entregas concretas.</p>
+      <h2 class="titulo-duplo" data-revela><span>Quem desenha</span> <span class="enfase">também programa.</span></h2>
+      <p>Sou product designer e venho do desenvolvimento. Isso muda a forma como trabalho: quando desenho uma tela, já sei como ela vai ser construída, e quando escrevo o código, o que foi decidido no design continua lá.</p>
+      <p>Boa parte dos meus clientes é da saúde, entre fisioterapeutas, médicos e clínicas, e também atendo empresas de tecnologia, como a Leavory. Uso inteligência artificial no dia a dia para pesquisar, prototipar e testar ideias mais rápido.</p>
       <ul class="sobre__links">
         <li><a class="btn" href={SITE.linkedin}>LinkedIn <span class="seta" aria-hidden="true">↗</span></a></li>
         <li><a class="btn" href={SITE.behance}>Behance <span class="seta" aria-hidden="true">↗</span></a></li>
@@ -121,7 +121,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 
   <Depoimentos />
   <Faq />
-  <CtaFinal titulo="Tem um projeto em mente?" enfase="Vamos conversar." />
+  <CtaFinal titulo="Me conta o que você precisa." enfase="A gente acha o caminho junto." />
 </Base>
 
 <style>

@@ -1,19 +1,19 @@
 ---
 const SERVICOS = [
-  { area: 'Produto', titulo: 'Product design e UX/UI', texto: 'Entendo as necessidades das pessoas e as regras do negócio, defino fluxos e desenho interfaces para computador e celular. Também analiso produtos que já existem para achar onde o usuário trava.', itens: ['Fluxos', 'Interface', 'Protótipo', 'Análise de UX'] },
-  { area: 'Marca', titulo: 'Identidade visual', texto: 'Logo, paleta, tipografia, aplicações e manual de marca. Uma imagem própria, que comunica o valor do negócio antes da primeira conversa.', itens: ['Logo', 'Paleta', 'Manual'] },
-  { area: 'Web', titulo: 'Sites e landing pages', texto: 'Marca, conteúdo e interface pensados juntos, em páginas rápidas e claras que levam o visitante a agir.', itens: ['Conteúdo', 'Design', 'Código'] },
-  { area: 'Sistemas', titulo: 'Sistemas e produtos digitais', texto: 'Agendamento, CRM, painéis e ferramentas internas, do protótipo ao código. Como também desenvolvo, desenho já pensando na implementação.', itens: ['Painéis', 'CRM', 'Agenda'] },
-  { area: 'Busca', titulo: 'SEO, Google e IA', texto: 'Google Meu Negócio, SEO e dados estruturados para ser encontrado no Google e citado por ferramentas de IA.', itens: ['SEO', 'Google', 'IA'] },
+  { area: 'Produto', titulo: 'Product design e UX/UI', texto: 'Mapeio quem usa, o que a pessoa precisa fazer e as regras do negócio. Depois desenho os fluxos e as telas, para computador e celular. Em produtos que já existem, encontro onde o usuário trava e proponho a correção.', itens: ['Fluxos', 'Interface', 'Protótipo', 'Análise de UX'] },
+  { area: 'Marca', titulo: 'Identidade visual', texto: 'Logo, cores, tipografia e manual, com as aplicações que você vai usar de fato: papelaria, fachada, uniforme e redes sociais.', itens: ['Logo', 'Paleta', 'Manual'] },
+  { area: 'Web', titulo: 'Sites e landing pages', texto: 'Páginas escritas para o seu cliente entender o que você faz e entrar em contato. Rápidas, sem depender de plugin e preparadas para o Google.', itens: ['Conteúdo', 'Design', 'Código'] },
+  { area: 'Sistemas', titulo: 'Sistemas e produtos digitais', texto: 'Agendamento online, CRM, painéis e ferramentas internas. Como eu também programo, o que você aprovou no protótipo é o que vai para o código.', itens: ['Painéis', 'CRM', 'Agenda'] },
+  { area: 'Busca', titulo: 'SEO, Google e IA', texto: 'Perfil no Google, SEO local e dados estruturados, para o seu negócio aparecer quando alguém procura e ser citado por ferramentas de IA como o ChatGPT.', itens: ['SEO', 'Google', 'IA'] },
 ];
 ---
 <section id="servicos" class="secao container servicos">
   <div class="cab">
     <div>
       <p class="pill">O que eu entrego</p>
-      <h2 class="titulo-duplo" data-revela><span>Da estratégia à interface,</span> <span class="enfase">e da interface ao código.</span></h2>
+      <h2 class="titulo-duplo" data-revela><span>Contrate uma parte</span> <span class="enfase">ou o caminho inteiro.</span></h2>
     </div>
-    <p class="cab__texto">Cinco frentes que se conectam. Você pode contratar uma delas ou o caminho inteiro, da marca ao produto funcionando.</p>
+    <p class="cab__texto">Cada frente pode ser contratada sozinha. Quando a marca, as telas e o código saem da mesma pessoa, nada se perde na passagem de uma etapa para a outra.</p>
   </div>
   <ul class="cards">
     {SERVICOS.map((s, i) => (

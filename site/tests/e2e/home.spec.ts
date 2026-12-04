@@ -4,7 +4,7 @@ test.describe('home', () => {
   test.beforeEach(async ({ page }) => { await page.goto('/'); });
 
   test('hero com headline e CTA para WhatsApp', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('Design que deixa claro');
+    await expect(page.locator('h1')).toContainText('feitos pela mesma pessoa');
     await expect(page.getByRole('link', { name: 'Vamos conversar' }).first()).toHaveAttribute('href', /wa\.me\/5516982006729/);
     await expect(page.locator('#hero a[href="/portfolio"]')).toBeVisible();
   });

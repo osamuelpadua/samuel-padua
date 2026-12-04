@@ -5,7 +5,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/osamuelpadua/',
   behance: 'https://www.behance.net/osamuelpadua',
   github: 'https://github.com/osamuelpadua',
-  descricao: 'Product designer com experiência em desenvolvimento. Marcas, sites, interfaces e produtos digitais, do entendimento do negócio à entrega no ar.',
+  descricao: 'Samuel Pádua é product designer e desenvolvedor. Cria marcas, sites, interfaces e sistemas, do entendimento do negócio ao projeto no ar.',
 } as const;
 
 export const NAV = [
