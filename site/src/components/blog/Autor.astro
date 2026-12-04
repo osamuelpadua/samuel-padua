@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import samuel from '../../assets/home/samuel.webp';
+import { SITE } from '../../data/site';
+---
+<section class="autor" aria-label="Quem escreve">
+  <Image src={samuel} alt="Samuel Pádua, product designer" class="autor__foto" widths={[160, 320]} sizes="96px" />
+  <div class="autor__texto">
+    <p class="etiqueta">Quem escreve</p>
+    <p class="autor__nome">Samuel Pádua</p>
+    <p>Product designer há mais de 8 anos, com base em front-end. Passei por Zapad, Nanuk Group, Commerce Plus e OW Interactive, e hoje desenho e construo marcas, sites e sistemas, usando IA no dia a dia.</p>
+    <p class="autor__links"><a href="/portfolio">Ver portfólio</a> · <a href={SITE.linkedin}>LinkedIn</a></p>
+  </div>
+</section>
+<style>
+  .autor { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; padding-top: 32px; border-top: 1px solid var(--linha); }
+  .autor__foto { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; }
+  .autor__texto { display: grid; gap: 8px; }
+  .autor__nome { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; }
+  .autor__texto p:not(.etiqueta, .autor__nome) { color: var(--texto-2); }
+  .autor__links a { color: var(--texto); text-underline-offset: 3px; }
+  .autor__links a:hover { color: var(--acento); }
+</style>

@@ -49,4 +49,25 @@ const casos = defineCollection({
     }).refine((d) => d.entregas.every((e) => !e.imagem || e.alt), { message: 'toda entrega com imagem precisa de alt' }),
 });
 
-export const collections = { casos };
+const posts = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/posts', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: z.object({
+    titulo: z.string().max(110),
+    linhaFina: z.string().max(200),
+    descricao: z.string().min(70).max(160),
+    trilha: z.enum(['negocio', 'bastidor']),
+    data: z.coerce.date(),
+    ordem: z.number().int(),
+    palavraChave: z.string(),
+    destaqueCapa: z.string().max(14),
+    salvar: z.object({
+      tipo: z.enum(['checklist', 'teste', 'framework']),
+      titulo: z.string(),
+      itens: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(4).max(10),
+    }),
+    relacionados: z.array(z.string()).default([]),
+    publicado: z.boolean().default(true),
+  }),
+});
+
+export const collections = { casos, posts };

@@ -1,0 +1,31 @@
+---
+import type { Post } from '../../lib/colecao';
+interface Props { salvar: Post['salvar'] }
+const { salvar } = Astro.props;
+const ROTULO = { checklist: 'Checklist', teste: 'Teste rápido', framework: 'Passo a passo' } as const;
+---
+<aside class="salvar tema-escuro" data-salvar aria-labelledby="salvar-titulo">
+  <div class="salvar__cab">
+    <p class="pill">Salve para consultar · {ROTULO[salvar.tipo]}</p>
+    <h2 id="salvar-titulo">{salvar.titulo}</h2>
+  </div>
+  <ol class="salvar__lista">
+    {salvar.itens.map((item, i) => (
+      <li>
+        <span class="salvar__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{item.titulo}</h3>
+        <p>{item.texto}</p>
+      </li>
+    ))}
+  </ol>
+</aside>
+<style>
+  .salvar { border-radius: var(--raio-painel); padding: clamp(24px, 4vw, 48px); display: grid; gap: clamp(24px, 3vw, 36px); }
+  .salvar__cab { display: grid; gap: 16px; justify-items: start; }
+  .salvar h2 { font-size: var(--t-h3); line-height: 1.1; max-width: 26ch; }
+  .salvar__lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; counter-reset: none; }
+  .salvar__lista li { display: grid; align-content: start; gap: 8px; padding: 20px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo-2); }
+  .salvar__num { font-family: var(--f-display); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--acento-texto); }
+  .salvar__lista h3 { font-size: 1.05rem; line-height: 1.2; }
+  .salvar__lista p { color: var(--texto-2); font-size: .95rem; line-height: 1.5; }
+</style>

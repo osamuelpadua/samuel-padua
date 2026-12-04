@@ -10,6 +10,7 @@ export const SITE = {
 
 export const NAV = [
   { href: '/portfolio', rotulo: 'Portfólio' },
+  { href: '/blog', rotulo: 'Blog' },
   { href: '/#servicos', rotulo: 'Serviços' },
   { href: '/#processo', rotulo: 'Processo' },
   { href: '/#faq', rotulo: 'Dúvidas' },

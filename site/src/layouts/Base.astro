@@ -6,8 +6,8 @@ import Footer from '../components/Footer.astro';
 import WhatsAppFlutuante from '../components/WhatsAppFlutuante.astro';
 import { SITE } from '../data/site';
 
-interface Props { title: string; description: string; corCliente?: string; ogImage?: string; jsonLd?: object; tema?: 'claro' | 'escuro' }
-const { title, description, corCliente, ogImage, jsonLd, tema = 'escuro' } = Astro.props;
+interface Props { title: string; description: string; corCliente?: string; ogImage?: string; jsonLd?: object; tema?: 'claro' | 'escuro'; ogType?: 'website' | 'article' }
+const { title, description, corCliente, ogImage, jsonLd, tema = 'escuro', ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
 ---
@@ -21,12 +21,13 @@ const og = ogImage ? new URL(ogImage, SITE.url).href : undefined;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/archivo-wdth.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {og && <meta property="og:image" content={og} />}
+    {og && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="theme-color" content={tema === 'claro' ? '#F4F3EF' : '#0B0B0F'} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

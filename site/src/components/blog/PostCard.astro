@@ -1,0 +1,27 @@
+---
+import CapaPost from './CapaPost.astro';
+import { dataPorExtenso } from '../../lib/posts';
+import type { Post } from '../../lib/colecao';
+interface Props { post: Post; nivel?: 'h2' | 'h3' }
+const { post, nivel = 'h2' } = Astro.props;
+const Titulo = nivel;
+---
+<a href={`/blog/${post.id}`} class="card" data-id={post.id} data-trilha={post.trilha} data-revela>
+  <div class="card__img"><CapaPost post={post} titulo={false} /></div>
+  <div class="card__info">
+    <p class="etiqueta">{dataPorExtenso(post.data)} · {post.minutos} min de leitura</p>
+    <Titulo class="card__titulo">{post.titulo}</Titulo>
+    <p class="card__linha">{post.linhaFina}</p>
+  </div>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; gap: 18px; text-decoration: none; padding: 14px; border-radius: calc(var(--raio) + 6px); border: 1px solid var(--linha); background: var(--fundo-2); transition: background .5s var(--ease), border-color .5s var(--ease); }
+  .card[hidden] { display: none; }
+  .card__img { overflow: hidden; border-radius: var(--raio); aspect-ratio: 1200 / 630; }
+  .card__info { display: grid; align-content: start; gap: 10px; padding: 4px 6px 8px; }
+  .card__titulo { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.15; text-wrap: balance; }
+  .card__linha { color: var(--texto-2); font-size: .95rem; }
+  .card:hover, .card:focus-visible { background: var(--fundo-3); border-color: var(--acento); }
+  .card:hover .etiqueta, .card:focus-visible .etiqueta { color: var(--acento-texto); }
+  @media (prefers-reduced-motion: no-preference) { .card__img :global(.capa-post) { transition: transform .6s var(--ease); } .card:hover .card__img :global(.capa-post) { transform: scale(1.03); } }
+</style>

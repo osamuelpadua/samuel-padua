@@ -1,0 +1,26 @@
+---
+// Página só para gerar a imagem de compartilhamento (scripts/capas.mjs fotografa em 1200×630).
+// Fica fora do sitemap e com noindex.
+import '../../styles/tokens.css';
+import CapaPost from '../../components/blog/CapaPost.astro';
+import { getPosts, type Post } from '../../lib/colecao';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Capa · {post.titulo}</title>
+    <style is:global>
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0B0B0F; }
+      .moldura { width: 1200px; height: 630px; }
+    </style>
+  </head>
+  <body><div class="moldura"><CapaPost post={post} /></div></body>
+</html>
