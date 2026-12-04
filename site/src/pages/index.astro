@@ -55,7 +55,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
       <div class="palavras__trilho">
         {[0, 1, 2, 3, 4, 5].map((copia) => (
           <ul aria-hidden={copia > 0 ? 'true' : undefined}>
-            {PALAVRAS.map((p) => <li>{p}<span class="palavras__sinal" aria-hidden="true">✳</span></li>)}
+            {PALAVRAS.map((p) => <li>{p}<span class="palavras__sinal" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg></span></li>)}
           </ul>
         ))}
       </div>
@@ -160,7 +160,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   .palavras__trilho { display: flex; width: max-content; }
   .palavras ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; }
   .palavras li { display: flex; align-items: center; font-family: var(--f-display); font-stretch: 112%; font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 2.1rem); letter-spacing: -.025em; line-height: 1.1; white-space: nowrap; }
-  .palavras__sinal { color: var(--acento); font-size: .6em; margin-inline: clamp(16px, 2vw, 30px); }
+  .palavras__sinal { display: inline-flex; color: var(--acento); font-size: .6em; margin-inline: clamp(16px, 2vw, 30px); }
   @media (prefers-reduced-motion: no-preference) {
     .palavras__trilho { animation: rolar 90s linear infinite; }
     @keyframes rolar { to { transform: translateX(-50%); } }
@@ -179,7 +179,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
       .palavras__trilho { justify-content: start; }
       .palavras ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; width: 100%; }
       .palavras li { font-size: 1.15rem; flex-direction: row-reverse; justify-content: start; white-space: normal; }
-      .palavras__sinal, .palavras li:last-child .palavras__sinal { display: inline; margin: 0 10px 0 0; }
+      .palavras__sinal, .palavras li:last-child .palavras__sinal { display: inline-flex; margin: 0 10px 0 0; }
     }
   }
 
