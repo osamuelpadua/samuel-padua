@@ -34,7 +34,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 <Base title="Samuel Pádua — Product designer: marca, site e sistema" description={SITE.descricao} jsonLd={jsonLd} tema="claro">
   <section id="hero" class="hero painel tema-escuro">
     <Image src={arte} alt="" class="hero__arte" widths={[900, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <video class="hero__arte hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-webm="/video/hero.webm" data-mp4="/video/hero.mp4"></video>
+    <video class="hero__arte hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="/video/hero"></video>
     <div class="hero__conteudo">
       <div class="hero__topo">
         <p class="pill">Samuel Pádua · Product designer</p>
@@ -126,7 +126,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
   .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(680px, calc(100svh - 76px - var(--respiro)), 1100px); display: grid; }
   .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; translate: 8% 0; }
-  /* Vídeo em loop por cima da imagem, no mesmo lugar: só a luz passeia pelo vidro. Aparece quando começa a tocar. */
+  /* Vídeo em loop por cima da imagem, no mesmo lugar: o S dá uma volta completa na vertical. Aparece quando começa a tocar. */
   .hero__video { aspect-ratio: 2400 / 1018; object-fit: fill; opacity: 0; transition: opacity 1.6s var(--ease-out, ease); pointer-events: none; }
   .hero__video.tocando { opacity: 1; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
@@ -238,10 +238,12 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (video && matchMedia('(prefers-reduced-motion: no-preference)').matches && !conexao?.saveData) {
     const iniciar = () => {
-      for (const [tipo, src] of [['video/webm', video.dataset.webm], ['video/mp4', video.dataset.mp4]]) {
+      // Celular baixa a versão menor (1040 px, metade do peso).
+      const base = video.dataset.video + (matchMedia('(max-width: 760px)').matches ? '-celular' : '');
+      for (const [tipo, src] of [['video/webm', base + '.webm'], ['video/mp4', base + '.mp4']]) {
         const fonte = document.createElement('source');
-        fonte.type = tipo!;
-        fonte.src = src!;
+        fonte.type = tipo;
+        fonte.src = src;
         video.append(fonte);
       }
       video.addEventListener('playing', () => video.classList.add('tocando'), { once: true });
