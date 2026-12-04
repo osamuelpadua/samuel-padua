@@ -4,7 +4,7 @@ linhaFina: "Você vê fotos, cores e um design caprichado. O Google vê um punha
 descricao: "SEO para clínicas e profissionais de saúde: o que o Google realmente lê no seu site e um checklist de 10 itens para aparecer na busca local."
 trilha: negocio
 data: 2026-12-04
-ordem: 2
+ordem: 10
 palavraChave: SEO para clínicas
 destaqueCapa: "<title>"
 relacionados: [chatgpt-indica-profissionais, paciente-fecha-site-5-segundos]

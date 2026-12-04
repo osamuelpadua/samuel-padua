@@ -4,7 +4,7 @@ linhaFina: "Quando tirei meu próprio site do WordPress, a página continuou igu
 descricao: "Site lento em WordPress: os números reais da migração do meu site para estático e um teste de 2 minutos para medir o seu no celular."
 trilha: negocio
 data: 2026-12-04
-ordem: 1
+ordem: 9
 palavraChave: site lento WordPress
 destaqueCapa: "700 KB"
 relacionados: [site-invadido-seguranca, google-nao-le-seu-site]

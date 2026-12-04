@@ -4,7 +4,7 @@ linhaFina: "A maioria das invasões não é pessoal: são robôs testando, dia e
 descricao: "Segurança de site e WordPress hackeado: por onde os ataques entram, como um site estático reduz o risco e 8 sinais de que o seu está vulnerável."
 trilha: negocio
 data: 2026-12-04
-ordem: 6
+ordem: 13
 palavraChave: segurança de site WordPress
 destaqueCapa: "/wp-admin"
 relacionados: [wordpress-site-lento, ia-escreve-codigo-quem-garante]

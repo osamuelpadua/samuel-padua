@@ -4,10 +4,10 @@ linhaFina: "Às 17h49 escrevi a primeira linha da especificação. Às 0h36 o si
 descricao: "Como redesenhei e publiquei meu site em uma noite com Claude, Figma e testes automáticos: o que deleguei à IA e o que não deleguei."
 trilha: bastidor
 data: 2026-12-04
-ordem: 7
+ordem: 14
 palavraChave: designer que usa IA
 destaqueCapa: "17h → 0h"
-relacionados: [ia-escreve-codigo-quem-garante, figma-para-codigo-sem-retrabalho]
+relacionados: [ia-escreve-codigo-quem-garante, figma-esta-morrendo]
 salvar:
   tipo: framework
   titulo: Meu fluxo com IA em 6 etapas
@@ -67,11 +67,7 @@ Ao passar o mouse, cada card do portfólio ganhava as cores do cliente. Em uma d
 
 ### Escolhi as telas
 
-Para incluir três lojas virtuais que desenhei, a IA leu os arquivos do Figma, separou as telas em blocos e me mostrou as opções. Quais entravam e em que ordem, quem decidiu fui eu.
-
-![Telas das lojas Stronger e Gutex vindas do Figma, separadas em faixas para aprovação](./aprovacao.webp)
-
-*Cada faixa cinza separa um bloco candidato. Das quatro lojas no Figma, entraram três.*
+Para incluir no portfólio projetos que estavam só no Figma, a IA leu os arquivos, separou as telas em blocos e me mostrou as opções. Quais entravam e em que ordem, quem decidiu fui eu.
 
 ## Um bug que só eu poderia ter encontrado
 

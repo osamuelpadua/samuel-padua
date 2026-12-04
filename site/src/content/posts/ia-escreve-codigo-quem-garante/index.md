@@ -4,7 +4,7 @@ linhaFina: "Código gerado por IA parece pronto e às vezes está errado de um j
 descricao: "Desenvolvimento com IA: como testes automáticos e revisão garantem que o código funciona e 7 perguntas para quem vai construir o seu sistema."
 trilha: bastidor
 data: 2026-12-04
-ordem: 9
+ordem: 15
 palavraChave: desenvolvimento com IA
 destaqueCapa: "3 failed"
 relacionados: [redesenhei-meu-site-com-ia, site-invadido-seguranca]

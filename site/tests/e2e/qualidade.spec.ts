@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { readdirSync } from 'node:fs';
 
-const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/blog/chatgpt-indica-profissionais', '/blog/figma-para-codigo-sem-retrabalho', '/blog/google-nao-le-seu-site', '/blog/ia-escreve-codigo-quem-garante', '/blog/paciente-fecha-site-5-segundos', '/blog/redesenhei-meu-site-com-ia', '/blog/site-invadido-seguranca', '/blog/wordpress-site-lento'];
+// Todos os posts publicados entram nos testes de qualidade, sem precisar listar um por um.
+const POSTS = readdirSync('src/content/posts', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => '/blog/' + d.name);
+const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', ...POSTS];
 
 for (const caminho of PAGINAS) {
   test(`${caminho}: carrega, tem h1 único e lang pt-BR`, async ({ page }) => {

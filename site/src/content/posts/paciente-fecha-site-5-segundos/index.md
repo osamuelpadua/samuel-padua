@@ -1,10 +1,10 @@
 ---
 titulo: "Por que o paciente fecha o seu site em 5 segundos"
-linhaFina: "A primeira tela do celular decide se a pessoa rola a página ou volta para o Google. Mostro as cinco respostas que ela precisa encontrar ali, com o topo de quatro sites que desenhei."
-descricao: "Site para fisioterapeuta, médico e clínica que converte: os 5 elementos que a primeira tela no celular precisa ter, com exemplos reais."
+linhaFina: "A primeira tela do celular decide se a pessoa rola a página ou volta para o Google. Mostro as cinco respostas que ela precisa encontrar ali, com um modelo que você pode comparar com o seu."
+descricao: "Site para fisioterapeuta, médico e clínica que converte: os 5 elementos que a primeira tela no celular precisa ter, com um modelo para comparar."
 trilha: negocio
 data: 2026-12-04
-ordem: 5
+ordem: 12
 palavraChave: site para fisioterapeuta
 destaqueCapa: "5 segundos"
 relacionados: [google-nao-le-seu-site, wordpress-site-lento]
@@ -35,31 +35,27 @@ Quem chega a um site de saúde quer saber, nesta ordem:
 
 Se a primeira tela responde as cinco, a pessoa continua. Se ela precisa rolar, procurar ou adivinhar, uma das outras abas ganha.
 
-![Primeira tela no celular do site do Dr. Augusto Ribeiro com cinco marcações numeradas: quem é e onde atende, o que resolve, para quem e como funciona, a ação e a prova de seriedade](./anatomia.webp)
+![Modelo da primeira tela de um site de fisioterapia no celular, com cinco marcações numeradas: quem é e onde atende, o que resolve, como funciona, a ação e a prova de seriedade](./anatomia.webp)
 
-*O topo do site do Dr. Augusto Ribeiro no celular. Cada número é uma das cinco respostas.*
+*Um modelo de primeira tela no celular. Cada número é uma das cinco respostas.*
 
 ## Como isso fica na prática
 
-No site do Dr. Augusto, a primeira tela tem a marca e, logo abaixo, "Fisioterapeuta em Campinas". O título diz "Fisioterapia especializada em coluna e dor". Quem tem dor na coluna em Campinas sabe, em um segundo, que chegou ao lugar certo.
+Imagine um fisioterapeuta especialista em coluna. Na primeira tela, logo abaixo da marca, vem "Fisioterapeuta em [cidade]". O título diz "Fisioterapia especializada em coluna e dor". Quem tem dor na coluna naquela cidade sabe, em um segundo, que chegou ao lugar certo.
 
-O texto de apoio explica o atendimento: avaliação detalhada, plano em etapas, atendimento particular. Responde a dúvida que viria logo depois, sobre como funciona e se aceita convênio.
+O texto de apoio explica o atendimento: avaliação detalhada, plano em etapas, atendimento particular. Ele responde a dúvida que viria logo depois, sobre como funciona e se aceita convênio.
 
-Aí vem um botão só: "Agende sua avaliação". Ele abre o WhatsApp com a mensagem pronta, sem formulário no meio. Embaixo do botão, o número do registro profissional e, em seguida, a foto do Dr. Augusto. São duas provas de que existe um profissional de verdade do outro lado.
+Aí vem um botão só: "Agende sua avaliação". Ele abre o WhatsApp com a mensagem pronta, sem formulário no meio. Embaixo do botão ficam o número do registro profissional e a foto do profissional, duas provas de que existe uma pessoa de verdade do outro lado.
 
-## A mesma lógica em negócios diferentes
+## A mesma tela, montada de dois jeitos
 
-Essa estrutura não é exclusiva da fisioterapia. Ela se adapta à especialidade, ao público e à marca de cada cliente.
+Os sites que eu desenho seguem essa lógica, seja de fisioterapia, de advocacia ou de uma loja. A especialidade muda, a ordem das respostas muda pouco.
 
-![Primeira tela no celular de quatro sites do portfólio: Dr. Augusto Ribeiro, Dr. Geovane Santiago, Vitor Fantoni Advocacia e Relíquia Interiores](./topos.webp)
+![Duas versões da mesma primeira tela no celular: à esquerda, foto de banco de imagens, slogan genérico e três botões; à direita, especialidade, cidade, título com o problema do paciente, um botão de WhatsApp e o registro profissional](./topos.webp)
 
-*Fisioterapia, outra fisioterapia, advocacia em direito da saúde e uma loja de móveis. A ordem das respostas muda pouco.*
+*Mesmo profissional, mesma foto, duas primeiras telas. Só a da direita responde as cinco perguntas.*
 
-O Dr. Geovane Santiago trata a mesma especialidade e usa a faixa de cima para listar as condições: hérnia de disco, ciático, dor na coluna. São as palavras que o paciente digitaria no Google.
-
-No site do Vitor Fantoni, advogado de Direito Médico e da Saúde, o título é uma pergunta que o cliente já se fez: tratamento, medicamento, exame ou cirurgia negados pelo plano de saúde? A frase seguinte promete o que a pessoa quer ouvir: saiba quais caminhos jurídicos existem.
-
-Na Relíquia Interiores, uma loja de móveis, a primeira tela aposta na história de 41 anos da loja e tem um único botão: falar com um especialista pelo WhatsApp.
+A versão da esquerda é a que eu mais encontro: bonita, com um slogan que serviria para qualquer clínica e três botões disputando o polegar. A da direita usa as palavras que o paciente digitaria no Google e deixa claro o que fazer em seguida.
 
 ## Os erros que eu mais vejo
 
@@ -78,4 +74,4 @@ Nenhum desses erros tem a ver com o site ser feio. São decisões de conteúdo e
 
 Abra o seu site no celular. Cubra tudo o que estiver abaixo da primeira tela e responda, como se fosse um paciente, as cinco perguntas lá de cima. Se alguma ficar sem resposta, você já sabe por onde começar.
 
-Se quiser uma segunda opinião, [me manda o link no WhatsApp](https://wa.me/5516982006729). E para ver os casos completos, com o site inteiro de cada um, o [portfólio está aqui](/portfolio).
+Se quiser uma segunda opinião, [me manda o link no WhatsApp](https://wa.me/5516982006729).

@@ -4,7 +4,7 @@ linhaFina: "Cada vez mais gente pede indicação para uma IA antes de abrir o Go
 descricao: "SEO para IA: como o ChatGPT e outras IAs escolhem quem recomendar e 5 perguntas para testar se elas conhecem o seu consultório ou negócio."
 trilha: negocio
 data: 2026-12-04
-ordem: 3
+ordem: 11
 palavraChave: SEO para IA
 destaqueCapa: "IA indica?"
 relacionados: [google-nao-le-seu-site, paciente-fecha-site-5-segundos]
