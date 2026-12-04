@@ -51,7 +51,7 @@ A Fast Company publicou em 2026 uma reportagem sobre os cargos novos que estão 
 
 O relatório AI in Design 2026 vai na mesma direção: metade dos 906 designers ouvidos já colocou em produção código gerado por IA.
 
-![Painel com novidades de IA no Photoshop anunciadas no Adobe MAX de novembro de 2026, separando o que já está disponível do que está em teste](./photoshop.webp)
+![Tela no estilo do Photoshop com um retrato aberto, a ferramenta Remover marcando o contrabaixo pendurado na parede e, ao lado, a lista de novidades de IA do Adobe MAX de novembro de 2026: Relight, Generative Restyle, Remove Tool e AI Assisted Editor disponíveis, assistente de IA em beta e integração com agentes em prévia](./photoshop.webp)
 
 *As novidades do Photoshop anunciadas em novembro. Parte já está liberada para assinantes, parte ainda está em teste.*
 

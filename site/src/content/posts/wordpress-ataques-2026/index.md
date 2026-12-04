@@ -26,7 +26,7 @@ Existe uma ideia comum de que site invadido é site que alguém escolheu atacar.
 
 No segundo trimestre deste ano, a Wordfence, empresa especializada em segurança de WordPress, registrou 2.073 falhas novas em plugins e temas. Dessas, 182 foram classificadas como de alto risco, e a maioria podia ser explorada sem login nenhum. São números de um único trimestre.
 
-![Painel com números de segurança do WordPress em 2026: 2.073 falhas registradas no segundo trimestre, 182 de alto risco, a maioria explorável sem login, e uma falha de 2024 no LiteSpeed Cache com 2.603 ataques registrados em junho de 2026](./numeros.webp)
+![Painel com o logo do WordPress e números de segurança de 2026: 2.073 falhas registradas no segundo trimestre, 182 de alto risco, a maioria explorável sem login, e uma falha de 2024 no LiteSpeed Cache com 2.603 ataques registrados em junho de 2026](./numeros.webp)
 
 *Fontes: [relatório trimestral da Wordfence](https://www.wordfence.com/blog/2026/09/quarterly-wordpress-threat-intelligence-report-q2-2026/) e [F5 Labs](https://www.f5.com/labs/articles/cve-2024-44000-litespeed-cache-account-takeover-ranks-in-june-s-top-threats).*
 
@@ -53,6 +53,10 @@ Algumas análises deste ano mostram que, em falhas graves de plugins populares, 
 O caso mais perigoso é o plugin que ninguém mantém mais. Quando aparece uma falha nele, não sai correção nenhuma, e o site fica exposto até alguém trocar o plugin por outro.
 
 Há ainda os casos em que um plugin popular muda de dono e passa a receber atualizações com código malicioso. A atualização, que deveria proteger, vira a porta de entrada. Por isso vale olhar, de tempos em tempos, quem mantém cada plugin do seu site.
+
+![Tela da página de Plugins do painel do WordPress com três avisos: uma nova versão do LiteSpeed Cache disponível, uma atualização pendente do formulário de contato e uma galeria de fotos sem atualizações há mais de dois anos](./painel.webp)
+
+*O próprio painel avisa. O problema é que, em muitos sites, ninguém entra nele há meses.*
 
 ## O que isso significa para você
 

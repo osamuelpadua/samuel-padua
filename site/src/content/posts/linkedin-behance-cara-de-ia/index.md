@@ -31,7 +31,7 @@ O alvo não é a IA em si. É o texto que poderia ter sido escrito por qualquer 
 
 Todo mundo já leu: começa com "no mundo cada vez mais digital", tem três benefícios em cada parágrafo, frases curtas soltas para dar ênfase e termina com "e você, o que acha? Comenta aqui".
 
-![Comparação de dois começos de post. O genérico: 'No mundo cada vez mais digital, a presença online é essencial para o sucesso do seu negócio.' O específico: 'Mandei um print do meu site pelo celular à 1h40. À 1h58, a correção estava no ar.'](./generico-especifico.webp)
+![Dois posts no estilo do feed do LinkedIn. O genérico, de um perfil sem foto: 'No mundo cada vez mais digital, a presença online é essencial para o sucesso do seu negócio.' O específico, com a minha foto: 'Mandei um print do meu site pelo celular à 1h40. À 1h58, a correção estava no ar.', seguido do que eu fiz e do que a IA fez](./generico-especifico.webp)
 
 *O primeiro poderia ser de qualquer pessoa. O segundo só pode ser de quem viveu a história.*
 
@@ -45,7 +45,7 @@ O Behance e os outros sites de portfólio estão passando por algo parecido. Com
 
 O resultado é um mar de imagens parecidas. Quem contrata rola a página, e nada se destaca, porque tudo tem o mesmo acabamento.
 
-![Comparação de dois jeitos de apresentar um projeto no portfólio. À esquerda, só uma imagem final bonita, sem texto. À direita, o mesmo projeto contado em blocos: o problema do cliente, as decisões tomadas, a tela final e o resultado depois de publicado](./portfolio.webp)
+![Dois jeitos de apresentar um projeto, no estilo do Behance. À esquerda, uma grade de miniaturas coloridas parecidas entre si, sem texto. À direita, a página do redesign do meu site contada em blocos: o problema, as decisões, as telas no computador e no celular e o que mudou depois do ar](./portfolio.webp)
 
 *A imagem da esquerda qualquer gerador faz. A história da direita é só sua.*
 

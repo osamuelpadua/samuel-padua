@@ -30,6 +30,10 @@ A mensagem foi mais ou menos esta: "no mobile, essa parte do topo está difícil
 
 A IA encontrou o arquivo da página inicial e o trecho de estilo que valia só para telas pequenas. Fez três mudanças: empurrou a arte para a direita, escureceu a imagem e colocou um degradê preto atrás do texto. Tudo dentro da regra de celular, como eu tinha pedido.
 
+![Tela do VS Code com o arquivo da página inicial aberto e a mudança destacada: as linhas antigas do estilo de celular em vermelho e as novas em verde, com o deslocamento da arte, o brilho reduzido e o degradê. À direita, o painel do Claude Code com o meu pedido, o print do iPhone e os passos que a IA seguiu](./vscode.webp)
+
+*O pedido escrito do jeito que eu falaria com uma pessoa, e a mudança que ele virou no código.*
+
 Depois, abriu a página nova num celular simulado, tirou uma captura e montou o antes e depois lado a lado.
 
 ![Comparação lado a lado do topo da página inicial de samuelpadua.com.br no celular: à esquerda, a versão antiga com a arte azul atrás do título; à direita, a versão corrigida, com a arte deslocada e um fundo mais escuro atrás do texto](./antes-depois.webp)
@@ -38,7 +42,7 @@ Depois, abriu a página nova num celular simulado, tirou uma captura e montou o 
 
 Com a comparação aprovada, rodaram os testes automáticos do site: 220 verificações, em computador e celular, em todas as páginas. Só depois disso o código foi para o GitHub, e a hospedagem publicou sozinha.
 
-![Linha do tempo do ajuste: 1h40, print no iPhone; pedido para a IA; ajuste no estilo do celular; captura de antes e depois; 220 testes aprovados; 1h58, registro no GitHub; publicação automática](./linha-do-tempo.webp)
+![Linha do tempo do ajuste, com o logo de cada ferramenta: 1h40, print no iPhone; pedido para a IA; ajuste no estilo do celular; captura de antes e depois; 220 testes aprovados; 1h58, registro no GitHub; publicação automática](./linha-do-tempo.webp)
 
 *O caminho completo, do print ao site publicado. A parte que levaria mais tempo, achar o trecho certo e testar, foi a que a IA fez.*
 

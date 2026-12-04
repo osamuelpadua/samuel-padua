@@ -24,7 +24,7 @@ Até 2025, quando um designer dizia que usava IA, quase sempre era o ChatGPT. Em
 
 O relatório AI in Design 2026, que ouviu 906 designers em março, encontrou 78% usando o Claude e 65% usando o ChatGPT. Na pesquisa anterior, a ordem era a inversa. E 65% disseram usar o Claude Code, ferramenta que no ano passado nem tinha chegado ao público.
 
-![Gráfico com dados do relatório AI in Design 2026: Claude com 78%, ChatGPT com 65% e Claude Code com 65% de uso entre designers](./numeros.webp)
+![Gráfico com os logos de cada ferramenta e dados do relatório AI in Design 2026: Claude com 78%, ChatGPT com 65% e Claude Code com 65% de uso entre designers](./numeros.webp)
 
 *Dados do [AI in Design Report 2026](https://stateofaidesign.com/chapters/tools). Uma pessoa pode usar mais de uma ferramenta.*
 
@@ -36,7 +36,7 @@ O jeito mais comum de usar IA ainda é a janela de conversa. Você descreve o qu
 
 O Claude Code trabalha de outro jeito. Ele roda dentro do editor de código, no meu caso o VS Code, e enxerga o projeto inteiro. Quando peço uma mudança, ele lê os arquivos que importam, altera o que precisa, roda os testes e me mostra o que mudou. Eu reviso e decido se fica.
 
-![Comparação entre dois jeitos de trabalhar com IA. No chat: você descreve, cola o trecho, a IA responde, você copia de volta e ajusta. No agente: você descreve, a IA lê o projeto, altera os arquivos, roda os testes, e você revisa](./chat-agente.webp)
+![O mesmo pedido feito de dois jeitos. À esquerda, numa janela de chat do ChatGPT: a pessoa cola o CSS, recebe um trecho de resposta e ainda precisa copiar, colar no arquivo certo, testar e voltar à conversa. À direita, no VS Code com o Claude Code: a IA lê o arquivo, altera o estilo do celular, captura o antes e depois, roda os testes e deixa a mudança pronta para revisão](./chat-agente.webp)
 
 *A diferença está em quem carrega a informação de um lado para o outro.*
 

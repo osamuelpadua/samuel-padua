@@ -28,7 +28,7 @@ Mudei bastante a forma como trabalho. Ainda abro o Figma, só que para outras co
 
 O relatório AI in Design 2026, da Designer Fund e da Foundation Capital, ouviu 906 designers em mais de 60 países em março deste ano. Três números chamam atenção: 78% usam o Claude, 65% usam o Claude Code, que nem existia para o público na pesquisa anterior, e metade já colocou em produção código gerado por IA.
 
-![Gráfico com dados do relatório AI in Design 2026: 78% dos designers usam Claude, 65% usam ChatGPT, 65% usam Claude Code e 50% já colocaram código gerado por IA em produção](./numeros.webp)
+![Gráfico com os logos de cada ferramenta e dados do relatório AI in Design 2026: 78% dos designers usam Claude, 65% usam ChatGPT, 65% usam Claude Code e 50% já colocaram código gerado por IA em produção](./numeros.webp)
 
 *Dados do [AI in Design Report 2026](https://stateofaidesign.com/chapters/tools). A maior parte de quem respondeu trabalha com produto digital em empresas de tecnologia.*
 
@@ -46,7 +46,7 @@ Uma empresa que aumenta a previsão de receita não está morrendo. O que está 
 
 Durante muito tempo, o Figma funcionou como uma fábrica de telas. Antes de alguém escrever uma linha de código, o designer desenhava cada página, em cada tamanho de tela, em cada estado, e montava um protótipo clicável ligando tudo.
 
-![Comparação de dois fluxos de trabalho. Antes: briefing, wireframe, todas as telas no Figma, protótipo clicável, handoff, código e ajustes. Agora: briefing, direção e sistema no Figma, protótipo em código, validação no celular, ajustes no código e site no ar](./fluxo.webp)
+![Comparação de dois fluxos de trabalho, com o logo da ferramenta de cada etapa (Figma, VS Code, Claude, GitHub). Antes: briefing, wireframe, todas as telas no Figma, protótipo clicável, handoff, código e ajustes. Agora: briefing, direção e sistema no Figma, protótipo em código, validação no celular, ajustes no código e site no ar](./fluxo.webp)
 
 *O fluxo que eu seguia por anos e o que sigo hoje. A etapa que encolheu foi a de desenhar todas as telas antes do código.*
 
@@ -61,6 +61,10 @@ O protótipo em código mostra tudo isso no primeiro dia. E quando o cliente apr
 ## O que continua no Figma
 
 Explorar ideias. Quando ainda não sei para onde ir, nada substitui uma tela infinita com dez caminhos lado a lado.
+
+![Tela no estilo do Figma com três direções visuais de um site lado a lado, um comentário do cliente sobre uma delas e, à direita, o painel de variáveis com as cores e as fontes do projeto](./figma-ui.webp)
+
+*Três direções lado a lado e, à direita, as variáveis de cor e tipografia que a IA lê para montar o código.*
 
 Organizar o sistema. Cores, fontes, espaçamentos e componentes salvos como estilos e variáveis viram o tema do site no código, e a IA lê isso direto do arquivo.
 

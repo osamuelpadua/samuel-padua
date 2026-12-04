@@ -31,7 +31,7 @@ O jeito mais comum de essas chaves vazarem não envolve ataque sofisticado nenhu
 
 A GitGuardian, empresa que monitora vazamentos de credenciais, publicou em março deste ano o relatório State of Secrets Sprawl 2026. Em 2025, ela encontrou 28,6 milhões de senhas, chaves e tokens novos expostos em commits públicos no GitHub, 34% a mais que no ano anterior. Foi o maior salto anual já registrado pela empresa.
 
-![Painel com números do relatório State of Secrets Sprawl 2026: 28,6 milhões de segredos expostos em commits públicos em 2025, alta de 34%; 1,27 milhão de chaves de serviços de IA, alta de 81%; commits feitos com ajuda do Claude Code com taxa de vazamento de 3,2% contra 1,5% da média; 64% das chaves válidas de 2022 ainda não revogadas](./numeros.webp)
+![Painel com os logos do GitHub, do ChatGPT e do Claude e números do relatório State of Secrets Sprawl 2026: 28,6 milhões de segredos expostos em commits públicos em 2025, alta de 34%; 1,27 milhão de chaves de serviços de IA, alta de 81%; commits feitos com ajuda do Claude Code com taxa de vazamento de 3,2% contra 1,5% da média; 64% das chaves válidas de 2022 ainda não revogadas](./numeros.webp)
 
 *Dados do [State of Secrets Sprawl 2026](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/), da GitGuardian.*
 
@@ -46,6 +46,12 @@ O caso típico é assim. Para testar uma integração, a chave vai direto no có
 ![Comparação de dois trechos de código. No errado, a chave de API está escrita direto no arquivo. No certo, o código lê a chave de uma variável de ambiente, e o arquivo .env com a chave real está listado no .gitignore e não vai para o repositório](./codigo.webp)
 
 *À esquerda, a chave viaja com o código. À direita, o código só sabe o nome da chave. O valor fica num arquivo que não vai para o repositório.*
+
+O GitHub tem uma proteção que ajuda nessa hora. Quando reconhece no commit uma chave de um serviço conhecido, ele recusa o envio e mostra onde ela está. Nos repositórios públicos, essa proteção já vem ligada.
+
+![À esquerda, um terminal com a mensagem do GitHub recusando o envio porque o commit contém uma chave da OpenAI, com o commit e a linha do arquivo. À direita, um painel com o aviso de envio bloqueado e três passos: tirar a chave do código, refazer o commit e revogar a chave se ela já saiu do computador](./push-protection.webp)
+
+*A proteção pega as chaves que ela conhece. Uma senha de banco de dados escrita no código passa direto.*
 
 Apagar a linha depois não resolve. O Git guarda o histórico de tudo, e a chave continua lá para quem procurar. A única saída é revogar a chave e gerar outra. O relatório mostra que isso raramente acontece: 64% das chaves válidas vazadas em 2022 ainda funcionavam em 2026.
 
