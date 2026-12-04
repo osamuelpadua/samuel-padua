@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 // Entradas ao rolar a página, inspiradas no site da Relíquia. Com movimento liberado, os blocos sobem
-// desfocando, títulos entram linha a linha e imagens de card abrem em cortina.
+// desfocando e os títulos entram linha a linha.
 // Com movimento reduzido no sistema, tudo vira só um esmaecer, sem deslocamento.
 const mm = gsap.matchMedia();
 const INICIO = 'top 88%';
@@ -34,12 +34,11 @@ mm.add({ livre: '(prefers-reduced-motion: no-preference)', reduzido: '(prefers-r
     onEnter: (lote) => {
       gsap.to(lote, { opacity: 1, y: 0, duration: livre ? 1.2 : 0.9, ease: 'expo.out', stagger: 0.12, clearProps: 'transform' });
       if (!livre) return;
-      // Cards com imagem: a imagem abre de baixo para cima e se assenta.
+      // Cards com imagem: a imagem aparece inteira desde o início e só se assenta com um leve zoom.
       lote.forEach((el, i) => {
         const img = el.querySelector<HTMLElement>('.card__img');
         if (!img) return;
-        gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power4.inOut', delay: i * 0.12, clearProps: 'clipPath' });
-        gsap.from(img.firstElementChild, { scale: 1.18, duration: 2.2, ease: 'expo.out', delay: i * 0.12, clearProps: 'scale' });
+        gsap.from(img.firstElementChild, { scale: 1.1, duration: 2, ease: 'expo.out', delay: i * 0.12, clearProps: 'scale' });
       });
     },
   });
