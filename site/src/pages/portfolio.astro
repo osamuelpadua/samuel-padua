@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import CasoCard from '../components/CasoCard.astro';
 import CtaFinal from '../components/CtaFinal.astro';
 import { getCasos } from '../lib/colecao';
-import { tiposDeEntrega, cardGrande, ROTULO_ENTREGA, ROTULO_CATEGORIA } from '../lib/casos';
+import { tiposDeEntrega, cardGrande, ROTULO_ENTREGA } from '../lib/casos';
 
 const casos = await getCasos();
-const categorias = [...new Set(casos.map((c) => c.categoria))] as (keyof typeof ROTULO_CATEGORIA)[];
-const entregas = tiposDeEntrega(casos);
+// Filtros enxutos: só os tipos principais de entrega. Segmentos e entregas que sempre acompanham outra
+// (links, Google) ficam de fora.
+const PRINCIPAIS = ['marca', 'site', 'ecommerce', 'sistema'];
+const entregas = tiposDeEntrega(casos).filter((t) => PRINCIPAIS.includes(t));
 ---
 <Base title="Portfólio — Samuel Pádua" description="Marcas, sites, interfaces e produtos digitais criados por Samuel Pádua.">
   <section class="secao container topo-port">
@@ -17,7 +19,6 @@ const entregas = tiposDeEntrega(casos);
     <p class="etiqueta" data-contador>{casos.length} casos</p>
     <div class="filtros" data-filtros hidden>
       <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-      {categorias.map((c) => <button type="button" data-filtro={`categoria:${c}`} aria-pressed="false">{ROTULO_CATEGORIA[c]}</button>)}
       {entregas.map((t) => <button type="button" data-filtro={`entrega:${t}`} aria-pressed="false">{ROTULO_ENTREGA[t]}</button>)}
     </div>
   </section>
