@@ -2,3 +2,9 @@
 Thumbs.db
 *.log
 node_modules/
+
+# site estático antigo: fica só na máquina, não é mais servido
+/index.html
+/assets/
+/sitemap.xml
+/robots.txt
