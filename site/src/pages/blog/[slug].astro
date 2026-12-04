@@ -66,11 +66,31 @@ const jsonLd = {
   )}
 
   <CtaFinal titulo="Quer isso no seu negócio?" enfase="Me chama para conversar." />
+  <dialog class="zoom" aria-label="Imagem ampliada">
+    <div class="zoom__barra"><span class="zoom__dica">Arraste para ver a imagem inteira</span><button type="button" class="zoom__fechar" aria-label="Fechar imagem">×</button></div>
+    <div class="zoom__area"><img alt="" /></div>
+  </dialog>
 </Base>
+<script>
+  // Toque numa imagem do post para ampliar; no celular ela abre larga e rola de lado.
+  const zoom = document.querySelector<HTMLDialogElement>('.zoom');
+  const alvo = zoom?.querySelector('img');
+  if (zoom && alvo) {
+    document.querySelectorAll<HTMLImageElement>('.prosa img').forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      const abrir = () => { alvo.src = img.srcset ? img.srcset.split(',').map((s) => s.trim().split(' ')[0]).pop()! : img.src; alvo.alt = img.alt; zoom.showModal(); zoom.querySelector('.zoom__area')!.scrollTo(0, 0); };
+      img.addEventListener('click', abrir);
+      img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); } });
+    });
+    zoom.querySelector('.zoom__fechar')!.addEventListener('click', () => zoom.close());
+    zoom.addEventListener('click', (e) => { if (e.target === zoom || (e.target as HTMLElement).classList.contains('zoom__area')) zoom.close(); });
+  }
+</script>
 <style>
   .post__topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(56px, 7vw, 104px); padding-inline: max(var(--pad), var(--lado)); }
   .post__cab { display: grid; gap: 20px; justify-items: start; }
-  .post__cab .pill { text-decoration: none; }
+  .post__cab .pill { text-decoration: none; min-height: 40px; }
   .post__cab .pill:hover { border-color: var(--acento); }
   .post__cab h1 { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
   .post__linha { color: var(--texto-2); font-size: clamp(1.05rem, 1.3vw, 1.25rem); max-width: 52ch; }
@@ -90,7 +110,19 @@ const jsonLd = {
   .prosa :global(blockquote) { margin: 1.6em 0; padding: .2em 0 .2em 1.2em; border-left: 3px solid var(--acento); font-family: var(--f-display); font-size: 1.35em; line-height: 1.3; font-weight: 600; }
   .prosa :global(code) { font-family: var(--f-mono); font-size: .88em; background: var(--fundo-3); padding: .1em .35em; border-radius: 6px; }
   .prosa :global(p:has(> img)) { margin-top: 2em; }
-  .prosa :global(img) { display: block; width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--linha); }
+  .prosa :global(img) { display: block; width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--linha); cursor: zoom-in; transition: translate .6s var(--ease-out), box-shadow .6s var(--ease-out); }
+  .prosa :global(img:hover) { translate: 0 -3px; box-shadow: 0 24px 48px -30px rgba(14, 14, 18, .45); }
+  /* Imagem ampliada: ocupa a tela e, no celular, rola de lado para ler os detalhes. */
+  .zoom { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0B0B0F; color: #fff; }
+  .zoom[open] { display: grid; grid-template-rows: auto 1fr; animation: zoom-entra .5s var(--ease-out); }
+  @keyframes zoom-entra { from { opacity: 0; } }
+  .zoom::backdrop { background: transparent; }
+  .zoom__barra { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; font-family: var(--f-mono); font-size: var(--t-mini); letter-spacing: .08em; text-transform: uppercase; color: #C9C8D0; }
+  .zoom__fechar { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: transparent; color: #fff; font-size: 1.5rem; cursor: pointer; }
+  .zoom__area { overflow: auto; display: grid; place-items: center; padding: 0 16px 24px; overscroll-behavior: contain; }
+  .zoom__area img { width: min(1600px, 100%); height: auto; border-radius: 12px; }
+  @media (min-width: 761px) { .zoom__dica { visibility: hidden; } }
+  @media (max-width: 760px) { .zoom__area { place-items: center start; } .zoom__area img { width: 1100px; max-width: none; } }
   /* legenda: parágrafo só com texto em itálico logo depois da imagem */
   .prosa :global(p:has(> img) + p:has(> em:only-child)) { margin-top: .7em; font-size: .85rem; line-height: 1.5; color: var(--texto-2); }
   .prosa :global(p:has(> img) + p > em:only-child) { font-style: normal; }

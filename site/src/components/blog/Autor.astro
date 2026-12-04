@@ -9,7 +9,7 @@ import { SITE } from '../../data/site';
     <p class="etiqueta">Quem escreve</p>
     <p class="autor__nome">Samuel Pádua</p>
     <p>Product designer há mais de 8 anos, com base em front-end. Passei por Zapad, Nanuk Group, Commerce Plus e OW Interactive, e hoje desenho e construo marcas, sites e sistemas, usando IA no dia a dia.</p>
-    <p class="autor__links"><a href="/portfolio">Ver portfólio</a> · <a href={SITE.linkedin}>LinkedIn</a></p>
+    <p class="autor__links"><a href="/portfolio">Ver portfólio</a><span class="autor__sep"> · </span><a href={SITE.linkedin}>LinkedIn</a></p>
   </div>
 </section>
 <style>
@@ -20,4 +20,14 @@ import { SITE } from '../../data/site';
   .autor__texto p:not(.etiqueta, .autor__nome) { color: var(--texto-2); }
   .autor__links a { color: var(--texto); text-underline-offset: 3px; }
   .autor__links a:hover { color: var(--acento); }
+  /* Celular: foto em cima e tudo centralizado, como um cartão de apresentação. */
+  @media (max-width: 640px) {
+    .autor { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-top: 40px; }
+    .autor__foto { width: 112px; height: 112px; box-shadow: 0 0 0 4px var(--fundo), 0 0 0 5px var(--linha); }
+    .autor__texto { justify-items: center; gap: 10px; max-width: 36ch; }
+    .autor__nome { font-size: 1.5rem; }
+    .autor__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
+    .autor__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--linha); text-decoration: none; font-weight: 600; background-image: none; }
+    .autor__sep { display: none; }
+  }
 </style>

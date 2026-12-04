@@ -224,5 +224,6 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   .sobre__texto > h2 + p { color: var(--texto); }
   .sobre__links { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .sobre__links .btn { padding: .75em 1.25em; }
+  @media (max-width: 640px) { .sobre__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .sobre__links .btn { width: 100%; justify-content: center; padding-inline: .5em; } }
   @media (max-width: 900px) { .sobre { grid-template-columns: 1fr; } .retrato { max-width: 520px; } .retrato__selo { top: -12px; right: -6px; width: 52px; height: 52px; } }
 </style>

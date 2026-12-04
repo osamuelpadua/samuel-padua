@@ -17,4 +17,9 @@ const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeUR
   .compartilhar { display: grid; gap: 14px; }
   .compartilhar ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .compartilhar button { font: inherit; font-weight: 600; cursor: pointer; background: none; }
+  /* Celular: botões empilhados com a mesma largura. */
+  @media (max-width: 640px) {
+    .compartilhar ul { display: grid; }
+    .compartilhar .btn { width: 100%; justify-content: center; }
+  }
 </style>
