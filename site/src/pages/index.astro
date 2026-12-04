@@ -126,19 +126,19 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 
 <style>
   /* Hero: painel escuro recuado, arte 3D sangrando pela direita. */
-  .hero { position: relative; isolation: isolate; background: #000; min-height: max(640px, calc(100svh - 64px - 3 * var(--respiro))); display: grid; }
-  .hero__arte { position: absolute; z-index: -1; inset: 0 auto 0 9%; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: 72% 50%; }
+  .hero { position: relative; isolation: isolate; background: #000; min-height: clamp(520px, 72svh, 760px); display: grid; }
+  .hero__arte { position: absolute; z-index: -1; inset: 0 0 0 auto; width: auto; max-width: none; height: 100%; }
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    background: linear-gradient(to right, #000 0%, rgba(0, 0, 0, .55) 34%, transparent 58%), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
+    background: linear-gradient(to right, #000 0%, #000 30%, rgba(0, 0, 0, .7) 42%, transparent 62%), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
   .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 48px; padding: clamp(40px, 5vw, 72px) clamp(24px, 4.5vw, 72px) clamp(28px, 3.5vw, 48px); }
   .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: start; }
-  .hero h1 { font-size: clamp(2.7rem, 6.4vw, 7rem); line-height: .94; letter-spacing: -.035em; max-width: 12.5ch; }
+  .hero h1 { font-size: clamp(2.6rem, 5.2vw, 5.6rem); line-height: .94; letter-spacing: -.035em; max-width: 12.5ch; }
   .hero h1 .enfase { display: block; }
   .hero__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 28px 64px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
   .hero__sub { color: #C9C8D0; max-width: 54ch; font-size: clamp(1rem, 1.15vw, 1.125rem); }
   .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 760px) {
-    .hero { min-height: calc(100svh - 56px - 3 * var(--respiro)); }
+    .hero { min-height: 0; }
     .hero__arte { inset: 0 0 auto auto; width: 150%; height: 62%; max-width: none; object-position: 78% 50%; }
     .hero::after { background: linear-gradient(to top, #000 38%, rgba(0, 0, 0, .35) 62%, transparent 85%); }
     .hero__conteudo { gap: 32px; }
