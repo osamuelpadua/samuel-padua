@@ -43,7 +43,7 @@ A IA não sabe que o seu cliente atende um público mais velho e que o botão pr
 
 Ela também não escolhe. Ela oferece dez opções, e alguém precisa olhar, descartar nove e defender uma. E ela não responde pelo resultado: se o site novo não trouxer contatos, quem precisa explicar é uma pessoa.
 
-No redesign do meu site, a IA escreveu boa parte do código. As decisões foram minhas: a cor do efeito nos cards, as palavras com que me apresento, quais projetos entravam e em que ordem. Contei os detalhes [neste post](/blog/redesenhei-meu-site-com-ia).
+No redesign do meu site, a IA escreveu boa parte do código. As decisões foram minhas: a cor do efeito nos cards, as palavras com que me apresento, quais projetos entravam e em que ordem.
 
 ## O que está acontecendo com os cargos
 

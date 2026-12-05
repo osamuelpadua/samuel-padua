@@ -50,7 +50,7 @@ Durante muito tempo, o Figma funcionou como uma fábrica de telas. Antes de algu
 
 *O fluxo que eu seguia por anos e o que sigo hoje. A etapa que encolheu foi a de desenhar todas as telas antes do código.*
 
-Esse trabalho encolheu. Quando o protótipo em código fica pronto no mesmo tempo de uma tela estática, desenhar tudo duas vezes deixa de compensar. O redesign do meu próprio site foi assim: as páginas foram construídas e ajustadas direto no código, sem uma rodada de telas no Figma antes. Contei o processo no post sobre [como redesenhei meu site com IA](/blog/redesenhei-meu-site-com-ia).
+Esse trabalho encolheu. Quando o protótipo em código fica pronto no mesmo tempo de uma tela estática, desenhar tudo duas vezes deixa de compensar. O redesign do meu próprio site foi assim: as páginas foram construídas e ajustadas direto no código, sem uma rodada de telas no Figma antes.
 
 ## O que o protótipo em código mostra
 

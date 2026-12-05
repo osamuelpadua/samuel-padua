@@ -21,10 +21,10 @@ test.describe('blog', () => {
   });
 
   test('post tem bloco para salvar, compartilhar e BlogPosting', async ({ page }) => {
-    await page.goto('/blog/redesenhei-meu-site-com-ia');
+    await page.goto('/blog/do-print-ao-site-no-ar');
     await expect(page.locator('h1')).toHaveCount(1);
     expect(await page.locator('[data-salvar] li').count()).toBeGreaterThanOrEqual(4);
-    const url = 'https://www.samuelpadua.com.br/blog/redesenhei-meu-site-com-ia';
+    const url = 'https://www.samuelpadua.com.br/blog/do-print-ao-site-no-ar';
     const linkedin = await page.locator('a[data-compartilhar="linkedin"]').getAttribute('href');
     expect(linkedin).toContain(encodeURIComponent(url));
     await expect(page.locator('a[data-compartilhar="whatsapp"]')).toHaveAttribute('href', /wa\.me/);
@@ -33,10 +33,10 @@ test.describe('blog', () => {
     expect(ld.author.name).toBe('Samuel Pádua');
     expect(grafo.some((n: { '@type': string }) => n['@type'] === 'BreadcrumbList')).toBe(true);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://www.samuelpadua.com.br/og/blog/redesenhei-meu-site-com-ia.png');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://www.samuelpadua.com.br/og/blog/do-print-ao-site-no-ar.png');
   });
 
   test('capa de compartilhamento existe', async ({ request }) => {
-    expect((await request.get('/og/blog/redesenhei-meu-site-com-ia.png')).status()).toBe(200);
+    expect((await request.get('/og/blog/do-print-ao-site-no-ar.png')).status()).toBe(200);
   });
 });

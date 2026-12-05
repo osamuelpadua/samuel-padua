@@ -7,7 +7,7 @@ data: 2026-12-04
 ordem: 15
 palavraChave: desenvolvimento com IA
 destaqueCapa: "3 failed"
-relacionados: [redesenhei-meu-site-com-ia, site-invadido-seguranca]
+relacionados: [do-print-ao-site-no-ar, site-invadido-seguranca]
 salvar:
   tipo: checklist
   titulo: "7 perguntas para quem vai construir o seu sistema"
@@ -69,4 +69,4 @@ Aí entram perguntas que nenhuma IA responde sozinha: quem pode ver qual dado, o
 
 Se você vai contratar alguém para construir um site ou um sistema, a pergunta "você usa IA?" diz pouco. Quase todo mundo usa, ou vai usar. A pergunta útil é como essa pessoa garante que o resultado funciona, e as sete perguntas abaixo ajudam a descobrir isso em uma conversa.
 
-Elas servem para mim também. Se quiser fazê-las sobre o seu projeto, [me chama no WhatsApp](https://wa.me/5516982006729). Os bastidores de como trabalho estão no post sobre [como redesenhei e publiquei meu site com IA](/blog/redesenhei-meu-site-com-ia).
+Elas servem para mim também. Se quiser fazê-las sobre o seu projeto, [me chama no WhatsApp](https://wa.me/5516982006729). Os bastidores de como trabalho estão no post [do print ao site no ar](/blog/do-print-ao-site-no-ar).
