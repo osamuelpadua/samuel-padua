@@ -57,7 +57,7 @@ const jsonLd = [
           <time datetime={post.data.toISOString().slice(0, 10)}>{dataPorExtenso(post.data)}</time> · {post.minutos} min de leitura · Samuel Pádua
         </p>
       </div>
-      <div class="post__capa"><CapaPost post={post} titulo={false} /></div>
+      <div class="post__capa"><CapaPost post={post} titulo={false} prioridade /></div>
     </header>
 
     <div class="post__corpo container">

@@ -1,30 +1,44 @@
 ---
-// Capa tipográfica do post. Preenche o contêiner e escala pela largura (unidades cqi),
-// então serve igual no card do blog, no topo do post e na imagem de compartilhamento 1200×630.
+// Capa do post: imagem conceitual (src/assets/blog/capas/<slug>.webp) com o selo da trilha, o S e o destaque
+// por cima. Preenche o contêiner e escala pela largura (unidades cqi), então serve igual no card do blog,
+// no topo do post e na imagem de compartilhamento 1200×630. Sem imagem, fica a capa tipográfica com grade.
 // Fica em posição absoluta: o pai define o tamanho (position: relative + aspect-ratio) e a capa nunca
 // influencia a largura do layout (no Safari do iOS, o destaque sem quebra de linha alargava o card).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { ROTULO_TRILHA } from '../../lib/posts';
 import type { Post } from '../../lib/colecao';
-interface Props { post: Pick<Post, 'titulo' | 'trilha' | 'destaqueCapa'>; titulo?: boolean }
-const { post, titulo = true } = Astro.props;
+interface Props { post: Pick<Post, 'id' | 'titulo' | 'trilha' | 'destaqueCapa'>; titulo?: boolean; prioridade?: boolean }
+const { post, titulo = true, prioridade = false } = Astro.props;
+
+const imagens = import.meta.glob<{ default: ImageMetadata }>('../../assets/blog/capas/*.webp', { eager: true });
+const imagem = imagens[`../../assets/blog/capas/${post.id}.webp`]?.default;
 ---
-<div class="capa-post" aria-hidden="true"><div class="capa-post__in">
-  <div class="capa-post__topo">
-    <span class="capa-post__trilha">{ROTULO_TRILHA[post.trilha]}</span>
-    <svg class="capa-post__selo" viewBox="1 1 52 53" xmlns="http://www.w3.org/2000/svg"><path d="M48.6931 28.9357C54.9898 36.4592 51.9108 48.4961 42.7637 52.0487C41.9376 52.3691 39.9006 53 39.0799 53H3.56681V31.3252L13.5128 41.0832L38.6767 41.0107C40.5604 40.8592 41.3021 38.7219 40.2364 37.2565L22.243 19.192H38.9421L48.6931 28.9357ZM47.7979 2.01031C48.6036 1.98713 49.9969 2.01034 50.462 2.01028L50.462 23.6902L40.5518 14.0394L15.7645 14.0067C14.0347 14.0791 12.8497 15.4452 13.4536 17.1465C13.6636 17.7395 15.2859 19.3605 15.8339 19.9452C20.856 25.3054 26.3812 30.2266 31.4469 35.5499L31.65 35.9602H15.2235L4.93356 25.6653C-1.61535 16.7322 3.30618 3.33046 14.6795 2.15525C25.7148 2.0721 37.1114 2.01031 47.7979 2.01031Z" fill="currentColor"/></svg>
+<div class:list={['capa-post', { 'capa-post--imagem': imagem, 'capa-post--titulo': titulo }]} aria-hidden="true">
+  {imagem && (
+    <Image class="capa-post__img" src={imagem} alt="" widths={[480, 800, 1200, 1600]}
+      sizes={titulo ? "1200px" : "(min-width: 1100px) 40vw, (min-width: 700px) 50vw, 100vw"}
+      loading={prioridade || titulo ? "eager" : "lazy"} fetchpriority={prioridade ? "high" : "auto"} />
+  )}
+  <div class="capa-post__in">
+    <div class="capa-post__topo">
+      <span class="capa-post__trilha">{ROTULO_TRILHA[post.trilha]}</span>
+      <svg class="capa-post__selo" viewBox="1 1 52 53" xmlns="http://www.w3.org/2000/svg"><path d="M48.6931 28.9357C54.9898 36.4592 51.9108 48.4961 42.7637 52.0487C41.9376 52.3691 39.9006 53 39.0799 53H3.56681V31.3252L13.5128 41.0832L38.6767 41.0107C40.5604 40.8592 41.3021 38.7219 40.2364 37.2565L22.243 19.192H38.9421L48.6931 28.9357ZM47.7979 2.01031C48.6036 1.98713 49.9969 2.01034 50.462 2.01028L50.462 23.6902L40.5518 14.0394L15.7645 14.0067C14.0347 14.0791 12.8497 15.4452 13.4536 17.1465C13.6636 17.7395 15.2859 19.3605 15.8339 19.9452C20.856 25.3054 26.3812 30.2266 31.4469 35.5499L31.65 35.9602H15.2235L4.93356 25.6653C-1.61535 16.7322 3.30618 3.33046 14.6795 2.15525C25.7148 2.0721 37.1114 2.01031 47.7979 2.01031Z" fill="currentColor"/></svg>
+    </div>
+    <p class="capa-post__destaque">{post.destaqueCapa}</p>
+    {titulo && <p class="capa-post__titulo">{post.titulo}</p>}
   </div>
-  <p class="capa-post__destaque">{post.destaqueCapa}</p>
-  {titulo && <p class="capa-post__titulo">{post.titulo}</p>}
-</div></div>
+</div>
 <style>
   .capa-post { position: absolute; inset: 0; container-type: size; background: #0B0B0F; color: #F2F1EC; overflow: hidden; font-family: var(--f-display); }
+  .capa-post__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
   .capa-post__in {
     position: relative; isolation: isolate; box-sizing: border-box;
     width: 100%; height: 100%;
     display: grid; grid-template-rows: auto 1fr auto; gap: 2cqi;
     padding: 5cqi 5.5cqi;
   }
-  /* brilho azul no canto e linhas de grade discretas, no clima do hero do site */
+  /* sem imagem: brilho azul no canto e linhas de grade discretas, no clima do hero do site */
   .capa-post__in::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
     background:
@@ -32,13 +46,24 @@ const { post, titulo = true } = Astro.props;
       linear-gradient(rgba(242, 241, 236, .05) 1px, transparent 1px) 0 0 / 8cqi 8cqi,
       linear-gradient(90deg, rgba(242, 241, 236, .05) 1px, transparent 1px) 0 0 / 8cqi 8cqi;
   }
+  /* com imagem: escurece a esquerda e a base, onde ficam os textos */
+  .capa-post--imagem .capa-post__in::before {
+    background:
+      linear-gradient(to top, rgba(11, 11, 15, .85), rgba(11, 11, 15, 0) 55%),
+      linear-gradient(to right, rgba(11, 11, 15, .7), rgba(11, 11, 15, 0) 60%);
+  }
   .capa-post__topo { display: flex; justify-content: space-between; align-items: center; }
   .capa-post__trilha { font-family: var(--f-mono); font-size: max(11px, 1.9cqi); letter-spacing: .1em; text-transform: uppercase; color: #A4A3AD; padding: .5em 1em; border: 1px solid rgba(242, 241, 236, .16); border-radius: 999px; }
+  .capa-post--imagem .capa-post__trilha { color: #D9D8E0; background: rgba(11, 11, 15, .55); backdrop-filter: blur(6px); border-color: rgba(242, 241, 236, .22); }
   .capa-post__selo { width: 5cqi; height: 5cqi; flex: none; color: #356EC3; }
+  .capa-post--imagem .capa-post__selo { color: #F2F1EC; filter: drop-shadow(0 1px 6px rgba(11, 11, 15, .7)); }
   .capa-post__destaque {
     align-self: center; margin: 0;
     font-size: 17cqi; line-height: .9; font-weight: 800; font-stretch: 80%; letter-spacing: -.02em;
     color: #7FA8EC; white-space: nowrap;
   }
+  .capa-post--imagem .capa-post__destaque { grid-row: 3; align-self: end; font-size: 9cqi; text-shadow: 0 2px 24px rgba(11, 11, 15, .6); }
+  .capa-post--imagem.capa-post--titulo .capa-post__destaque { grid-row: 2; font-size: 7cqi; }
   .capa-post__titulo { margin: 0; max-width: 30ch; font-size: max(13px, 4.1cqi); line-height: 1.08; font-weight: 600; font-stretch: 90%; letter-spacing: -.01em; text-wrap: balance; }
+  .capa-post--imagem .capa-post__titulo { max-width: 26ch; text-shadow: 0 2px 24px rgba(11, 11, 15, .6); }
 </style>
