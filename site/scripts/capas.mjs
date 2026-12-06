@@ -35,6 +35,8 @@ for (const slug of slugs) {
   const resp = await page.goto(`${BASE}/capas/${slug}`);
   if (!resp?.ok()) { console.error(`falhou: ${slug} (${resp?.status()})`); process.exitCode = 1; continue; }
   await page.evaluate(() => document.fonts.ready);
+  // espera a imagem da capa terminar de carregar antes de fotografar
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
   await page.screenshot({ path: `public/og/blog/${slug}.png` });
   console.log(`ok: public/og/blog/${slug}.png`);
 }
