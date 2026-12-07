@@ -13,7 +13,7 @@ salvar:
   tipo: checklist
   titulo: "Deixe seu site pronto para um agente de IA"
   itens:
-    - { titulo: "Preço e o que está incluído", texto: "Escreva o preço ou a faixa de preço e o que a consulta, o serviço ou o produto inclui. 'Chama no WhatsApp para saber o valor' não é uma resposta que um agente consegue usar." }
+    - { titulo: "Como funciona o atendimento", texto: "Escreva se você atende por convênio (e quais) ou particular, o que a primeira consulta inclui e quanto tempo ela dura. São perguntas que o agente precisa responder antes de indicar você." }
     - { titulo: "Para quem é e onde você atende", texto: "Especialidade, público e cidade ou bairro escritos em texto na página, não só no logo ou dentro de uma imagem." }
     - { titulo: "Como agendar ou comprar em um clique", texto: "Um botão de agendamento ou de compra e um link de WhatsApp que funcionam. Se o único caminho é ligar, o agente passa para o próximo." }
     - { titulo: "Horários e disponibilidade reais", texto: "Dias e horários de atendimento atualizados no site e no Perfil da Empresa no Google. Horário antigo é motivo para o agente descartar você." }
@@ -23,7 +23,7 @@ salvar:
 
 Imagine a cena: uma pessoa diz ao celular "marca uma consulta com um fisioterapeuta especialista em coluna para quinta à tarde, perto de casa, que atenda Unimed". Ela não abre o Google. Não compara dez sites. Não clica em anúncio.
 
-Um assistente faz o trabalho: procura, compara, checa preço, horário e avaliações, e volta com uma sugestão — ou com a consulta já marcada. A pergunta que importa é se o seu nome aparece nessa resposta.
+Um assistente faz o trabalho: procura, compara, checa convênio, horário e avaliações, e volta com uma sugestão — ou com a consulta já marcada. A pergunta que importa é se o seu nome aparece nessa resposta.
 
 Isso deixou de ser promessa. Em dezembro, virou produto.
 
@@ -43,7 +43,7 @@ Antes, o caminho era: pesquisar, abrir dez links, comparar, mandar mensagem, esp
 
 Agora, o caminho é: pedir, receber uma resposta pronta, confirmar.
 
-O agente faz a parte chata: lê os sites, cruza as avaliações, confere o preço e a disponibilidade, e entrega um ou dois nomes. Quem não aparece na leitura dele nem chega a ser considerado.
+O agente faz a parte chata: lê os sites, cruza as avaliações, confere convênio e disponibilidade, e entrega um ou dois nomes. Quem não aparece na leitura dele nem chega a ser considerado.
 
 A diferença para a busca do Google é o tamanho da lista. No Google, você disputa um lugar entre dez links. Na resposta de um agente, você disputa um lugar entre um e três nomes. E no [Modo IA do Google](https://wservicetecnologia.com.br/blog/modo-ia-do-google-pequenas-empresas), que responde com texto pronto e links para as fontes, a lógica é a mesma: poucas fontes citadas, e só as que respondem bem à pergunta.
 
@@ -54,7 +54,7 @@ Um agente não "sente" que o seu site é bonito. Ele procura respostas para perg
 - o que você faz, com que especialidade;
 - para quem é o serviço ou o produto;
 - onde você atende e em que horários;
-- quanto custa e o que está incluído;
+- como é o atendimento: convênio ou particular, o que a consulta inclui;
 - como agendar ou comprar agora;
 - o que outros clientes dizem de você.
 
@@ -66,10 +66,10 @@ Os dados estruturados ajudam aqui: é um bloco de código invisível para o visi
 
 Os problemas que eu mais encontro são sempre os mesmos:
 
-- preço só no WhatsApp, com "chama que eu te passo o valor";
+- nenhuma linha sobre convênio ou sobre como é a primeira consulta;
 - agendamento só por telefone, sem nenhum link para marcar;
 - endereço e horário só dentro de um mapa incorporado;
-- texto que fala de "excelência", "cuidado" e "dedicação", mas não diz o que você trata nem quanto custa;
+- texto que fala de "excelência", "cuidado" e "dedicação", mas não diz o que você trata nem como é o atendimento;
 - site inteiro numa página só, com tudo misturado;
 - informações diferentes no site, no Google e no Instagram.
 
@@ -79,7 +79,7 @@ Cada um desses pontos é um motivo para o agente escolher outro nome. E tem um a
 
 Não precisa refazer o site. Comece pelo básico, nesta ordem:
 
-1. Escreva numa página o que você faz, para quem, onde e quanto custa, em texto mesmo.
+1. Escreva numa página o que você faz, para quem, onde e como funciona o atendimento (convênio ou particular, o que a primeira consulta inclui), em texto mesmo.
 2. Coloque um botão de agendamento ou de compra e um link de WhatsApp que funcionem no celular.
 3. Atualize horários, endereço e telefone no site e no Perfil da Empresa no Google, com os mesmos dados nos dois.
 4. Peça avaliações para os últimos clientes e responda todas.
