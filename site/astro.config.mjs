@@ -16,7 +16,7 @@ export default defineConfig({
   // Uma URL por página: sem barra no final (a Vercel redireciona /pagina/ para /pagina).
   trailingSlash: 'never',
   integrations: [sitemap({
-    filter: (p) => !p.includes('/capas/'),
+    filter: (p) => !p.includes('/capas/') && !p.endsWith('/bio'),
     serialize: (item) => {
       const slug = item.url.match(/\/blog\/([^/]+)$/)?.[1];
       if (slug && datasDosPosts[slug]) item.lastmod = new Date(datasDosPosts[slug]).toISOString();

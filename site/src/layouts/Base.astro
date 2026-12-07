@@ -14,8 +14,9 @@ interface Props {
   jsonLd?: No | No[];           // nós da página; o site e a pessoa entram sempre
   noindex?: boolean;
   publicado?: Date;             // posts: data de publicação
+  semMolde?: boolean;           // página avulsa (ex.: /bio): sem cabeçalho, rodapé e WhatsApp flutuante
 }
-const { title, description, corCliente, ogImage, ogImageAlt, jsonLd, tema = 'escuro', ogType = 'website', noindex = false, publicado } = Astro.props;
+const { title, description, corCliente, ogImage, ogImageAlt, jsonLd, tema = 'escuro', ogType = 'website', noindex = false, publicado, semMolde = false } = Astro.props;
 const canonical = url(Astro.url.pathname);
 const og = url(ogImage ?? IMAGEM_PADRAO.src);
 const ogAlt = ogImageAlt ?? (ogImage ? title : IMAGEM_PADRAO.alt);
@@ -57,10 +58,9 @@ const grafo = { '@context': 'https://schema.org', '@graph': [site(), pessoa(), .
   </head>
   <body>
     <a class="visualmente-oculto" href="#conteudo">Pular para o conteúdo</a>
-    <Header />
+    {!semMolde && <Header />}
     <main id="conteudo"><slot /></main>
-    <Footer />
-    <WhatsAppFlutuante />
+    {!semMolde && <><Footer /><WhatsAppFlutuante /></>}
     <script>import '../scripts/movimento.ts';</script>
   </body>
 </html>
