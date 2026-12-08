@@ -30,10 +30,17 @@ for (const caminho of PAGINAS) {
     await ctx.close();
   });
 
-  test(`${caminho}: não faz requisição a outro domínio`, async ({ page }) => {
+  test(`${caminho}: não faz requisição a outro domínio (fora o Google Analytics)`, async ({ page }) => {
     const externas: string[] = [];
-    page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol.startsWith('http')) externas.push(r.url()); });
+    // única exceção: a tag do Google Analytics (GA4)
+    const analytics = (h: string) => h === 'www.googletagmanager.com' || h === 'www.google.com' || /(^|.)google-analytics.com$/.test(h) || /(^|.)analytics.google.com$/.test(h);
+    page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && !analytics(u.hostname) && u.protocol.startsWith('http')) externas.push(r.url()); });
     await page.goto(caminho, { waitUntil: 'networkidle' });
     expect(externas).toEqual([]);
+  });
+
+  test(`${caminho}: tem a tag do Google Analytics`, async ({ page }) => {
+    await page.goto(caminho);
+    await expect(page.locator('head script[src*="googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"]')).toHaveCount(1);
   });
 }

@@ -25,6 +25,13 @@ const grafo = { '@context': 'https://schema.org', '@graph': [site(), pessoa(), .
 <!doctype html>
 <html lang="pt-BR" class={`tema-${tema}`} style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
   <head>
+    <!-- Google Analytics (GA4) -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
