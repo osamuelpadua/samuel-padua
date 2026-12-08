@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 
 // Todos os posts publicados entram nos testes de qualidade, sem precisar listar um por um.
 const POSTS = readdirSync('src/content/posts', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => '/blog/' + d.name);
-const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/bio', ...POSTS];
+const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/bio', '/privacidade', ...POSTS];
 
 for (const caminho of PAGINAS) {
   test(`${caminho}: carrega, tem h1 único e lang pt-BR`, async ({ page }) => {

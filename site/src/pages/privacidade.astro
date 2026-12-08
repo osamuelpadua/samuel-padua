@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatsappLink } from '../data/site';
+const wpp = whatsappLink('Olá, Samuel! Tenho uma dúvida sobre meus dados no site.');
+---
+<Base title="Política de privacidade — Samuel Pádua" description="Que dados o site samuelpadua.com.br coleta, para quê, e como você pode recusar ou pedir a exclusão.">
+  <section class="secao container privacidade">
+    <p class="etiqueta">Privacidade</p>
+    <h1>Política de privacidade</h1>
+    <p class="privacidade__data">Atualizada em 8 de dezembro de 2026.</p>
+
+    <div class="privacidade__texto">
+      <p>Este site é de Samuel Pádua, responsável pelos dados tratados aqui. Ele não tem formulário, cadastro nem área de login: você não precisa informar nada para navegar.</p>
+
+      <h2>Contagem de visitas (Google Analytics)</h2>
+      <p>Uso o Google Analytics 4 para saber quantas pessoas visitam o site, quais páginas são lidas, de onde vêm os acessos (Google, Instagram, link direto), que tipo de aparelho e navegador são usados e de que cidade ou país aproximados. Esses números servem só para entender o que funciona no site e no blog.</p>
+      <p>Para isso, o Google Analytics grava cookies no seu navegador (os de nome <code>_ga</code> e <code>_ga_…</code>). Eles não guardam seu nome, e-mail ou telefone. O Google Analytics 4 não armazena endereços IP. Os dados ficam com o Google, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">política de privacidade do Google</a>.</p>
+
+      <h2>Como recusar</h2>
+      <p>Você pode bloquear ou apagar cookies nas configurações do seu navegador, ou instalar o <a href="https://tools.google.com/dlpage/gaoptout?hl=pt-BR">complemento de desativação do Google Analytics</a>. O site continua funcionando normalmente.</p>
+
+      <h2>Contato pelo WhatsApp</h2>
+      <p>Os botões de WhatsApp abrem uma conversa no próprio WhatsApp. O que você me escrever ali é usado só para responder e, se for o caso, fazer um orçamento. A conversa também segue a política de privacidade do WhatsApp.</p>
+
+      <h2>Hospedagem</h2>
+      <p>O site é hospedado na Vercel, que registra dados técnicos de cada acesso (como horário e página pedida) para manter o site no ar e protegido.</p>
+
+      <h2>Links para outros sites</h2>
+      <p>Links para LinkedIn, GitHub e outros sites levam para fora daqui. Cada um tem a própria política de privacidade.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD (Lei 13.709/2018), você pode pedir para saber quais dados seus eu tenho, corrigir ou excluir esses dados. É só <a href={wpp}>me chamar no WhatsApp</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .privacidade { max-width: 760px; }
+  .privacidade__data { margin-top: 16px; color: var(--texto-2); }
+  .privacidade__texto { margin-top: clamp(32px, 4vw, 48px); font-size: clamp(1.02rem, 1.1vw, 1.1rem); line-height: 1.75; }
+  .privacidade__texto > * + * { margin-top: 1em; }
+  .privacidade__texto h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.2; margin-top: 2em; }
+  .privacidade__texto a { color: var(--acento-texto); }
+  .privacidade__texto code { font-size: .9em; }
+</style>
