@@ -46,11 +46,11 @@ const imagem = imagens[`../../assets/blog/capas/${post.id}.webp`]?.default;
       linear-gradient(rgba(242, 241, 236, .05) 1px, transparent 1px) 0 0 / 8cqi 8cqi,
       linear-gradient(90deg, rgba(242, 241, 236, .05) 1px, transparent 1px) 0 0 / 8cqi 8cqi;
   }
-  /* com imagem: escurece a esquerda e a base, onde ficam os textos */
+  /* com imagem: escurece a esquerda e a base, onde ficam os textos. A sombra fica no fundo, nunca na letra. */
   .capa-post--imagem .capa-post__in::before {
     background:
-      linear-gradient(to top, rgba(11, 11, 15, .85), rgba(11, 11, 15, 0) 55%),
-      linear-gradient(to right, rgba(11, 11, 15, .7), rgba(11, 11, 15, 0) 60%);
+      linear-gradient(to top, rgba(11, 11, 15, .9), rgba(11, 11, 15, .55) 28%, rgba(11, 11, 15, 0) 62%),
+      linear-gradient(to right, rgba(11, 11, 15, .6), rgba(11, 11, 15, 0) 58%);
   }
   .capa-post__topo { display: flex; justify-content: space-between; align-items: center; }
   .capa-post__trilha { font-family: var(--f-mono); font-size: max(11px, 1.9cqi); letter-spacing: .1em; text-transform: uppercase; color: #A4A3AD; padding: .5em 1em; border: 1px solid rgba(242, 241, 236, .16); border-radius: 999px; }
@@ -62,8 +62,9 @@ const imagem = imagens[`../../assets/blog/capas/${post.id}.webp`]?.default;
     font-size: 17cqi; line-height: .9; font-weight: 800; font-stretch: 80%; letter-spacing: -.02em;
     color: #7FA8EC; white-space: nowrap;
   }
-  .capa-post--imagem .capa-post__destaque { grid-row: 3; align-self: end; font-size: 9cqi; text-shadow: 0 2px 24px rgba(11, 11, 15, .6); }
+  /* sobre imagem, o destaque é branco: o azul perdia contraste nos fundos coloridos */
+  .capa-post--imagem .capa-post__destaque { grid-row: 3; align-self: end; font-size: 9cqi; color: #FFFFFF; }
   .capa-post--imagem.capa-post--titulo .capa-post__destaque { grid-row: 2; font-size: 7cqi; }
   .capa-post__titulo { margin: 0; max-width: 30ch; font-size: max(13px, 4.1cqi); line-height: 1.08; font-weight: 600; font-stretch: 90%; letter-spacing: -.01em; text-wrap: balance; }
-  .capa-post--imagem .capa-post__titulo { max-width: 26ch; text-shadow: 0 2px 24px rgba(11, 11, 15, .6); }
+  .capa-post--imagem .capa-post__titulo { max-width: 26ch; color: rgba(242, 241, 236, .86); }
 </style>
