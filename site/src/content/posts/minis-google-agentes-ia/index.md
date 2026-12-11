@@ -48,7 +48,55 @@ Em outubro, a Anthropic apresentou o Claude Duet, um app em que o Claude trabalh
 
 *Em quatro meses, cinco empresas lançaram agentes com propostas e lugares de trabalho diferentes.*
 
-Para quem desenha produto, o interessante é ver como cada empresa resolveu os mesmos problemas de interface, e quantas respostas parecidas apareceram.
+## Comprar sem entrar na loja
+
+Essa corrida muda um hábito que parecia fixo: abrir o site da loja, buscar, comparar, colocar no carrinho e preencher o formulário de pagamento. Cada vez mais, a pessoa pede, e o agente faz esse caminho no lugar dela. Ele pesquisa, compara preços, preenche formulários e, em alguns casos, finaliza a compra, voltando só para pedir a aprovação.
+
+Os números já aparecem no varejo. A Adobe, que analisou mais de um trilhão de visitas a sites de varejo dos Estados Unidos, mostrou que em março de 2026 quem chegou a uma loja vindo de uma IA converteu 42% mais que os outros visitantes e gerou 37% mais receita por visita. Um ano antes, era o contrário. Para as compras de fim de ano de 2026, a Adobe prevê um crescimento de 130% no tráfego vindo de IA para o varejo americano.
+
+A Salesforce vai além e fala de agentes. A previsão da empresa para a Cyber Week de 2026 é que 21% das vendas globais, ou US$ 75,8 bilhões, sejam influenciadas por IA e agentes, e que 20% do tráfego das compras de fim de ano não venha de pessoas.
+
+![Quatro números sobre compras com IA. Mais 42% de conversão dos visitantes vindos de IA em relação aos outros e mais 37% de receita por visita, segundo a Adobe, no varejo dos Estados Unidos, em março de 2026. 21% das vendas da Cyber Week influenciadas por IA e agentes e 20% do tráfego das compras de fim de ano previsto como não humano, segundo a previsão global da Salesforce de novembro de 2026](./compras-numeros.webp)
+
+*Os números da Adobe são medidos. Os da Salesforce são previsões da própria empresa.*
+
+Na América Latina, o movimento ainda é pequeno nas vendas. Segundo o La Nación, a Tiendanube viu as visitas vindas de assistentes de IA crescerem 4,1 vezes na Argentina, mas elas ainda respondem por 0,2% das vendas.
+
+### Quem abre a porta e quem tranca
+
+As lojas estão reagindo de formas opostas. A OpenAI lançou em setembro de 2025 a compra dentro do ChatGPT, começando com lojistas do Etsy e anunciando os do Shopify, com um protocolo aberto criado com a Stripe para qualquer loja se conectar. Segundo a Axios, Walmart e Target seguem um caminho de parceria com agentes de compra de fora.
+
+A Amazon foi para o lado oposto. Desde a atualização de agosto de 2026, os termos de uso da loja exigem que qualquer agente se identifique como agente, não imite o ritmo de uma pessoa digitando e pare quando a Amazon pedir. Em setembro, ela bloqueou o Muse, da Meta, menos de duas semanas depois do lançamento, mostrando ao cliente um aviso de que o acesso por um agente não autorizado viola os termos. Antes disso, em março, a Amazon já tinha conseguido na Justiça americana uma liminar contra o agente de compras do navegador Comet, da Perplexity.
+
+E o Mercado Livre? A notícia procede. No começo de dezembro de 2026, o Infobae e o La Nación noticiaram que o Mercado Libre, dono do Mercado Livre, passou a impedir que agentes de IA naveguem e comprem pelos usuários. Segundo o Infobae, o bloqueio foi feito no arquivo robots.txt e atinge sete agentes, entre eles os do ChatGPT, do Claude e da Perplexity. O presidente-executivo da empresa, Ariel Szarfsztejn, disse na apresentação de resultados do terceiro trimestre que a prioridade é construir a melhor experiência de agente dentro do próprio Mercado Libre, e a empresa testa um agente de compras próprio no Brasil. Ao mesmo tempo, o Mercado Pago abriu uma porta para desenvolvedores conectarem assistentes de IA aos seus pagamentos.
+
+![Duas colunas. Abrindo: OpenAI, com compra dentro do ChatGPT com lojistas do Etsy e anúncio dos lojistas do Shopify, com protocolo aberto criado com a Stripe, em setembro de 2025; Walmart e Target, com caminhos de parceria com agentes de compra de fora, segundo a Axios; Mercado Pago, com um servidor para assistentes se conectarem aos pagamentos, voltado a desenvolvedores. Fechando: Amazon, com termos de uso que exigem que o agente se identifique, o bloqueio do Muse em setembro de 2026 e a liminar contra o Comet, da Perplexity, em março de 2026; Mercado Libre, com sete agentes de IA bloqueados no robots.txt, segundo o Infobae, e um agente próprio em teste no Brasil; e o limite, já que agentes que usam um navegador comum parecem um cliente qualquer](./lojas-agentes.webp)
+
+*A briga não é só técnica. Quem controla a vitrine controla os anúncios, os dados e a relação com o cliente.*
+
+### Até onde dá para bloquear
+
+Bloquear um agente é mais difícil do que parece. O robots.txt é um pedido, não uma trava: ele só funciona com agentes que se identificam pelo nome e aceitam obedecer. O próprio Infobae lembra que alguns assistentes navegam como uma pessoa e não são alcançados pela lista do Mercado Libre.
+
+O caso da Amazon mostra os limites. O Muse usa um navegador Chromium comum e não tem nome próprio na lista de robôs da Meta, então não havia regra de robots.txt para ele. A Amazon conseguiu separar essas sessões das de clientes comuns, mas não explicou como. Com a Perplexity, a Amazon diz ter bloqueado o Comet em agosto de 2025 e afirma que uma atualização contornou o bloqueio em 24 horas, o que levou o caso à Justiça.
+
+E a Justiça também tem limites. Em agosto de 2026, o tribunal federal de apelação que cobre a Califórnia entendeu que quem acessa o site é o cliente, e não a empresa dona do agente, o que enfraqueceu a lei americana contra invasão de computadores como arma contra agentes. A minha leitura é que bloquear tudo não vai funcionar por muito tempo. O mais provável é que as lojas passem a escolher com quais agentes conversam e em que condições.
+
+### O que isso muda para quem desenha
+
+Quando quem navega é um agente, várias certezas do design de e-commerce balançam.
+
+**O usuário pode não ser uma pessoa.** Uma página de produto agora precisa funcionar para dois leitores: a pessoa que olha e o agente que lê. Preço, estoque, frete, variações e política de troca precisam estar claros e estruturados, porque o agente compara exatamente isso. Como disse o programador Maximiliano Firtman ao Letra E, citado pelo Infobae, os agentes não são fáceis de enganar e compram o melhor para o usuário, não o melhor para o vendedor.
+
+**O funil encurta.** Vitrine, banner e recomendação de "quem viu também comprou" foram desenhados para olhos humanos. Se o agente vai direto ao produto, boa parte dessa jornada some. Isso explica a disputa: a Perplexity acusou a Amazon de proteger a receita de anúncios que os agentes não veem.
+
+**Formulário vira contrato entre sistemas.** Campos sem rótulo claro, etapas escondidas e validações confusas atrapalham pessoas e travam agentes. Um checkout bem feito para agentes costuma ficar melhor para pessoas também.
+
+**A aprovação vira o momento mais importante.** Se o agente faz o caminho todo, o único ponto em que a pessoa olha é a tela de confirmação. É ali que a confiança se ganha ou se perde, e é ali que entra o trabalho de design que mostrei no pedido de aprovação mais acima.
+
+### O que os agentes têm em comum
+
+Para quem desenha produto, também vale olhar como cada empresa resolveu os mesmos problemas de interface, e quantas respostas parecidas apareceram.
 
 **O agente ganhou rosto.** Grok Bot, dots e minis vêm com personagens: formas simples, cores fortes e olhinhos. No Muse, cada pessoa escolhe o avatar do seu agente. A equipe do Grok Bot explicou que o avatar também mostra o estado do agente, com movimentos diferentes para parado, pensando, trabalhando, esperando ou bloqueado. É uma decisão de design que troca um indicador de status por expressão.
 
@@ -142,6 +190,10 @@ O agente passa a ter conta, permissões, histórico e um responsável. Isso cria
 
 A xAI lançou o Grok Bot, a Meta o Muse, a OpenAI os dots e a Anthropic o Claude Duet, todos em 2026. Cada um trabalha num lugar diferente, do Slack ao WhatsApp, mas todos dividem ideias como personagens, computador próprio na nuvem e aprovação antes de ações sensíveis.
 
+### O Mercado Livre bloqueou os agentes de IA?
+
+Segundo o Infobae e o La Nación, em dezembro de 2026 o Mercado Libre, dono do Mercado Livre, passou a impedir que agentes de IA naveguem e comprem pelos usuários, com um bloqueio no robots.txt que atinge sete agentes, entre eles os do ChatGPT, do Claude e da Perplexity. A empresa diz que a prioridade é criar a própria experiência de agente, e testa um agente de compras no Brasil.
+
 ## Referências
 
 - Pichai, S. (2026). Bringing the Gemini agent to businesses everywhere. Blog do Google, 9/12/2026. [blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
@@ -160,3 +212,13 @@ A xAI lançou o Grok Bot, a Meta o Muse, a OpenAI os dots e a Anthropic o Claude
 - TechCrunch (2026). OpenAI launches dots. 29/9/2026. [techcrunch.com](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/)
 - The Next Web (2026). OpenAI launches dots, always-on AI agents with their own cloud computers. 29/9/2026. [thenextweb.com](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)
 - Gizmodo (2026). Google unveils minis, its response to Muse, dots and Grok Bot. 9/12/2026. [gizmodo.com](https://gizmodo.com/google-unveils-minis-its-response-to-muse-dots-and-grok-bot-2000850998)
+- Adobe Digital Insights (2026). Quarterly AI Traffic Report, abril de 2026. [business.adobe.com](https://business.adobe.com/resources/sdk/.2026-q2-ai-traffic-report/q2-2026-adi-ai-sourced-traffic-insights.pdf)
+- Adobe (2026). U.S. Holiday Shopping Season to Hit Record $275.1 Billion Online. 28/9/2026. [news.adobe.com](https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record)
+- Salesforce (2026). Previsão da Cyber Week 2026. 19/11/2026. [salesforce.com](https://salesforce.com/news/stories/cyber-week-ai-sales-2026)
+- OpenAI (2025). Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol. 29/9/2025. [openai.com](https://openai.com/index/buy-it-in-chatgpt/)
+- Axios (2026). Amazon boots Meta's Muse in fight over AI shopping. 21/9/2026. [axios.com](https://www.axios.com/2026/09/21/amazon-meta-muse-ai-agentic-shopping)
+- Search Engine Journal (2026). Amazon blocked Meta's Muse and robots.txt had nothing to say. 29/9/2026. [searchenginejournal.com](https://searchenginejournal.com/amazon-blocked-metas-muse-and-robots-txt-had-nothing-to-say/590494)
+- The Decoder / Mixed (2026). Amazon blocks Meta's Muse from shopping. 22/9/2026. [mixed-news.com](https://mixed-news.com/en/amazon-blocks-meta-muse-agent-shopping-conditions-of-use/)
+- GeekWire (2026). Judge blocks Perplexity's AI bot from shopping on Amazon. 10/3/2026. [geekwire.com](https://www.geekwire.com/2026/judge-blocks-perplexitys-ai-bot-from-shopping-on-amazon-in-early-test-of-agentic-commerce/)
+- Infobae (2026). Mercado Libre prohíbe a ChatGPT, Claude y Perplexity entrar a su sitio para comprar por los usuarios. 5/12/2026. [infobae.com](https://www.infobae.com/tecno/2026/12/05/mercado-libre-prohibe-a-chatgpt-claude-y-perplexity-entrar-a-su-sitio-para-comprar-por-los-usuarios/)
+- La Nación (2026). Mercado Libre prohíbe a ChatGPT, Claude y Perplexity entrar a su sitio. 7/12/2026. [lanacion.com.ar](https://www.lanacion.com.ar/economia/IA/mercado-libre-prohibe-a-chatgpt-claude-y-perplexity-entrar-a-su-sitio-para-comprar-por-los-usuarios-nid07122026/)
