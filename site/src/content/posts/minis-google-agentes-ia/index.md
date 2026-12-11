@@ -38,15 +38,15 @@ Outro ponto do anúncio: o administrador escolhe o modelo por trás do agente. A
 
 ## O Google não está sozinho
 
-Os minis chegaram no fim de um ano em que cada grande empresa de IA apresentou o seu próprio jeito de colocar agentes para trabalhar. A disputa já não é só de qual modelo responde melhor. É de qual ecossistema de agentes as pessoas e as empresas vão adotar, e de como cada um aparece na tela.
+Os minis chegaram no fim de um semestre em que cada grande empresa de IA apresentou o seu próprio jeito de colocar agentes para trabalhar. A disputa já não é só de qual modelo responde melhor. É de qual ecossistema de agentes as pessoas e as empresas vão adotar, e de como cada um aparece na tela.
 
-A Anthropic abriu o caminho com o Claude Code, liberado ao público em maio de 2025. Ele é um agente que escreve, testa e corrige código direto onde o desenvolvedor já trabalha. Em fevereiro de 2026, a empresa informou que a receita anualizada do Claude Code tinha passado de US$ 2,5 bilhões e citou uma estimativa de que 4% dos commits públicos do GitHub no mundo já eram escritos por ele.
+Em agosto de 2026, a xAI lançou em beta o Grok Bot, um time de agentes que trabalham dentro do Slack, do Teams e de chamadas de vídeo, cada um com o próprio computador na nuvem. Em setembro, a Meta apresentou o Muse, um agente pessoal que funciona num app próprio, na web e dentro do WhatsApp. No fim do mesmo mês, a OpenAI respondeu com os dots, agentes que ficam ligados o tempo todo e podem ser chamados pelo ChatGPT, pelo Codex, pelo Slack ou pelo Teams.
 
-Em agosto de 2026, a xAI lançou em beta o Grok Bot, um time de agentes que trabalham dentro do Slack, do Teams e de chamadas de vídeo, cada um com o próprio computador na nuvem. Em setembro, a Meta apresentou o Muse, um agente pessoal que funciona num app próprio, na web e dentro do WhatsApp. No fim do mesmo mês, a OpenAI respondeu com os dots, agentes que ficam ligados o tempo todo e podem ser chamados pelo ChatGPT, pelo Codex, pelo Slack ou pelo Teams. Os minis do Google são a resposta para quem já vive dentro do Workspace.
+Em outubro, a Anthropic apresentou o Claude Duet, um app em que o Claude trabalha como um agente proativo, pensado para profissionais e donos de pequenos negócios. Ele manda um resumo pela manhã, confere as contas conectadas ao longo do dia e avisa quando algo precisa de atenção. No dia 10 de dezembro, um dia depois do anúncio dos minis, o Duet saiu da fase de prévia e ficou disponível em mais de 150 países, no iPhone, no Android, no Mac e na web. Os minis do Google são a resposta para quem já vive dentro do Workspace.
 
-![Tabela com cinco agentes de IA. Claude Code, da Anthropic, lançado em maio de 2025, para quem programa, trabalha no terminal, no editor de código e no navegador. Grok Bot, da xAI, beta em agosto de 2026, para assinantes e times, trabalha no Slack, no Teams, em chamadas de vídeo e num computador próprio na nuvem. Muse, da Meta, setembro de 2026, para pessoas nos Estados Unidos, trabalha num app próprio, na web e no WhatsApp. dots, da OpenAI, setembro de 2026, para assinantes do ChatGPT, trabalha no ChatGPT, no Codex, no Slack e no Teams. Minis, do Google, prévia em dezembro de 2026, para empresas no Workspace, com conta própria, email, Drive, agenda e Chat](./ecossistemas.webp)
+![Tabela com cinco agentes de IA. Grok Bot, da xAI, beta em agosto de 2026, para assinantes e times, trabalha no Slack, no Teams, em chamadas de vídeo e num computador próprio na nuvem. Muse, da Meta, setembro de 2026, para pessoas nos Estados Unidos, trabalha num app próprio, na web e no WhatsApp. dots, da OpenAI, setembro de 2026, para assinantes do ChatGPT, trabalha no ChatGPT, no Codex, no Slack e no Teams. Claude Duet, da Anthropic, prévia em outubro e lançamento em dezembro de 2026, para profissionais e pequenos negócios, trabalha num app próprio no celular, no Mac e na web, com computador e navegador próprios na nuvem. Minis, do Google, prévia em dezembro de 2026, para empresas no Workspace, com conta própria, email, Drive, agenda e Chat](./ecossistemas.webp)
 
-*Em pouco mais de um ano e meio, cinco empresas lançaram agentes com propostas e lugares de trabalho diferentes.*
+*Em quatro meses, cinco empresas lançaram agentes com propostas e lugares de trabalho diferentes.*
 
 Para quem desenha produto, o interessante é ver como cada empresa resolveu os mesmos problemas de interface, e quantas respostas parecidas apareceram.
 
@@ -54,9 +54,9 @@ Para quem desenha produto, o interessante é ver como cada empresa resolveu os m
 
 **A lista de agentes substitui o histórico de conversa.** No Grok Bot, o objeto principal da interface é o agente, não a conversa, e a tela inicial mostra a equipe de agentes e o que cada um está fazendo. A OpenAI fala em times de dots trabalhando juntos, e o Google em minis especializados por função. A conversa deixa de ser o centro, e o time de agentes passa a ser.
 
-**Cada agente tem o próprio computador.** Grok Bot, Muse, dots e minis rodam em máquinas na nuvem separadas das da pessoa. Isso cria uma pergunta de interface nova: o que a pessoa vê desse computador? O Grok Bot respondeu com três níveis, só o status, uma prévia num painel lateral ou assumir o controle quando o agente precisa de ajuda.
+**Cada agente tem o próprio computador.** Grok Bot, Muse, dots, Claude Duet e minis rodam em máquinas na nuvem separadas das da pessoa. Isso cria uma pergunta de interface nova: o que a pessoa vê desse computador? O Grok Bot respondeu com três níveis, só o status, uma prévia num painel lateral ou assumir o controle quando o agente precisa de ajuda. No Claude Duet, a pessoa pode acompanhar o navegador do agente e assumir o controle a qualquer momento.
 
-**Aprovação e rastro viraram padrão.** O Muse confere com a pessoa antes de enviar um email ou fazer uma compra, mostra um histórico de tudo o que fez e planeja fazer, e tem um segundo agente que só deixa algo sair para a internet se aprovar. O Grok Bot deixa a pessoa escolher quais ações pedem um sim, como enviar, gastar, apagar e publicar. Os minis pedem confirmação antes de ações sensíveis e assinam as edições com o próprio nome.
+**Aprovação e rastro viraram padrão.** O Muse confere com a pessoa antes de enviar um email ou fazer uma compra, mostra um histórico de tudo o que fez e planeja fazer, e tem um segundo agente que só deixa algo sair para a internet se aprovar. O Grok Bot deixa a pessoa escolher quais ações pedem um sim, como enviar, gastar, apagar e publicar. O Claude Duet traz uma recomendação junto de cada pedido de decisão, aceita regras fixas para o que pode fazer sem perguntar e continua pedindo aprovação antes de pagamentos e exclusões. Os minis pedem confirmação antes de ações sensíveis e assinam as edições com o próprio nome.
 
 Quando cinco empresas chegam a soluções tão parecidas em pouco tempo, os padrões de interface para agentes estão se formando agora. Quem desenha produto tem a chance de participar dessa definição, e não só de copiar o resultado depois.
 
@@ -140,7 +140,7 @@ O agente passa a ter conta, permissões, histórico e um responsável. Isso cria
 
 ### Quais empresas têm agentes parecidos com os minis?
 
-A Anthropic tem o Claude Code, focado em programação. A xAI lançou o Grok Bot, a Meta o Muse e a OpenAI os dots, todos em 2026. Cada um trabalha num lugar diferente, do terminal ao WhatsApp, mas todos dividem ideias como personagens, computador próprio na nuvem e aprovação antes de ações sensíveis.
+A xAI lançou o Grok Bot, a Meta o Muse, a OpenAI os dots e a Anthropic o Claude Duet, todos em 2026. Cada um trabalha num lugar diferente, do Slack ao WhatsApp, mas todos dividem ideias como personagens, computador próprio na nuvem e aprovação antes de ações sensíveis.
 
 ## Referências
 
@@ -152,7 +152,8 @@ A Anthropic tem o Claude Code, focado em programação. A xAI lançou o Grok Bot
 - Microsoft (2026). Work Trend Index 2026. 5/5/2026. [microsoft.com](https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)
 - Workday (2026). AI Adoption Is Moving Faster Than Employee Trust. 22/9/2026. [workday.com](https://www.workday.com/en-us/perspectives/ai/ai-at-work-september.html)
 - Fortune (2025). Pesquisa da Harvard Business Review Analytic Services sobre confiança em agentes de IA. 9/12/2025. [fortune.com](https://fortune.com/2025/12/09/harvard-business-review-survey-only-6-percent-companies-trust-ai-agents/)
-- Anthropic (2026). Anthropic raises $30 billion in Series G funding. 12/2/2026. [anthropic.com](https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation)
+- Anthropic (2026). Introducing Claude Duet. 21/10/2026, atualizado em 10/12/2026. [claude.com](https://claude.com/blog/claude-duet)
+- Anthropic (2026). Claude Duet is out of research preview. 10/12/2026. [claude.com](https://claude.com/resources/articles/claude-duet-waitlist-lifted)
 - xAI (2026). Introducing Grok Bot. 11/8/2026. [grok.com](https://grok.com/news/introducing-grok-bot)
 - xAI (2026). Designing Grok Bot. 3/9/2026. [grok.com](https://grok.com/news/designing-grok-bot)
 - Meta (2026). Introducing Muse. 8/9/2026. [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
