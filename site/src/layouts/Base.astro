@@ -25,12 +25,17 @@ const grafo = { '@context': 'https://schema.org', '@graph': [site(), pessoa(), .
 <!doctype html>
 <html lang="pt-BR" class={`tema-${tema}`} style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
   <head>
-    <!-- Google Analytics (GA4) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"></script>
+    <!-- Google Analytics (GA4): só no domínio do site; localhost, testes e previews da Vercel não contam -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      if (/(^|\.)samuelpadua\.com\.br$/.test(location.hostname)) {
+        gtag('js', new Date());
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL';
+        document.head.appendChild(ga);
+      }
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

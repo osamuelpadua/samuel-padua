@@ -30,17 +30,27 @@ for (const caminho of PAGINAS) {
     await ctx.close();
   });
 
-  test(`${caminho}: não faz requisição a outro domínio (fora o Google Analytics)`, async ({ page }) => {
+  test(`${caminho}: fora do domínio do site, não faz requisição a outro domínio (nem ao Google Analytics)`, async ({ page }) => {
     const externas: string[] = [];
-    // única exceção: a tag do Google Analytics (GA4)
-    const analytics = (h: string) => h === 'www.googletagmanager.com' || h === 'www.google.com' || /(^|.)google-analytics.com$/.test(h) || /(^|.)analytics.google.com$/.test(h);
-    page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && !analytics(u.hostname) && u.protocol.startsWith('http')) externas.push(r.url()); });
+    page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol.startsWith('http')) externas.push(r.url()); });
     await page.goto(caminho, { waitUntil: 'networkidle' });
     expect(externas).toEqual([]);
   });
 
-  test(`${caminho}: tem a tag do Google Analytics`, async ({ page }) => {
-    await page.goto(caminho);
-    await expect(page.locator('head script[src*="googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"]')).toHaveCount(1);
+  test(`${caminho}: no domínio do site, carrega a tag do Google Analytics`, async ({ page, baseURL }) => {
+    // Simula www.samuelpadua.com.br servindo o build local; o Google é bloqueado para o teste não virar visita.
+    const google: string[] = [];
+    await page.route('**/*', async (route) => {
+      const u = new URL(route.request().url());
+      if (u.hostname === 'www.samuelpadua.com.br') {
+        const resp = await route.fetch({ url: baseURL + u.pathname + u.search });
+        return route.fulfill({ response: resp });
+      }
+      if (u.protocol.startsWith('http')) { google.push(u.hostname); return route.abort(); }
+      return route.continue();
+    });
+    await page.goto('https://www.samuelpadua.com.br' + caminho);
+    await expect(page.locator('head script[src="https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"]')).toHaveCount(1);
+    await expect.poll(() => google).toContain('www.googletagmanager.com');
   });
 }
