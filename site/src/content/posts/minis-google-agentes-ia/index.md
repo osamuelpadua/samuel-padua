@@ -1,12 +1,12 @@
 ---
-titulo: "O novo colega de time é um agente. Quem desenha o crachá dele?"
-linhaFina: "O Google deu aos agentes do Workspace conta própria, permissões e histórico. Os números mostram que a adoção corre mais rápido que a confiança, e esse espaço é trabalho de design."
-descricao: "O Google lançou os minis, agentes com conta própria no Workspace. Veja por que onboarding, permissões e autoria de agentes viraram trabalho de design."
+titulo: "O Google deu email, agenda e Drive próprios para agentes de IA. Conheça os minis"
+linhaFina: "Os minis do Gemini ganham conta no Workspace e trabalham junto com o time. Mostro o que o Google anunciou, o que os números dizem sobre agentes e o que muda para quem desenha produto."
+descricao: "O que são os minis do Google, agentes de IA com email e Drive próprios no Workspace, o que os dados de mercado mostram e o que muda no design de produto."
 trilha: bastidor
 data: 2026-12-11
 ordem: 2
-palavraChave: design de agentes de IA
-destaqueCapa: "Crachá novo"
+palavraChave: minis do Google Workspace
+destaqueCapa: "Gemini minis"
 relacionados: [seguranca-ia-ux-agentes-autonomos, agentes-ia-agendam-por-voce]
 salvar:
   tipo: checklist
@@ -20,11 +20,13 @@ salvar:
     - { titulo: "Funciona com outro modelo?", texto: "Se o modelo por trás pode mudar, teste mensagens de erro e estados de carregamento com mais de uma configuração." }
 ---
 
-No dia 9 de dezembro, Sundar Pichai anunciou a expansão global do Gemini agent para empresas, na web e no celular. A peça que mais chamou minha atenção não foi o agente em si, e sim os minis: agentes especializados em uma função, um papel ou um projeto, criados sem escrever código.
+Imagine abrir a lista de pessoas da sua empresa e encontrar, no meio dos colegas, um endereço que termina em agents.suaempresa.com. Ele tem agenda, pasta no Drive, participa das conversas do Chat e propõe edições nos seus documentos com o próprio nome. Não é uma pessoa. É um mini.
+
+No dia 9 de dezembro, Sundar Pichai anunciou a expansão global do Gemini agent para empresas, na web e no celular. A novidade que mais chamou minha atenção foram os minis: agentes especializados em uma função, um papel ou um projeto, criados sem escrever código, que o Google trata como colegas de trabalho e não como uma ferramenta a mais.
 
 Li os dois anúncios do Google e cruzei com as pesquisas de mercado mais recentes sobre agentes. A conclusão que tirei é que a adoção está andando bem mais rápido que a confiança, e o espaço entre as duas é, em boa parte, um problema de design.
 
-## O que o Google anunciou
+## O que são os minis do Google
 
 O Google separa os minis em dois tipos. Os pessoais funcionam com a identidade de quem criou, têm memória persistente e só acessam as ferramentas e arquivos que a pessoa liberar. Segundo o blog do Workspace, eles não mandam nenhuma comunicação externa sem aprovação explícita.
 
@@ -92,7 +94,7 @@ Isso combina com outra previsão da Gartner: até 2029, pelo menos metade dos pr
 
 ## O que eu levaria disso
 
-A pergunta para product designers deixou de ser se a IA vai entrar no produto. Ela já entra, e agora entra com crachá. A pergunta passa a ser quem desenha a convivência entre pessoas e agentes: como um agente é apresentado, o que ele pode fazer sozinho, quando precisa pedir licença e como o time enxerga o que ele fez.
+A pergunta para product designers deixou de ser se a IA vai entrar no produto. Ela já entra, e com os minis entra com email, agenda e nome no histórico. A pergunta passa a ser quem desenha a convivência entre pessoas e agentes: como um agente é apresentado, o que ele pode fazer sozinho, quando precisa pedir licença e como o time enxerga o que ele fez.
 
 Os números deixam claro onde está a oportunidade. As empresas já decidiram investir, mas poucas confiam no que os agentes fazem sem supervisão. Quem souber desenhar essa supervisão de um jeito que funcione no dia a dia vai ter muito trabalho pela frente.
 
