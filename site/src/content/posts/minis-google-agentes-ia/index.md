@@ -36,6 +36,30 @@ O controle também foi pensado como produto. O Gemini para antes de ações sens
 
 Outro ponto do anúncio: o administrador escolhe o modelo por trás do agente. Além da família Gemini 4, já dá para ativar os modelos Claude, da Anthropic, e os modelos da OpenAI entram em prévia na semana seguinte ao anúncio. Os minis chegam em prévia, começando pelos de time, e a criação de minis de time vem desligada por padrão nas empresas do plano Enterprise.
 
+## O Google não está sozinho
+
+Os minis chegaram no fim de um ano em que cada grande empresa de IA apresentou o seu próprio jeito de colocar agentes para trabalhar. A disputa já não é só de qual modelo responde melhor. É de qual ecossistema de agentes as pessoas e as empresas vão adotar, e de como cada um aparece na tela.
+
+A Anthropic abriu o caminho com o Claude Code, liberado ao público em maio de 2025. Ele é um agente que escreve, testa e corrige código direto onde o desenvolvedor já trabalha. Em fevereiro de 2026, a empresa informou que a receita anualizada do Claude Code tinha passado de US$ 2,5 bilhões e citou uma estimativa de que 4% dos commits públicos do GitHub no mundo já eram escritos por ele.
+
+Em agosto de 2026, a xAI lançou em beta o Grok Bot, um time de agentes que trabalham dentro do Slack, do Teams e de chamadas de vídeo, cada um com o próprio computador na nuvem. Em setembro, a Meta apresentou o Muse, um agente pessoal que funciona num app próprio, na web e dentro do WhatsApp. No fim do mesmo mês, a OpenAI respondeu com os dots, agentes que ficam ligados o tempo todo e podem ser chamados pelo ChatGPT, pelo Codex, pelo Slack ou pelo Teams. Os minis do Google são a resposta para quem já vive dentro do Workspace.
+
+![Tabela com cinco agentes de IA. Claude Code, da Anthropic, lançado em maio de 2025, para quem programa, trabalha no terminal, no editor de código e no navegador. Grok Bot, da xAI, beta em agosto de 2026, para assinantes e times, trabalha no Slack, no Teams, em chamadas de vídeo e num computador próprio na nuvem. Muse, da Meta, setembro de 2026, para pessoas nos Estados Unidos, trabalha num app próprio, na web e no WhatsApp. dots, da OpenAI, setembro de 2026, para assinantes do ChatGPT, trabalha no ChatGPT, no Codex, no Slack e no Teams. Minis, do Google, prévia em dezembro de 2026, para empresas no Workspace, com conta própria, email, Drive, agenda e Chat](./ecossistemas.webp)
+
+*Em pouco mais de um ano e meio, cinco empresas lançaram agentes com propostas e lugares de trabalho diferentes.*
+
+Para quem desenha produto, o interessante é ver como cada empresa resolveu os mesmos problemas de interface, e quantas respostas parecidas apareceram.
+
+**O agente ganhou rosto.** Grok Bot, dots e minis vêm com personagens: formas simples, cores fortes e olhinhos. No Muse, cada pessoa escolhe o avatar do seu agente. A equipe do Grok Bot explicou que o avatar também mostra o estado do agente, com movimentos diferentes para parado, pensando, trabalhando, esperando ou bloqueado. É uma decisão de design que troca um indicador de status por expressão.
+
+**A lista de agentes substitui o histórico de conversa.** No Grok Bot, o objeto principal da interface é o agente, não a conversa, e a tela inicial mostra a equipe de agentes e o que cada um está fazendo. A OpenAI fala em times de dots trabalhando juntos, e o Google em minis especializados por função. A conversa deixa de ser o centro, e o time de agentes passa a ser.
+
+**Cada agente tem o próprio computador.** Grok Bot, Muse, dots e minis rodam em máquinas na nuvem separadas das da pessoa. Isso cria uma pergunta de interface nova: o que a pessoa vê desse computador? O Grok Bot respondeu com três níveis, só o status, uma prévia num painel lateral ou assumir o controle quando o agente precisa de ajuda.
+
+**Aprovação e rastro viraram padrão.** O Muse confere com a pessoa antes de enviar um email ou fazer uma compra, mostra um histórico de tudo o que fez e planeja fazer, e tem um segundo agente que só deixa algo sair para a internet se aprovar. O Grok Bot deixa a pessoa escolher quais ações pedem um sim, como enviar, gastar, apagar e publicar. Os minis pedem confirmação antes de ações sensíveis e assinam as edições com o próprio nome.
+
+Quando cinco empresas chegam a soluções tão parecidas em pouco tempo, os padrões de interface para agentes estão se formando agora. Quem desenha produto tem a chance de participar dessa definição, e não só de copiar o resultado depois.
+
 ## Os números por trás do movimento
 
 O anúncio do Google não aparece do nada. Em agosto de 2025, a Gartner previu que 40% dos aplicativos corporativos teriam agentes especializados em tarefas até o fim de 2026. Em 2025, eram menos de 5%.
@@ -114,6 +138,10 @@ O Google anunciou os minis em prévia no dia 9 de dezembro de 2026, começando p
 
 O agente passa a ter conta, permissões, histórico e um responsável. Isso cria telas e textos novos para desenhar: a apresentação do agente ao time, os pedidos de aprovação, o painel de supervisão e a forma de mostrar o que foi feito por uma pessoa e o que foi feito por um agente.
 
+### Quais empresas têm agentes parecidos com os minis?
+
+A Anthropic tem o Claude Code, focado em programação. A xAI lançou o Grok Bot, a Meta o Muse e a OpenAI os dots, todos em 2026. Cada um trabalha num lugar diferente, do terminal ao WhatsApp, mas todos dividem ideias como personagens, computador próprio na nuvem e aprovação antes de ações sensíveis.
+
 ## Referências
 
 - Pichai, S. (2026). Bringing the Gemini agent to businesses everywhere. Blog do Google, 9/12/2026. [blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
@@ -124,3 +152,10 @@ O agente passa a ter conta, permissões, histórico e um responsável. Isso cria
 - Microsoft (2026). Work Trend Index 2026. 5/5/2026. [microsoft.com](https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)
 - Workday (2026). AI Adoption Is Moving Faster Than Employee Trust. 22/9/2026. [workday.com](https://www.workday.com/en-us/perspectives/ai/ai-at-work-september.html)
 - Fortune (2025). Pesquisa da Harvard Business Review Analytic Services sobre confiança em agentes de IA. 9/12/2025. [fortune.com](https://fortune.com/2025/12/09/harvard-business-review-survey-only-6-percent-companies-trust-ai-agents/)
+- Anthropic (2026). Anthropic raises $30 billion in Series G funding. 12/2/2026. [anthropic.com](https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation)
+- xAI (2026). Introducing Grok Bot. 11/8/2026. [grok.com](https://grok.com/news/introducing-grok-bot)
+- xAI (2026). Designing Grok Bot. 3/9/2026. [grok.com](https://grok.com/news/designing-grok-bot)
+- Meta (2026). Introducing Muse. 8/9/2026. [about.fb.com](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/)
+- TechCrunch (2026). OpenAI launches dots. 29/9/2026. [techcrunch.com](https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/)
+- The Next Web (2026). OpenAI launches dots, always-on AI agents with their own cloud computers. 29/9/2026. [thenextweb.com](https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday)
+- Gizmodo (2026). Google unveils minis, its response to Muse, dots and Grok Bot. 9/12/2026. [gizmodo.com](https://gizmodo.com/google-unveils-minis-its-response-to-muse-dots-and-grok-bot-2000850998)
