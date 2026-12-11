@@ -1,5 +1,5 @@
 ---
-titulo: "O Google deu email, agenda e Drive próprios para agentes de IA. Conheça os minis"
+titulo: "O Google quer que você trabalhe ao lado de agentes de IA. Os minis são o primeiro passo"
 linhaFina: "Os minis do Gemini ganham conta no Workspace e trabalham junto com o time. Mostro o que o Google anunciou, o que os números dizem sobre agentes e o que muda para quem desenha produto."
 descricao: "O que são os minis do Google, agentes de IA com email e Drive próprios no Workspace, o que os dados de mercado mostram e o que muda no design de produto."
 trilha: bastidor
