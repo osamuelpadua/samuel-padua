@@ -1,6 +1,6 @@
 ---
 titulo: "O novo colega de time é um agente. Quem desenha o crachá dele?"
-linhaFina: "O Google deu aos agentes do Workspace conta própria, permissões e histórico. Para quem desenha produto, onboarding, permissão e autoria de agentes viraram problemas de interface."
+linhaFina: "O Google deu aos agentes do Workspace conta própria, permissões e histórico. Os números mostram que a adoção corre mais rápido que a confiança, e esse espaço é trabalho de design."
 descricao: "O Google lançou os minis, agentes com conta própria no Workspace. Veja por que onboarding, permissões e autoria de agentes viraram trabalho de design."
 trilha: bastidor
 data: 2026-12-11
@@ -22,21 +22,63 @@ salvar:
 
 No dia 9 de dezembro, Sundar Pichai anunciou a expansão global do Gemini agent para empresas, na web e no celular. A peça que mais chamou minha atenção não foi o agente em si, e sim os minis: agentes especializados em uma função, um papel ou um projeto, criados sem escrever código.
 
+Li os dois anúncios do Google e cruzei com as pesquisas de mercado mais recentes sobre agentes. A conclusão que tirei é que a adoção está andando bem mais rápido que a confiança, e o espaço entre as duas é, em boa parte, um problema de design.
+
+## O que o Google anunciou
+
 O Google separa os minis em dois tipos. Os pessoais funcionam com a identidade de quem criou, têm memória persistente e só acessam as ferramentas e arquivos que a pessoa liberar. Segundo o blog do Workspace, eles não mandam nenhuma comunicação externa sem aprovação explícita.
 
 Os minis de time vão mais longe. Cada um ganha a própria conta verificada no Workspace, com um endereço no formato `nome@agents.suaempresa.com`, espaço no Drive, agenda e um computador na nuvem. Um mini novo começa sem acesso a nenhum dado privado. Para trabalhar, ele precisa ser apresentado ao time: alguém compartilha pastas, encaminha conversas de email ou convida o agente para um espaço do Chat. Depois disso, qualquer pessoa pode marcar o mini em um comentário de Doc, e ele propõe edições com o próprio nome, registradas no histórico de versões.
 
+O controle também foi pensado como produto. O Gemini para antes de ações sensíveis e espera uma confirmação, como no caso de um email que ele rascunha para alguém de fora. O administrador acompanha os minis em um console próprio, define quem é o responsável por cada um, aplica regras de acesso e vê uso e gastos. O Google chama isso de supervisão da frota.
+
 Outro ponto do anúncio: o administrador escolhe o modelo por trás do agente. Além da família Gemini 4, já dá para ativar os modelos Claude, da Anthropic, e os modelos da OpenAI entram em prévia na semana seguinte ao anúncio. Os minis chegam em prévia, começando pelos de time, e a criação de minis de time vem desligada por padrão nas empresas do plano Enterprise.
+
+## Os números por trás do movimento
+
+O anúncio do Google não aparece do nada. Em agosto de 2025, a Gartner previu que 40% dos aplicativos corporativos teriam agentes especializados em tarefas até o fim de 2026. Em 2025, eram menos de 5%.
+
+A pesquisa da McKinsey publicada em agosto de 2026, com 1.719 entrevistados em 97 países, mostra o mesmo movimento do lado das empresas. Entre as organizações com receita acima de US$ 1 bilhão, 40% já escalam agentes de IA em pelo menos uma área, contra 27% um ano antes. Nas empresas menores, o número ficou em 22%, praticamente estável. As áreas onde os agentes mais avançam são TI, gestão do conhecimento e engenharia de software.
+
+![Gráfico de barras com dois pares de anos. Apps corporativos com agentes de tarefa, segundo a Gartner: menos de 5% em 2025 e 40% previstos para o fim de 2026. Grandes empresas que já escalam agentes, segundo a McKinsey: 27% em 2025 e 40% em 2026](./adocao.webp)
+
+*A previsão da Gartner e a pesquisa da McKinsey apontam para o mesmo lugar: o agente deixou de ser experimento nas grandes empresas.*
+
+A Microsoft trouxe um número do próprio uso. No Work Trend Index de 2026, com 20 mil pessoas em 10 países, incluindo o Brasil, a empresa conta que o número de agentes ativos no Microsoft 365 cresceu 15 vezes em um ano, e 18 vezes nas grandes empresas.
+
+## A adoção corre, a confiança anda
+
+O outro lado dos números é menos animador. Uma pesquisa da Harvard Business Review Analytic Services com 603 líderes de negócio e tecnologia, feita em julho de 2025, mostra que 86% esperam aumentar o investimento em agentes nos próximos dois anos. Só 6% confiam totalmente em agentes para tocar processos centrais da empresa. Outros 43% confiam neles só para tarefas rotineiras, e 39% restringem o uso a casos supervisionados.
+
+![Gráfico de barras com dados da Harvard Business Review Analytic Services: 86% esperam investir mais em agentes nos próximos dois anos, 9% já usam agentes em produção total, 15% têm dados e sistemas totalmente prontos, 12% têm controles de risco e governança completos e 6% confiam totalmente em agentes nos processos centrais](./confianca.webp)
+
+*A distância entre a primeira barra e as outras quatro é o tamanho do problema.*
+
+Do lado de quem trabalha, a Workday ouviu cerca de 6 mil profissionais em agosto de 2026. Entre eles, 76% já usam IA no trabalho, mas só 43% confiam na precisão do que ela entrega, e 57% dizem que não conseguem usar o resultado sem conferir de perto.
+
+A Gartner também fez a previsão menos otimista: mais de 40% dos projetos de IA com agentes devem ser cancelados até o fim de 2027, por custo alto, valor pouco claro ou controle de risco insuficiente. A mesma análise estima que, entre milhares de fornecedores que se dizem de IA agêntica, só cerca de 130 oferecem agentes de verdade.
+
+Juntando tudo, o cenário é este: as empresas estão colocando agentes para dentro mais rápido do que conseguem explicar, controlar e conferir o que eles fazem. Parte dessa distância se resolve com engenharia e política interna. Outra parte se resolve com interface.
 
 ## Por que isso importa para quem desenha produto
 
-Durante anos, desenhar para IA foi desenhar uma caixa de conversa. O que o Google mostrou é outra coisa: um agente com nome, endereço, permissões, histórico e um gestor. Ele entra no fluxo do time como um colega novo entraria. Isso muda o tipo de problema que cai na mesa de um product designer.
+Durante anos, desenhar para IA foi desenhar uma caixa de conversa. O que o Google mostrou é outra coisa: um agente com nome, endereço, permissões, histórico e um gestor. Ele entra no fluxo do time como um colega novo entraria. A Gartner prevê que, até 2028, um terço das experiências de uso vai migrar de aplicativos tradicionais para interfaces conduzidas por agentes. Isso muda o tipo de problema que cai na mesa de um product designer.
+
+![Esquema com cinco cartões em sequência: 1, Apresentação, o que o agente precisa conhecer no primeiro dia; 2, Permissões, o que pode ler, fazer e com quem falar; 3, Aprovação, quando para e pede licença a uma pessoa; 4, Rastro, como o time vê o que ele fez e em nome de quem; 5, Revisão, quem confere a entrega e tira acessos que sobraram](./ciclo.webp)
+
+*Cada um desses momentos tem telas, textos e decisões que alguém precisa desenhar.*
 
 **Onboarding deixa de ser só para gente.** O próprio Google descreve a configuração de um mini como uma apresentação: você mostra as pastas, as conversas e os espaços que ele precisa conhecer. Isso é uma jornada de onboarding, e alguém vai ter que desenhar essa jornada nos produtos que adotarem o mesmo modelo. Quais perguntas o sistema faz? Como a pessoa vê o que o agente já sabe? Como tira um acesso que deu por engano?
 
 **Permissão vira interface.** O anúncio fala em confirmação humana antes de ações sensíveis e em supervisão da frota de agentes pela equipe de TI. Na prática, são duas telas diferentes para dois públicos: o pedido de aprovação que aparece para quem usa e o painel onde alguém acompanha dezenas de agentes ao mesmo tempo. Um pedido de aprovação mal escrito é aprovado no automático. Um painel confuso esconde o agente que está fazendo o que não devia. As duas coisas são problemas de design.
 
-**Rastro e autoria precisam ser visíveis.** Quando o mini propõe uma edição em um Doc, ela aparece com a identidade dele no histórico. Isso resolve uma pergunta que times de design vão ouvir cada vez mais: quem fez isso, uma pessoa ou um agente? Mostrar a autoria de forma clara, sem poluir a interface, é um trabalho de hierarquia visual e de linguagem, não só de engenharia.
+![Ilustração com dois cartões de pedido de aprovação. À esquerda, o vago: o agente quer acessar seus arquivos para continuar, com botões Permitir e Negar, e as perguntas que ficam sem resposta: quais arquivos, para fazer o quê, só ler ou também editar, até quando. À direita, o claro: o Mini de Pesquisa quer ler a pasta Entrevistas 2026, com 12 arquivos, para montar o resumo semanal de feedback, só leitura, acesso só a esta pasta, com opção de tirar o acesso quando quiser, e botões Permitir só esta pasta e Agora não](./pedido-aprovacao.webp)
+
+*A diferença entre os dois é o que a pessoa sabe no momento em que clica.*
+
+Um bom pedido de aprovação responde quatro perguntas antes do clique: o que o agente vai acessar ou fazer, para quê, com que alcance e por quanto tempo. O botão principal também ajuda quando descreve o limite da permissão, em vez de um "Permitir" genérico.
+
+**Rastro e autoria precisam ser visíveis.** Quando o mini propõe uma edição em um Doc, ela aparece com a identidade dele no histórico. Isso resolve uma pergunta que times de design vão ouvir cada vez mais: quem fez isso, uma pessoa ou um agente? Mostrar a autoria de forma clara, sem poluir a interface, é um trabalho de hierarquia visual e de linguagem, não só de engenharia. Os 57% que, segundo a Workday, conferem tudo de perto vão conferir melhor se souberem o que foi feito por quem.
 
 **A escolha de modelo vira configuração.** Se o administrador pode trocar o modelo por trás do agente, o comportamento do produto pode mudar sem nenhuma mudança na interface. Para quem desenha, isso pede padrões que aguentem variação: mensagens de erro que façam sentido seja qual for o modelo, estados de carregamento que não dependam de um tempo de resposta fixo e testes de usabilidade feitos com mais de uma configuração.
 
@@ -44,15 +86,39 @@ Durante anos, desenhar para IA foi desenhar uma caixa de conversa. O que o Googl
 
 O mesmo movimento vale para dentro do time. Um mini com acesso ao guia de estilo e à pasta de pesquisa pode responder dúvidas recorrentes, montar o resumo semanal de feedback ou conferir se um texto segue o tom de voz da marca. O exemplo de um especialista em voz de marca baseado em um guia de estilo aparece no próprio anúncio do Google.
 
-O cuidado é o mesmo de qualquer pessoa nova no time: dar acesso só ao que a função pede, revisar o que ele entrega e deixar claro para todo mundo o que é dele. O valor do designer, nesse cenário, está menos em produzir cada peça e mais em definir critérios, revisar e decidir.
+O cuidado é o mesmo de qualquer pessoa nova no time: dar acesso só ao que a função pede, revisar o que ele entrega e deixar claro para todo mundo o que é dele. No Work Trend Index, 86% dos usuários de IA dizem que tratam o resultado como ponto de partida, não como resposta final, e metade aponta o controle de qualidade do que a IA entrega como a habilidade humana mais importante daqui para a frente.
+
+Isso combina com outra previsão da Gartner: até 2029, pelo menos metade dos profissionais do conhecimento vai precisar aprender a trabalhar com agentes, governar agentes ou criar agentes. O valor do designer, nesse cenário, está menos em produzir cada peça e mais em definir critérios, revisar e decidir.
 
 ## O que eu levaria disso
 
-A pergunta para product designers deixou de ser se a IA vai entrar no produto. Ela já entra, e agora entra com crachá. A pergunta passa a ser quem desenha a convivência entre pessoas e agentes: como um agente é apresentado, o que ele pode fazer sozinho, quando precisa pedir licença e como o time enxerga o que ele fez. Quem dominar esse tipo de problema vai ter muito trabalho pela frente.
+A pergunta para product designers deixou de ser se a IA vai entrar no produto. Ela já entra, e agora entra com crachá. A pergunta passa a ser quem desenha a convivência entre pessoas e agentes: como um agente é apresentado, o que ele pode fazer sozinho, quando precisa pedir licença e como o time enxerga o que ele fez.
 
-Se você está desenhando um produto com agentes e quer trocar ideia sobre isso, [me chama no WhatsApp](https://wa.me/5516982006729).
+Os números deixam claro onde está a oportunidade. As empresas já decidiram investir, mas poucas confiam no que os agentes fazem sem supervisão. Quem souber desenhar essa supervisão de um jeito que funcione no dia a dia vai ter muito trabalho pela frente.
+
+O checklist abaixo resume as perguntas que eu faria antes de colocar um agente para trabalhar com um time. Se você está desenhando um produto com agentes e quer trocar ideia sobre isso, [me chama no WhatsApp](https://wa.me/5516982006729).
+
+## Perguntas frequentes
+
+### O que são os minis do Google Workspace?
+
+São agentes especializados em uma função, um papel ou um projeto, criados sem código dentro do Gemini agent. Os minis pessoais usam a identidade de quem criou. Os minis de time têm conta própria no Workspace, com email, Drive, agenda e um computador na nuvem.
+
+### Os minis já estão disponíveis?
+
+O Google anunciou os minis em prévia no dia 9 de dezembro de 2026, começando pelos minis de time. Nas empresas do plano Enterprise, a criação de minis de time vem desligada por padrão, e o administrador decide quem pode usar.
+
+### O que muda para quem desenha produto?
+
+O agente passa a ter conta, permissões, histórico e um responsável. Isso cria telas e textos novos para desenhar: a apresentação do agente ao time, os pedidos de aprovação, o painel de supervisão e a forma de mostrar o que foi feito por uma pessoa e o que foi feito por um agente.
 
 ## Referências
 
 - Pichai, S. (2026). Bringing the Gemini agent to businesses everywhere. Blog do Google, 9/12/2026. [blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
 - Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace. Blog do Google Workspace, 9/12/2026. [workspace.google.com](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)
+- Gartner (2025). Gartner Predicts 40% of Enterprise Apps Will Feature Task-Specific AI Agents by 2026, Up from Less Than 5% in 2025. 26/8/2025. [gartner.com](https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025)
+- Gartner (2025). Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027. 25/6/2025. [gartner.com](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)
+- McKinsey (2026). The state of AI in 2026: On the road to ROI. 25/8/2026. [mckinsey.com](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
+- Microsoft (2026). Work Trend Index 2026. 5/5/2026. [microsoft.com](https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization)
+- Workday (2026). AI Adoption Is Moving Faster Than Employee Trust. 22/9/2026. [workday.com](https://www.workday.com/en-us/perspectives/ai/ai-at-work-september.html)
+- Fortune (2025). Pesquisa da Harvard Business Review Analytic Services sobre confiança em agentes de IA. 9/12/2025. [fortune.com](https://fortune.com/2025/12/09/harvard-business-review-survey-only-6-percent-companies-trust-ai-agents/)
