@@ -10,10 +10,10 @@ const familia = `capa-${caso.id}`;
 const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("${fonte.arquivo}") format("woff2");font-display:swap}` : '';
 ---
 {(caso.site || caso.telaCapa) ? (
-  <div class="capa capa--site" style={`--cf:${caso.cores.fundo}`}>
+  <div class:list={['capa', 'capa--site', { 'capa--painel': caso.telaCapa }]} style={`--cf:${caso.cores.fundo}`}>
     <Image src={caso.logo} alt="" class="capa__logo" width={240} />
     <div class="capa__tela">
-      <Image src={caso.telaCapa ?? caso.site!.desktop} alt={caso.telaCapa ? `Tela do sistema de ${caso.cliente}` : `Site de ${caso.cliente}`} widths={[600, 1000, 1400]} sizes={grande ? '(max-width: 760px) 90vw, 55vw' : '(max-width: 760px) 90vw, 28vw'} />
+      <Image src={caso.telaCapa ?? caso.site!.desktop} alt={caso.telaCapa ? `Tela do sistema de ${caso.cliente}` : `Site de ${caso.cliente}`} widths={[600, 1000, 1400]} sizes={caso.telaCapa ? '(max-width: 760px) 90vw, 55vw' : grande ? '(max-width: 760px) 90vw, 55vw' : '(max-width: 760px) 90vw, 28vw'} />
     </div>
   </div>
 ) : (
@@ -34,6 +34,9 @@ const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("$
   .capa--site .capa__logo { position: absolute; left: 6cqw; top: 5.5cqw; height: clamp(22px, 7cqw, 40px); width: auto; }
   .capa--site .capa__tela { position: absolute; left: 12%; right: 12%; top: 26%; bottom: -8%; border-radius: 1.6cqw 1.6cqw 0 0; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
   .capa--site .capa__tela :global(img) { width: 100%; height: auto; display: block; transform-origin: top center; }
+
+  /* Tela de sistema é deitada: preenche a moldura a partir da esquerda, sem sobrar cor embaixo no card estreito. */
+  .capa--painel .capa__tela :global(img) { height: 104%; object-fit: cover; object-position: left top; }
 
   .capa--sistema { display: grid; grid-template-columns: 1fr 1fr; }
   .capa__marca { display: grid; place-items: center; }

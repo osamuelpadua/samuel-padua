@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs';
 
 // Todos os posts publicados entram nos testes de qualidade, sem precisar listar um por um.
 const POSTS = readdirSync('src/content/posts', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => '/blog/' + d.name);
-const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/bio', '/privacidade', ...POSTS];
+const PAGINAS = ['/', '/portfolio', '/casos/augusto-ribeiro', '/casos/vitor-fantoni', '/casos/crosswrap', '/casos/reliquia-interiores', '/casos/gio-estetica', '/casos/geovane-santiago', '/casos/leavory', '/casos/stronger', '/casos/gutex', '/casos/garotada-store', '/blog', '/bio', '/privacidade', ...POSTS];
 
 for (const caminho of PAGINAS) {
   test(`${caminho}: carrega, tem h1 único e lang pt-BR`, async ({ page }) => {
@@ -52,5 +52,7 @@ for (const caminho of PAGINAS) {
     await page.goto('https://www.samuelpadua.com.br' + caminho);
     await expect(page.locator('head script[src="https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"]')).toHaveCount(1);
     await expect.poll(() => google).toContain('www.googletagmanager.com');
+    // vídeo e imagens ainda em curso não podem estourar no teste seguinte
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
 }

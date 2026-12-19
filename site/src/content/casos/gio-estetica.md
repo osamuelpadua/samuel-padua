@@ -5,7 +5,7 @@ especialidade: Clínica de estética · CRM
 categoria: clinica
 cidade: Osasco/SP
 ano: 2026
-ordem: 5
+ordem: 6
 destaque: false
 tecnologia: HTML, CSS e JavaScript · Supabase · WhatsApp (UAZAPI)
 logo: ../../assets/casos/gio-estetica/logo.png

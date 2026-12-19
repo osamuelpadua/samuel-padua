@@ -5,7 +5,7 @@ especialidade: Máquinas e ferramentas
 categoria: varejo
 cidade: Loja online
 ano: 2023
-ordem: 7
+ordem: 8
 tecnologia: Figma · Plataforma Commerce Plus
 logo: ../../assets/casos/stronger/logo.svg
 logoAlt: Logo da Stronger Distribuidora

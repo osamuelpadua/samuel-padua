@@ -5,7 +5,7 @@ especialidade: Fisioterapia · coluna
 categoria: fisioterapia
 cidade: Ourinhos/SP
 ano: 2026
-ordem: 6
+ordem: 7
 destaque: false
 tecnologia: HTML estático · agendamento por questionário · SEO local · llms.txt
 logo: ../../assets/casos/geovane-santiago/logo.svg

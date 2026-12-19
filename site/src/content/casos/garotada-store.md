@@ -5,7 +5,7 @@ especialidade: Moda e brinquedos infantis
 categoria: varejo
 cidade: Loja online
 ano: 2025
-ordem: 9
+ordem: 10
 tecnologia: Figma · Plataforma Commerce Plus
 logo: ../../assets/casos/garotada-store/logo.svg
 logoAlt: Logo da Garotada Store
