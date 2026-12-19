@@ -1,7 +1,7 @@
 ---
 cliente: CrossWrap
-resumo: CRM e painel de gestão para uma wraperia, ligado ao cardápio online. Pedidos, clientes, caixa, despesas e relatórios ficam no mesmo sistema.
-especialidade: Wraperia · CRM e gestão
+resumo: Sistema de delivery para uma wraperia, com cardápio online e painel da loja. Pedidos, clientes, caixa, despesas e relatórios ficam no mesmo lugar.
+especialidade: Delivery · Sistema e cardápio online
 categoria: varejo
 cidade: São Sebastião do Paraíso/MG
 ano: 2026
@@ -34,9 +34,9 @@ resultado:
   titulo: O pedido confirmado já entra no caixa, nos relatórios e no fechamento do mês.
   texto: A equipe atende pelo celular ou pelo computador e muda preço, foto ou item esgotado sem mexer no código. Na gestão, a loja vê os clientes que mais pedem, a curva ABC dos produtos, as taxas de cartão e a margem do mês. O painel também se conecta a assistentes de IA, com acesso autorizado pelo login da loja. Os clientes, pedidos e valores das telas deste caso são fictícios.
 entregas:
-  - { tipo: sistema, titulo: "CRM: início", imagem: ../../assets/casos/crosswrap/painel-inicio.png, alt: "Tela inicial do painel da CrossWrap com pedidos aguardando, vendas do dia, caixa aberto e situação da loja, com dados fictícios" }
-  - { tipo: sistema, titulo: "CRM: pedidos", imagem: ../../assets/casos/crosswrap/painel-pedidos.png, alt: "Fila de pedidos do site aguardando confirmação, com botões para chamar no WhatsApp, descartar e confirmar, com clientes fictícios" }
-  - { tipo: sistema, titulo: "CRM: clientes", imagem: ../../assets/casos/crosswrap/painel-clientes.png, alt: "Relatório com os clientes que mais pediram no período, número de pedidos e total gasto, com dados fictícios" }
+  - { tipo: sistema, titulo: "Painel da loja", imagem: ../../assets/casos/crosswrap/painel-inicio.png, alt: "Tela inicial do painel da CrossWrap com pedidos aguardando, vendas do dia, caixa aberto e situação da loja, com dados fictícios" }
+  - { tipo: sistema, titulo: "Pedidos", imagem: ../../assets/casos/crosswrap/painel-pedidos.png, alt: "Fila de pedidos do site aguardando confirmação, com botões para chamar no WhatsApp, descartar e confirmar, com clientes fictícios" }
+  - { tipo: sistema, titulo: "Clientes que mais pedem", imagem: ../../assets/casos/crosswrap/painel-clientes.png, alt: "Relatório com os clientes que mais pediram no período, número de pedidos e total gasto, com dados fictícios" }
   - { tipo: sistema, titulo: "Caixa do dia", imagem: ../../assets/casos/crosswrap/painel-caixa.png, alt: "Caixa do dia com abertura, fundo inicial e vendas separadas por forma de pagamento, com dados fictícios" }
   - { tipo: sistema, titulo: "Fechamento do mês", imagem: ../../assets/casos/crosswrap/painel-fechamento.png, alt: "Fechamento do mês com faturamento, saídas, lucro e o peso de cada grupo de despesa, com dados fictícios" }
   - { tipo: sistema, titulo: "Cardápio online e painel no celular", link: "https://crosswrap.com.br/", imagem: ../../assets/casos/crosswrap/celular.webp, alt: "Três celulares com o cardápio online da CrossWrap, a sacola do pedido e a tela inicial do painel" }
