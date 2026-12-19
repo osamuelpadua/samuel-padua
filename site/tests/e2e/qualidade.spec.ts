@@ -30,28 +30,30 @@ for (const caminho of PAGINAS) {
     await ctx.close();
   });
 
-  test(`${caminho}: fora do domínio do site, não faz requisição a outro domínio (nem ao Google Analytics)`, async ({ page }) => {
+  test(`${caminho}: fora do domínio do site, não faz requisição a outro domínio (nem ao Google Analytics, nem ao Clarity)`, async ({ page }) => {
     const externas: string[] = [];
     page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol.startsWith('http')) externas.push(r.url()); });
     await page.goto(caminho, { waitUntil: 'networkidle' });
     expect(externas).toEqual([]);
   });
 
-  test(`${caminho}: no domínio do site, carrega a tag do Google Analytics`, async ({ page, baseURL }) => {
-    // Simula www.samuelpadua.com.br servindo o build local; o Google é bloqueado para o teste não virar visita.
-    const google: string[] = [];
+  test(`${caminho}: no domínio do site, carrega as tags do Google Analytics e do Clarity`, async ({ page, baseURL }) => {
+    // Simula www.samuelpadua.com.br servindo o build local; Google e Clarity são bloqueados para o teste não virar visita.
+    const externos: string[] = [];
     await page.route('**/*', async (route) => {
       const u = new URL(route.request().url());
       if (u.hostname === 'www.samuelpadua.com.br') {
         const resp = await route.fetch({ url: baseURL + u.pathname + u.search });
         return route.fulfill({ response: resp });
       }
-      if (u.protocol.startsWith('http')) { google.push(u.hostname); return route.abort(); }
+      if (u.protocol.startsWith('http')) { externos.push(u.hostname); return route.abort(); }
       return route.continue();
     });
     await page.goto('https://www.samuelpadua.com.br' + caminho);
     await expect(page.locator('head script[src="https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL"]')).toHaveCount(1);
-    await expect.poll(() => google).toContain('www.googletagmanager.com');
+    await expect.poll(() => externos).toContain('www.googletagmanager.com');
+    await expect(page.locator('head script[src="https://www.clarity.ms/tag/yv73ri0x1z"]')).toHaveCount(1);
+    await expect.poll(() => externos).toContain('www.clarity.ms');
     // vídeo e imagens ainda em curso não podem estourar no teste seguinte
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   });
