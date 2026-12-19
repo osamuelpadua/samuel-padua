@@ -11,6 +11,9 @@ tecnologia: HTML, CSS e JavaScript · Supabase · Vercel
 logo: ../../assets/casos/crosswrap/logo.png
 logoAlt: Logo da CrossWrap, um border collie de óculos escuros sobre fundo menta
 telaCapa: ../../assets/casos/crosswrap/painel-vendas.png
+telasCelular:
+  - ../../assets/casos/crosswrap/celular-produto.webp
+  - ../../assets/casos/crosswrap/celular-cardapio.webp
 cores: { principal: "#8ECDB0", fundo: "#1B4D3A", texto: "#FFFFFF" }
 paleta:
   - { nome: Floresta, hex: "#1B4D3A" }

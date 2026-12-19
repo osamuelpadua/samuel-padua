@@ -5,7 +5,7 @@ import type { Caso } from '../../lib/colecao';
 interface Props { caso: Caso }
 const { caso } = Astro.props;
 const tela = caso.site?.desktop ?? caso.telaCapa!;
-const celular = caso.site?.mobile;
+const celular = caso.site?.mobile ?? caso.telasCelular?.[0];
 const rotulo = caso.site ? `Site de ${caso.cliente}` : `Tela do sistema de ${caso.cliente}`;
 ---
 <div class="vitrine" style={`--cf:${caso.cores.fundo};--cc:${caso.cores.principal}`}>

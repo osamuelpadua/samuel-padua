@@ -9,7 +9,13 @@ const fonte = caso.tipografia[0];
 const familia = `capa-${caso.id}`;
 const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("${fonte.arquivo}") format("woff2");font-display:swap}` : '';
 ---
-{(caso.site || caso.telaCapa) ? (
+{caso.telasCelular ? (
+  <div class="capa capa--celulares" style={`--cf:${caso.cores.fundo};--cc:${caso.cores.principal}`}>
+    <Image src={caso.logo} alt="" class="capa__logo" width={240} />
+    <div class="capa__cel capa__cel--fundo"><Image src={caso.telasCelular[1]} alt="" widths={[300, 600, 780]} sizes="(max-width: 760px) 45vw, 20vw" /></div>
+    <div class="capa__cel capa__cel--frente"><Image src={caso.telasCelular[0]} alt={`Tela do aplicativo de ${caso.cliente}`} widths={[300, 600, 780]} sizes="(max-width: 760px) 50vw, 22vw" /></div>
+  </div>
+) : (caso.site || caso.telaCapa) ? (
   <div class:list={['capa', 'capa--site', { 'capa--painel': caso.telaCapa }]} style={`--cf:${caso.cores.fundo}`}>
     <Image src={caso.logo} alt="" class="capa__logo" width={240} />
     <div class="capa__tela">
@@ -37,6 +43,14 @@ const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("$
 
   /* Tela de sistema é deitada: preenche a moldura a partir da esquerda, sem sobrar cor embaixo no card estreito. */
   .capa--painel .capa__tela :global(img) { height: 104%; object-fit: cover; object-position: left top; }
+
+  /* Dois celulares sobre a cor da marca: o da frente com o produto, o de trás com o cardápio. */
+  .capa--celulares { background: radial-gradient(90% 70% at 62% 62%, color-mix(in srgb, var(--cc) 62%, var(--cf)), var(--cf)); }
+  .capa--celulares .capa__logo { position: absolute; z-index: 3; left: 6cqw; top: 5.5cqw; height: clamp(30px, 9cqw, 52px); width: auto; }
+  .capa__cel { position: absolute; width: min(51cqw, 300px); padding: min(1.3cqw, 8px); background: #0c0c0e; border-radius: min(8cqw, 44px); box-shadow: 0 24px 50px rgba(0, 0, 0, .42); }
+  .capa__cel :global(img) { width: 100%; height: auto; display: block; border-radius: min(6.8cqw, 37px); }
+  .capa__cel--frente { z-index: 2; right: calc(50% - min(43cqw, 270px)); top: 17%; }
+  .capa__cel--fundo { left: calc(50% - min(43cqw, 270px)); top: 31%; }
 
   .capa--sistema { display: grid; grid-template-columns: 1fr 1fr; }
   .capa__marca { display: grid; place-items: center; }
