@@ -5,7 +5,7 @@ especialidade: Delivery · Sistema e cardápio online
 categoria: varejo
 cidade: São Sebastião do Paraíso/MG
 ano: 2026
-ordem: 2
+ordem: 3
 destaque: true
 tecnologia: HTML, CSS e JavaScript · Supabase · Vercel
 logo: ../../assets/casos/crosswrap/logo.png

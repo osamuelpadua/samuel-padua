@@ -5,7 +5,7 @@ especialidade: Plataforma de segurança para DevSecOps
 categoria: fora-da-saude
 cidade: Remoto
 ano: 2026
-ordem: 3
+ordem: 4
 destaque: true
 foraDaSaude: false
 tecnologia: HTML, CSS e JavaScript puros · WebGL · design system

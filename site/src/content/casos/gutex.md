@@ -5,7 +5,7 @@ especialidade: Tênis e calçados
 categoria: varejo
 cidade: Loja online
 ano: 2024
-ordem: 9
+ordem: 10
 tecnologia: Figma · Plataforma Commerce Plus
 logo: ../../assets/casos/gutex/logo.png
 logoAlt: Logo da Gutex com o escudo e a cruz

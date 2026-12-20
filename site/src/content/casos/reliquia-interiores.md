@@ -5,7 +5,7 @@ especialidade: Móveis e decoração
 categoria: varejo
 cidade: Governador Valadares/MG
 ano: 2026
-ordem: 5
+ordem: 6
 destaque: true
 tecnologia: HTML, CSS e JavaScript · Supabase · WhatsApp (UAZAPI)
 logo: ../../assets/casos/reliquia-interiores/logo.svg
