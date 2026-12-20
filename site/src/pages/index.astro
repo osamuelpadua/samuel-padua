@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import CasoCard from '../components/CasoCard.astro';
+import ProjetoLinha from '../components/ProjetoLinha.astro';
 import Servicos from '../components/Servicos.astro';
 import Depoimentos from '../components/Depoimentos.astro';
 import Faq from '../components/Faq.astro';
@@ -68,7 +68,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
       </div>
       <a class="btn btn--contorno" href="/portfolio">Ver todos os casos <span class="seta" aria-hidden="true">↗</span></a>
     </div>
-    <div class="grade">{destaques.map((c, i) => <CasoCard caso={c} grande={i === 0 || i === 3} />)}</div>
+    <ol class="projetos">{destaques.map((c, i) => <ProjetoLinha caso={c} indice={i} />)}</ol>
   </section>
 
   <Servicos />
@@ -188,9 +188,7 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   .destaques { padding: clamp(56px, 8vw, 120px) calc(clamp(16px, 4vw, 64px) + var(--lado)); margin-block: 0; }
   .cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 4vw, 56px); flex-wrap: wrap; }
   .cab > div { display: grid; gap: 24px; justify-items: start; }
-  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .grade :global(.card--grande) { grid-column: span 2; }
-  @media (max-width: 900px) { .grade { grid-template-columns: 1fr; } .grade :global(.card--grande) { grid-column: auto; } }
+  .projetos { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(16px, 2vw, 28px); }
 
   /* Processo: painel tingido de azul, passos ligados por uma linha tracejada. */
   .processo { padding: clamp(56px, 8vw, 120px) calc(clamp(24px, 5vw, 80px) + var(--lado)); }
@@ -229,6 +227,8 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   @media (max-width: 900px) { .sobre { grid-template-columns: 1fr; } .retrato { max-width: 520px; } .retrato__selo { top: -12px; right: -6px; width: 52px; height: 52px; } }
 </style>
 <script>
+  import '../scripts/pilha-projetos';
+
   // Vídeo do topo: só carrega depois da página pronta, para não atrasar a imagem principal, e não carrega
   // com movimento reduzido ou economia de dados. Pausa quando o topo sai da tela.
   const video = document.querySelector<HTMLVideoElement>('.hero__video');

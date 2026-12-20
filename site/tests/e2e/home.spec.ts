@@ -27,7 +27,8 @@ test.describe('home', () => {
   });
 
   test('4 cases em destaque e link para todos', async ({ page }) => {
-    await expect(page.locator('#destaques .card')).toHaveCount(4);
+    await expect(page.locator('#destaques .projeto')).toHaveCount(4);
+    await expect(page.locator('#destaques .projeto__cartao').first()).toHaveAttribute('href', /^\/casos\//);
     await expect(page.locator('#destaques a[href="/portfolio"]')).toBeVisible();
   });
 

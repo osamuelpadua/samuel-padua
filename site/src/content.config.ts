@@ -24,6 +24,8 @@ const casos = defineCollection({
       capa: image().optional(),          // foto de ambientação; sem ela, o topo do caso usa a capa montada com a marca
       capaAlt: z.string().optional(),
       telaCapa: image().optional(),      // tela usada na capa do card quando o projeto não tem site (ex.: um sistema)
+      capaCard: image().optional(),      // foto pronta para a capa do card (ex.: mockup do sistema num MacBook); tem prioridade sobre as capas montadas
+      capaCardAlt: z.string().optional(),
       telasCelular: z.array(image()).length(2).optional(), // [frente, fundo]: celulares na capa do card; o da frente também vai no topo do caso
       cores: z.object({ principal: hex, fundo: hex, texto: hex }),
       paleta: z.array(z.object({ nome: z.string(), hex })).min(2).max(8),

@@ -12,6 +12,8 @@ tecnologia: HTML, CSS e JavaScript puros · WebGL · design system
 logo: ../../assets/casos/leavory/logo.svg
 logoAlt: Logo da Leavory com o escudo vermelho
 capa: ../../assets/casos/leavory/capa.webp
+capaCard: ../../assets/casos/leavory/mockup-macbook.webp
+capaCardAlt: Home da Leavory aberta num MacBook sobre uma mesa de madeira escura
 capaAlt: Home da Leavory em fundo escuro, com o título "Everything engineering needs to see in a single portal"
 aplicacoes:
   - { imagem: ../../assets/casos/leavory/aplicacao-sticker.webp, alt: "Adesivo circular com o escudo da Leavory colado em um notebook sobre uma mesa de madeira" }

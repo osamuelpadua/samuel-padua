@@ -1,6 +1,6 @@
 ---
 // Capa do card de caso, montada com o material da própria marca:
-// com site, o print do site sobre a cor da marca (estilo B); sem site, logo + tipografia + paleta (estilo C).
+// com capaCard, a foto pronta (mockup); com site, o print do site sobre a cor da marca (estilo B); sem site, logo + tipografia + paleta (estilo C).
 import { Image } from 'astro:assets';
 import type { Caso } from '../lib/colecao';
 interface Props { caso: Caso; grande?: boolean }
@@ -9,7 +9,11 @@ const fonte = caso.tipografia[0];
 const familia = `capa-${caso.id}`;
 const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("${fonte.arquivo}") format("woff2");font-display:swap}` : '';
 ---
-{caso.telasCelular ? (
+{caso.capaCard ? (
+  <div class="capa capa--foto" style={`--cf:${caso.cores.fundo}`}>
+    <Image src={caso.capaCard} alt={caso.capaCardAlt ?? `Projeto de ${caso.cliente}`} widths={[600, 1000, 1400, 2000]} sizes="(max-width: 760px) 92vw, 60vw" />
+  </div>
+) : caso.telasCelular ? (
   <div class="capa capa--celulares" style={`--cf:${caso.cores.fundo};--cc:${caso.cores.principal}`}>
     <Image src={caso.logo} alt="" class="capa__logo" width={240} />
     <div class="capa__cel capa__cel--fundo"><Image src={caso.telasCelular[1]} alt="" widths={[300, 600, 780]} sizes="(max-width: 760px) 45vw, 20vw" /></div>
@@ -36,6 +40,9 @@ const fontFace = fonte.arquivo ? `@font-face{font-family:"${familia}";src:url("$
 <style>
   .capa { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--cf); container-type: inline-size; }
   .capa :global(img) { transition: transform .8s var(--ease); }
+
+  /* Foto pronta (mockup): cobre a moldura toda. */
+  .capa--foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; display: block; }
 
   .capa--site .capa__logo { position: absolute; left: 6cqw; top: 5.5cqw; height: clamp(22px, 7cqw, 40px); width: auto; }
   .capa--site .capa__tela { position: absolute; left: 12%; right: 12%; top: 26%; bottom: -8%; border-radius: 1.6cqw 1.6cqw 0 0; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }

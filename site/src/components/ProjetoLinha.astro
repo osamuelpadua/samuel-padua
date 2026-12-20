@@ -1,0 +1,75 @@
+---
+// Projeto em linha, só na home: texto à esquerda e capa 16:10 à direita.
+// Na tela larga, as linhas empilham ao rolar (sticky + GSAP em scripts/pilha-projetos.ts):
+// a de trás encolhe e escurece enquanto a próxima sobe por cima.
+import Etiquetas from './Etiquetas.astro';
+import CapaCaso from './CapaCaso.astro';
+import type { Caso } from '../lib/colecao';
+interface Props { caso: Caso; indice: number }
+const { caso, indice } = Astro.props;
+const tipos = caso.entregas.map((e) => e.tipo);
+const numero = String(indice + 1).padStart(2, '0');
+---
+<li class="projeto" style={`--i:${indice}`}>
+  <a class="projeto__cartao" href={`/casos/${caso.id}`} data-id={caso.id}>
+    <div class="projeto__info" data-revela>
+      <span class="projeto__num etiqueta">{numero}</span>
+      <div class="projeto__texto">
+        <h3 class="projeto__nome">{caso.cliente}</h3>
+        <p class="projeto__esp">{caso.especialidade}</p>
+        <p class="projeto__resumo">{caso.resumo}</p>
+      </div>
+      <div class="projeto__base">
+        <p class="etiqueta">{caso.cidade} · {caso.ano}</p>
+        <Etiquetas tipos={tipos} />
+        <span class="projeto__ver">Ver caso <span class="projeto__seta" aria-hidden="true">→</span></span>
+      </div>
+    </div>
+    <div class="projeto__img"><CapaCaso caso={caso} grande /></div>
+  </a>
+</li>
+<style>
+  .projeto { --pilha-topo: clamp(88px, 12vh, 128px); }
+  .projeto__cartao {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3vw, 48px);
+    padding: clamp(14px, 1.4vw, 20px); border-radius: calc(var(--raio) + 8px);
+    border: 1px solid var(--linha); background: var(--fundo-2);
+    text-decoration: none; transform-origin: 50% 0;
+    transition: border-color .5s var(--ease-out), background .5s var(--ease-out);
+  }
+  /* Véu que escurece a linha quando a próxima passa por cima (opacidade controlada pelo script). */
+  .projeto__cartao::after { content: ''; position: absolute; inset: -1px; z-index: 3; border-radius: inherit; background: #050507; opacity: var(--veu, 0); pointer-events: none; }
+
+  .projeto__info { display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: clamp(8px, 1.4vw, 20px) clamp(4px, 1vw, 12px); }
+  .projeto__num { color: var(--texto-2); transition: color .5s var(--ease-out); }
+  .projeto__texto { display: grid; align-content: center; gap: 10px; }
+  .projeto__nome { font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.05; }
+  .projeto__esp { color: var(--acento-texto); font-size: .95rem; }
+  .projeto__resumo { color: var(--texto-2); font-size: 1rem; line-height: 1.55; max-width: 44ch; margin-top: 6px; }
+  .projeto__base { display: grid; justify-items: start; gap: 14px; }
+  .projeto__ver { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font-weight: 600; }
+  .projeto__seta { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--linha); transition: background .5s var(--ease-out), border-color .5s var(--ease-out), transform .6s var(--ease-out); }
+
+  .projeto__img { position: relative; overflow: hidden; border-radius: var(--raio); aspect-ratio: 16 / 10; }
+  .projeto__img :global(.capa) { transition: scale 1.2s var(--ease-out); }
+
+  /* Hover: contorno azul, capa aproxima e a seta ganha o círculo azul. */
+  .projeto__cartao:hover, .projeto__cartao:focus-visible { border-color: var(--acento); background: var(--fundo-3); }
+  .projeto__cartao:hover .projeto__img :global(.capa), .projeto__cartao:focus-visible .projeto__img :global(.capa) { scale: 1.04; }
+  .projeto__cartao:hover .projeto__num, .projeto__cartao:focus-visible .projeto__num { color: var(--acento-texto); }
+  .projeto__cartao:hover .projeto__seta, .projeto__cartao:focus-visible .projeto__seta { background: var(--acento); border-color: var(--acento); transform: translateX(4px); color: #fff; }
+  .projeto__cartao:hover :global(.etiquetas li), .projeto__cartao:focus-visible :global(.etiquetas li) { border-color: color-mix(in srgb, var(--acento-texto) 45%, transparent); }
+
+  /* Pilha: só com tela larga e alta o bastante para a linha caber inteira abaixo do cabeçalho. */
+  @media (min-width: 901px) and (min-height: 640px) {
+    .projeto { position: sticky; top: calc(var(--pilha-topo) + var(--i) * 14px); }
+  }
+
+  @media (max-width: 900px) {
+    .projeto__cartao { grid-template-columns: 1fr; }
+    .projeto__img { order: -1; }
+    .projeto__info { gap: 18px; padding: 4px 6px 8px; }
+    .projeto__num { display: none; }
+  }
+</style>
