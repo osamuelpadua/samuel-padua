@@ -129,7 +129,10 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
   .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
     background: linear-gradient(to right, #000 0%, #000 calc(var(--lado) + 560px), rgba(0, 0, 0, .82) calc(var(--lado) + 760px), rgba(0, 0, 0, .45) calc(var(--lado) + 960px), transparent calc(var(--lado) + 1200px)), linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 32%); }
   .hero__conteudo { display: grid; grid-template-rows: 1fr auto; gap: 64px; padding: clamp(48px, 7vw, 112px) clamp(24px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
-  .hero__topo { display: grid; gap: 28px; justify-items: start; align-content: center; }
+  /* Colunas travadas (minmax(0, 1fr)): a etiqueta abre o espaçamento das letras ao entrar e, sem a trava,
+     alargava a coluna; quando voltava, o título mudava de linha e empurrava a página (CLS). */
+  .hero, .hero__conteudo { grid-template-columns: minmax(0, 1fr); }
+  .hero__topo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: start; align-content: center; }
   .hero h1 { font-size: clamp(2.1rem, 3.7vw, 4rem); line-height: 1; letter-spacing: -.028em; max-width: 20ch; }
   .hero h1 .enfase { display: block; }
   .hero__base { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px clamp(16px, 1.6vw, 24px); padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .18); }
