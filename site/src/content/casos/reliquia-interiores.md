@@ -11,7 +11,7 @@ tecnologia: HTML, CSS e JavaScript · Supabase · WhatsApp (UAZAPI)
 logo: ../../assets/casos/reliquia-interiores/logo.svg
 logoAlt: Logo da Relíquia Interiores
 capaCard: ../../assets/casos/reliquia-interiores/mockup-macbook.webp
-capaCardAlt: Pipeline do CRM da Relíquia no modo escuro, aberto num MacBook sobre uma mesa de nogueira, com sofá bouclé e almofadas vinho ao fundo
+capaCardAlt: Pipeline do CRM da Relíquia no modo escuro num MacBook e o site da loja num iPhone ao lado, sobre uma mesa de nogueira com sala decorada ao fundo
 cores: { principal: "#C62A3D", fundo: "#1E1C1B", texto: "#F2EEEB" }
 paleta:
   - { nome: Vermelho, hex: "#C62A3D" }
