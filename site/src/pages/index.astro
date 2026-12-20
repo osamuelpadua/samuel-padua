@@ -14,7 +14,7 @@ import arte from '../assets/home/hero.webp';
 import samuel from '../assets/home/samuel.webp';
 
 const casos = await getCasos();
-const destaques = casos.filter((c) => c.destaque).sort((a, b) => a.ordem - b.ordem).slice(0, 4);
+const destaques = casos.filter((c) => c.destaque).sort((a, b) => a.ordem - b.ordem).slice(0, 5);
 const PALAVRAS = ['Product design', 'Identidade visual', 'Sites', 'Sistemas', 'UX/UI', 'SEO'];
 const PASSOS = [
   ['Conversar', 'Entender o negócio', 'Uma conversa sobre o negócio, o público e o que já existe. Saio dela com o problema definido e uma proposta fechada.'],

@@ -26,8 +26,8 @@ test.describe('home', () => {
     await expect(frentes.first()).toContainText('Product design');
   });
 
-  test('4 cases em destaque e link para todos', async ({ page }) => {
-    await expect(page.locator('#destaques .projeto')).toHaveCount(4);
+  test('5 cases em destaque e link para todos', async ({ page }) => {
+    await expect(page.locator('#destaques .projeto')).toHaveCount(5);
     await expect(page.locator('#destaques .projeto__cartao').first()).toHaveAttribute('href', /^\/casos\//);
     await expect(page.locator('#destaques a[href="/portfolio"]')).toBeVisible();
   });
