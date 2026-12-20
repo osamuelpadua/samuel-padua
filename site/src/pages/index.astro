@@ -229,14 +229,14 @@ const msg = 'Olá, Samuel! Vi seu portfólio e quero conversar sobre um projeto.
 <script>
   import '../scripts/pilha-projetos';
 
-  // Vídeo do topo: só carrega depois da página pronta, para não atrasar a imagem principal, e não carrega
-  // com movimento reduzido ou economia de dados. Pausa quando o topo sai da tela.
+  // Vídeo do topo: só no computador, depois da página pronta, e nunca com movimento reduzido ou economia de dados.
+  // No celular fica a arte estática: o vídeo pesava ~530 KB e, ao surgir sobre a imagem depois do carregamento,
+  // virava o maior elemento da tela (LCP), empurrando a métrica para ~6 s. Pausa quando o topo sai da tela.
   const video = document.querySelector<HTMLVideoElement>('.hero__video');
   const conexao = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  if (video && matchMedia('(prefers-reduced-motion: no-preference)').matches && !conexao?.saveData) {
+  if (video && matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 761px)').matches && !conexao?.saveData) {
     const iniciar = () => {
-      // Celular baixa a versão menor (1040 px, metade do peso).
-      const base = video.dataset.video + (matchMedia('(max-width: 760px)').matches ? '-celular' : '');
+      const base = video.dataset.video;
       for (const [tipo, src] of [['video/webm', base + '.webm'], ['video/mp4', base + '.mp4']]) {
         const fonte = document.createElement('source');
         fonte.type = tipo;

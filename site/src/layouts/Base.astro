@@ -25,21 +25,21 @@ const grafo = { '@context': 'https://schema.org', '@graph': [site(), pessoa(), .
 <!doctype html>
 <html lang="pt-BR" class={`tema-${tema}`} style={corCliente ? `--cor-cliente:${corCliente}` : undefined}>
   <head>
-    <!-- Google Analytics (GA4) e Microsoft Clarity: só no domínio do site; localhost, testes e previews da Vercel não contam -->
+    <!-- Google Analytics (GA4) e Microsoft Clarity: só no domínio do site; localhost, testes e previews da Vercel não contam.
+         Entram depois do carregamento (o Clarity, quando o navegador fica ocioso) para não disputar o processador com o topo da página. -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       if (/(^|\.)samuelpadua\.com\.br$/.test(location.hostname)) {
         gtag('js', new Date());
-        var ga = document.createElement('script');
-        ga.async = true;
-        ga.src = 'https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL';
-        document.head.appendChild(ga);
         window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments);};
-        var cl = document.createElement('script');
-        cl.async = true;
-        cl.src = 'https://www.clarity.ms/tag/yv73ri0x1z';
-        document.head.appendChild(cl);
+        var tag = function (src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
+        var tags = function () {
+          tag('https://www.googletagmanager.com/gtm.js?id=G-5EP0NMP6RL');
+          var ocioso = window.requestIdleCallback || function (fn) { setTimeout(fn, 1200); };
+          ocioso(function () { tag('https://www.clarity.ms/tag/yv73ri0x1z'); }, { timeout: 2500 });
+        };
+        if (document.readyState === 'complete') tags(); else addEventListener('load', tags, { once: true });
       }
     </script>
     <meta charset="utf-8" />
