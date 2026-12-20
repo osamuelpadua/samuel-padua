@@ -12,7 +12,7 @@ logo: ../../assets/casos/leonardo-marques/logo.svg
 logoAlt: Logo do Dr. Leonardo Marques, com o símbolo azul em forma de seta
 telaCapa: ../../assets/casos/leonardo-marques/crm-painel.png
 capaCard: ../../assets/casos/leonardo-marques/mockup-macbook.webp
-capaCardAlt: Painel do CRM do Dr. Leonardo Marques aberto num MacBook, numa clínica de fisioterapia clara com maca e modelo de coluna ao fundo
+capaCardAlt: Painel do CRM do Dr. Leonardo Marques num MacBook e o site do consultório num iPhone ao lado, numa clínica de fisioterapia clara com maca e modelo de coluna ao fundo
 cores: { principal: "#71B0D3", fundo: "#14304A", texto: "#FFFFFF" }
 paleta:
   - { nome: Marinho, hex: "#14304A" }
