@@ -1,12 +1,12 @@
 ---
-titulo: "O bolo que a IA desenhou não para em pé. E a mesma referência já chega para o designer"
+titulo: "Quando o cliente traz uma imagem feita por IA como briefing"
 linhaFina: "Confeiteiros estão recebendo fotos de bolos feitas por IA que ninguém consegue fazer. Troque o bolo por uma tela e o problema é o mesmo: a imagem bonita virou briefing."
 descricao: "Confeiteiros recebem bolos feitos por IA que ninguém consegue fazer. O que isso ensina ao designer que recebe uma tela gerada por IA como briefing."
 trilha: bastidor
 data: 2027-01-01
 ordem: 1
 palavraChave: referência gerada por IA no briefing de design
-destaqueCapa: "Bolo de IA"
+destaqueCapa: "IA no briefing"
 relacionados: [vibe-coding-app-pronto, ia-vai-roubar-emprego-designer]
 salvar:
   tipo: checklist
